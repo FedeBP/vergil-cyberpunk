@@ -187,18 +187,21 @@ const FORCE_COST = 5;
 function activate(ch, i, force = false) {
   const im = ch.implants[i], x = compute(ch).imps[i];
   if (!x.dur || im.on > 0 || (im.cdLeft > 0 && !force)) return false;
+  im.undo = {round: ch.round, cdLeft: im.cdLeft}; // para deshacer una activación accidental en el mismo turno
   if (im.cdLeft > 0) { ch.strain = (+ch.strain || 0) + FORCE_COST; im.cdLeft = 0; }
   im.on = x.dur;
   return true;
 }
 
 // Avanza un turno: baja cooldowns, termina efectos (que pasan a cooldown) y dispara "Se activa al terminar X".
-// Cancelar un efecto activo: termina ya y arranca su enfriamiento.
-function deactivate(ch, i) {
+// Deshacer una activación accidental: solo en el mismo turno; vuelve todo como estaba (enfriamiento y carga si se forzó).
+// En el juego no se puede cancelar un implante a voluntad.
+const canUndo = (ch, im) => im.on > 0 && im.undo?.round === ch.round;
+function undoActivate(ch, i) {
   const im = ch.implants[i];
-  if (!(im.on > 0)) return false;
-  im.on = 0;
-  im.cdLeft = compute(ch).imps[i].cdEff || 0;
+  if (!canUndo(ch, im)) return false;
+  if (im.undo.cdLeft > 0) ch.strain = Math.max(0, (+ch.strain || 0) - FORCE_COST);
+  im.on = 0; im.cdLeft = im.undo.cdLeft; im.undo = null;
   return true;
 }
 
@@ -254,5 +257,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {F, norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFAULT_SKILLS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, deactivate, FORCE_COST, nextTurn, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, nextTurn, blankCharacter, normalize};
 })();
