@@ -193,6 +193,15 @@ function activate(ch, i, force = false) {
 }
 
 // Avanza un turno: baja cooldowns, termina efectos (que pasan a cooldown) y dispara "Se activa al terminar X".
+// Cancelar un efecto activo: termina ya y arranca su enfriamiento.
+function deactivate(ch, i) {
+  const im = ch.implants[i];
+  if (!(im.on > 0)) return false;
+  im.on = 0;
+  im.cdLeft = compute(ch).imps[i].cdEff || 0;
+  return true;
+}
+
 function nextTurn(ch) {
   const sh = compute(ch), ended = [];
   ch.implants.forEach((im, i) => {
@@ -220,7 +229,7 @@ function blankCharacter() {
     attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 50, lvl: 0}])),
     skills: DEFAULT_SKILLS.map(([name, a, b]) => ({name, a, b, mod: 0, spec: false, custom: false})),
     traits: [], merits: [], implants: [], strain: 0, armor: {normal: 0, termal: 0, electrica: 0, quimica: 0, hack: 0},
-    items: [], paUsed: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
+    items: [], paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
 }
 
 // Completa campos faltantes (personajes importados o de versiones viejas) sin pisar lo existente.
@@ -245,5 +254,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {F, norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFAULT_SKILLS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, FORCE_COST, nextTurn, blankCharacter, normalize};
+  compute, unmetReqs, activate, deactivate, FORCE_COST, nextTurn, blankCharacter, normalize};
 })();
