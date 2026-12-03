@@ -1,19 +1,22 @@
-# Ficha Cyberpunk
+# NC2099 // Ficha Cyberpunk
 
 Ficha de personaje editable y offline (PWA) para la campaña de Cyberpunk. Cualquier jugador carga su personaje; los valores base salen siempre de las fórmulas.
 
 ## Qué hace
 
-- Varios personajes por dispositivo, con importación/exportación JSON.
-- **Características**: 320 puntos iniciales + 5 por cada nivel subido (`INITIAL_POINTS` en `rules.js`). Los implantes y méritos van en el +/-.
-- **Habilidades**: base = (A+B)/5+10. El jugador asigna sus PH: INT/2+30 iniciales más PH × NV (INT/5+5) por cada nivel subido. La especialidad suma +20 y duplica los PH asignados. Se pueden agregar habilidades propias (ej. Estilo = DET×2).
-- **Defensas y secundarias** calculadas; el +/- muestra de dónde sale cada bono (tocá el valor).
-- **Implantes**: los 97 del Excel v9 (3 tiers, cada uno con su costo de humanidad y precio) o personalizados. Espacios según la planilla v9.0: Sistema operativo, Ojos, Piernas 1; Corteza frontal, Sistema nervioso, Circulatorio, Tegumentario, Esqueleto 2; Brazos y Manos 2 (izquierdo y derecho); Otros sin límite. Cada efecto escrito como `+N Objetivo` se aplica solo y los de cada tier se suman; los negativos quedan como texto (algunos son para el enemigo). Los activables (ACTIVABLE en el Excel) solo suman mientras están activos.
-- **Humanidad**: la carga es el costo de los implantes instalados más la carga por situaciones (se suma desde Combate y vuelve a 0 con Descanso).
-- **Méritos** del catálogo con rangos, requisitos y nivel mínimo.
-- **Inventario**: armas, consumibles, mejoras y quickhacks del Excel, o armas y objetos propios (daño base, dados, daño elemental, PA, efecto al golpear, crítico +/- y el resto de columnas de armas).
-- **Combate**: turnos, duración y cooldown de implantes, recursos (vitalidad, suerte, resolución) y vistas desplegables de inventario y de atributos/habilidades. Las tiradas se hacen con dados reales.
-- Redondeo hacia abajo en todo, salvo cooldowns (hacia arriba).
+Cuatro pestañas:
+
+- **Combate** (inicio): turno, PA del turno (−1 / +1, se recuperan al pasar de turno), iniciativa + d10, acceso rápido (lo marcado en Equipo), resumen de atributos y habilidades, implantes activables (activar, forzar en enfriamiento por +5 de carga, deshacer en el mismo turno) y recursos: vitalidad, suerte, carga / humanidad y resolución (éxito automático −1, pifia → éxito −2).
+- **Personaje**: hexágono de características como en la planilla, reparto de puntos (320 iniciales + 5 por nivel), habilidades (INT/2+30 iniciales + PH × NV por nivel; especialidad +20 y puntos ×2), méritos, rasgos y defensas/secundarias, cada uno en un desplegable.
+- **Equipo**: eurodólares, armas (con calidad 1–4 para las del Excel), consumibles y objetos, implantes y equipo/notas. Cada objeto se puede marcar como "Acceso rápido".
+- **Perfil**: identidad, rol y manejo de fichas (nuevo, duplicar, exportar, importar, borrar).
+
+Reglas automáticas:
+
+- Los efectos escritos como `+N Objetivo` (implantes y méritos) se aplican solos al +/- correspondiente; "+20 Pelea, Puntería" vale para cada uno. Los negativos de implantes quedan como texto (algunos son para el enemigo). Los activables (`D 2T, CD 4T`) solo suman activos.
+- Humanidad: CON/2 + DET + NV×2. La carga es el costo de los implantes al tier instalado más la carga por situaciones. Implantes iguales en ambos brazos/manos/piernas cuentan una vez.
+- Los méritos e implantes del catálogo se actualizan solos cuando cambia el Excel, salvo los editados a mano.
+- Redondeo hacia abajo en todo, salvo cooldowns (hacia arriba). Todo se guarda en el dispositivo; exportá el JSON como respaldo.
 
 ## Fórmulas
 

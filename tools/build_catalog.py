@@ -1,7 +1,7 @@
 """Genera catalog.js a partir del Excel de campaña.
 
 Uso: python tools/build_catalog.py ruta/al/Cyberpunk.xlsx > catalog.js
-Hojas leídas: las de implantes (ver SHEETS), Méritos, Armas, Consumibles, Mejoras y Quickhacks.
+Hojas leídas: las de implantes (ver SHEETS), Méritos, Armas Puntería, Armas Cuerpo a Cuerpo, Consumibles, Mejoras y Quickhacks.
 Los méritos generales (imagen de la tabla) van abajo, a mano.
 """
 import json
@@ -108,10 +108,11 @@ def implants(wb):
             v = lambda c: ws.cell(r, c).value if c else None
             if so and v(typ_c) == 'OVERCLOCK' and not v(tier_c):
                 continue  # fila que explica qué es el Overclock, no pertenece a ningún implante
-            t = v(tier_c) if isinstance(v(tier_c), int) else None
-            if t and t <= last:
+            unique = str(v(tier_c)).strip().upper() == 'U'  # implante único: un solo nivel
+            t = 1 if unique else v(tier_c) if isinstance(v(tier_c), int) else None
+            if t and (t <= last or unique):
                 blocks.append({'name': None, 'tiers': [None] * 3, 'costs': [None] * 3, 'prices': [None] * 3,
-                               'desc': [], 'type': None, 'act': None, 'cur': t})
+                               'desc': [], 'type': None, 'act': None, 'cur': t, 'unique': unique})
             if not blocks:
                 continue
             b = blocks[-1]
@@ -123,10 +124,13 @@ def implants(wb):
             if v(eff_c):
                 i = b['cur'] - 1
                 b['tiers'][i] = ' | '.join(filter(None, [b['tiers'][i], re.sub(r'\s+', ' ', str(v(eff_c))).strip()]))
-            x = str(v(extra_c) or '').strip()
+            x = re.sub(r'^ACTIVABLE,?\s*', '', str(v(extra_c) or '').strip())
             m = re.search(r'Duraci[oó]n (\d+) turnos?, Enfriamiento (\d+) turnos?', x)
             if m:
                 b['act'] = f'D {m.group(1)}T, CD {m.group(2)}T'
+                rest = x[m.end():].strip(' .')
+                if rest:
+                    b['desc'].append(rest)
             elif x and x != 'ACTIVABLE':
                 b['desc'].append('Overclock:' if x == 'OVERCLOCK' else x)
         for b in blocks:
@@ -135,16 +139,16 @@ def implants(wb):
             k = next(i for i, t in enumerate(b['tiers']) if t)
             if b['act']:  # el parser de la ficha reconoce "D 2T, CD 4T" como activable
                 b['tiers'][k] += ' | ' + b['act']
-            for i in range(1, 3):  # tier sin costo propio: mantiene el anterior
+            for i in range(1, 1 if b['unique'] else 3):  # tier sin costo propio: mantiene el anterior
                 b['costs'][i] = b['costs'][i] if b['costs'][i] is not None else b['costs'][i - 1]
             typ = str(b['type'] or '').strip().capitalize()
-            out.append({'v': 2, 'name': title(b['name']), 'slot': 'Otros' if typ == 'Otros' else slot, 'minTier': k + 1,
+            out.append({'v': 2, **({'unique': True} if b['unique'] else {}), 'name': title(b['name']), 'slot': 'Otros' if typ == 'Otros' else slot, 'minTier': k + 1,
                         'costs': [c or 0 for c in b['costs']], 'prices': b['prices'], 'tiers': b['tiers'],
                         'desc': ' '.join(filter(None, [typ if so and typ != 'Otros' else ''] + b['desc'])).replace('Overclock: ', 'Overclock: ')})
     return out
 
 
-WEAPON_COLS = ['tipo', 'modo', 'calibre', 'rec', 'rango', 'precision', 'dano', 'efecto', 'pa', 'cap', 'marca']
+WEAPON_COLS = ['calibre', 'rec', 'rango', 'precision', 'dano', 'efecto', 'pa', 'cap', 'price', 'marca', 'req', 'especial']
 
 
 def split_damage(d):
@@ -179,17 +183,29 @@ def melee(row):
 
 def items(wb):
     out = []
-    ws, cat = wb['Armas'], None
+    # Armas de fuego: cada arma tiene hasta 4 filas seguidas (calidades) que solo cambian rango, PA y precio.
+    ws, cat, typ = wb['Armas Puntería'], None, None
     for r in range(1, ws.max_row + 1):
-        row = [ws.cell(r, c).value for c in range(1, 13)]
-        if row[1] == 'TIPO':  # fila de encabezado de cada categoría; la de cuerpo a cuerpo no tiene nombre
-            cat = str(row[0]).strip().capitalize() if row[0] else 'Cuerpo a cuerpo'
-        elif row[0] and cat == 'Cuerpo a cuerpo':
+        row = [ws.cell(r, c).value for c in range(1, 15)]
+        if row[0] == 'TIPO':
+            cat = str(row[1]).strip().capitalize()
+            continue
+        typ = clean(row[0]) or typ
+        if not (row[1] and row[6]):
+            continue  # notas de munición al pie
+        w = dict(zip(WEAPON_COLS, (clean(v) for v in row[2:14])))
+        variant = {k: w.pop(k) for k in ('rango', 'pa', 'price')}
+        if out and out[-1]['name'] == str(row[1]).strip() and out[-1]['cat'] == cat:
+            out[-1]['variants'].append(variant)
+            continue
+        w['base'], w['dados'] = split_damage(w.pop('dano'))
+        out.append({'kind': 'weapon', 'cat': cat, 'name': str(row[1]).strip(), 'tipo': typ, **w, **variant,
+                    'quality': 1, 'variants': [variant]})
+    ws = wb['Armas Cuerpo a Cuerpo']
+    for r in range(2, ws.max_row + 1):
+        row = [ws.cell(r, c).value for c in range(1, 9)]
+        if row[0] and row[3]:
             out.append(melee(row))
-        elif row[0]:
-            w = dict(zip(WEAPON_COLS, (clean(v) for v in row[1:12])))
-            w['base'], w['dados'] = split_damage(w.pop('dano'))
-            out.append({'kind': 'weapon', 'cat': cat, 'name': str(row[0]).strip(), **w})
     ws = wb['Consumibles']
     for r in range(2, ws.max_row + 1):
         price, name, app, dur, desc, side = (ws.cell(r, c).value for c in range(1, 7))
@@ -201,17 +217,15 @@ def items(wb):
         a, b, c, d = (ws.cell(r, k).value for k in range(1, 5))
         if b == 'EFECTO':
             cat = 'Mejoras · ' + str(a).strip().capitalize()
-        elif b and ws.cell(r + 3, 1).value:  # el nombre está 3 filas debajo del efecto
-            out.append({'kind': 'item', 'cat': cat, 'name': str(ws.cell(r + 3, 1).value).strip(),
+        elif a and b:
+            out.append({'kind': 'item', 'cat': cat, 'name': str(a).strip(),
                         'attrs': {k: clean(v) for k, v in [('Efecto', b), ('Precio', c), ('Marca', d)] if clean(v)}})
     ws, cat = wb['Quickhacks'], None
     for r in range(2, ws.max_row + 1):
         typ, price, name, ram, pa, dur, desc = (ws.cell(r, k).value for k in range(1, 8))
-        if r >= 44:  # quickhacks legendarios: el tipo está en la columna B y no tienen precio
-            typ, price = price, None
         if typ:
             cat = 'Quickhacks · ' + str(typ).strip().capitalize()
-        if name and isinstance(ram, (int, float)):  # abajo hay una tabla de Overclock que no son quickhacks
+        if name and isinstance(ram, (int, float)):  # abajo hay una tabla de Turbocharge que no son quickhacks
             out.append({'kind': 'item', 'cat': cat, 'name': title(name), 'attrs': {k: clean(v) for k, v in
                         [('Precio', price), ('RAM', ram), ('PA', pa), ('Duración', dur), ('Efecto', desc)] if clean(v)}})
     return out

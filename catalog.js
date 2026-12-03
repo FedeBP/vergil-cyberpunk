@@ -135,6 +135,29 @@ globalThis.CATALOG={
 },
 {
 "v": 2,
+"unique": true,
+"name": "Chimera Eyes",
+"slot": "Ojos",
+"minTier": 1,
+"costs": [
+14,
+0,
+0
+],
+"prices": [
+null,
+null,
+null
+],
+"tiers": [
+"Permite tirar Investigación a la velocidad de la Percepción | +20 Percepción | +30 Investigación | Revela información del estado del objetivo (Vitalidad, heridas, efectos activos) | +5 Crítico general | Auto-lock a todos los enemigos en el rango de efecto | D 2T, CD 6T",
+null,
+null
+],
+"desc": ""
+},
+{
+"v": 2,
 "name": "Kerenzikov Boost System",
 "slot": "Corteza frontal",
 "minTier": 1,
@@ -347,7 +370,7 @@ globalThis.CATALOG={
 112099
 ],
 "tiers": [
-"-50% de RAM de Quickhacks de Dispositivos y Vehículos | RAM 5+INT/10 | +1 RAM Regen",
+"-50% de RAM de Quickhacks de Dispositivos | RAM 5+INT/10 | +1 RAM Regen",
 "+20 Tecnología",
 "+3 ICE"
 ],
@@ -469,9 +492,9 @@ globalThis.CATALOG={
 "slot": "Sistema operativo",
 "minTier": 1,
 "costs": [
-26,
-26,
-21
+8,
+11,
+14
 ],
 "prices": [
 73384,
@@ -682,6 +705,29 @@ globalThis.CATALOG={
 "+3 ICE"
 ],
 "desc": ""
+},
+{
+"v": 2,
+"unique": true,
+"name": "Arasaka Chimera",
+"slot": "Sistema operativo",
+"minTier": 1,
+"costs": [
+34,
+0,
+0
+],
+"prices": [
+null,
+null,
+null
+],
+"tiers": [
+"RAM 8+INT/10 | Vitalidad no puede bajar del 25% | Permite esquivar proyectiles | +3 ICE | +6 PA | +5 Potencia | +20 Pelea, Puntería, Tecnología | +20 Reflejos, Fortaleza, Voluntad | -1 PA Pelea, Puntería, Tecnología | D 2T, CD 4T",
+null,
+null
+],
+"desc": "Híbrido Overclock: Quickhacks afectan hasta a 3 objetivos al mismo tiempo. -3 Humanidad"
 },
 {
 "v": 2,
@@ -1593,7 +1639,7 @@ null,
 "costs": [
 6,
 10,
-12
+16
 ],
 "prices": [
 3750,
@@ -2739,833 +2785,2043 @@ null
 "cat": "Revolveres",
 "name": "Metel",
 "tipo": "NORMAL",
-"modo": "SEMI",
-"calibre": ".50 AE",
-"rec": "4",
-"rango": "70",
+"calibre": ".57 MP",
+"rec": "3",
 "precision": "-15",
-"efecto": "-2PA,-10RD",
-"pa": "4",
+"efecto": "-4PA,-20RD",
 "cap": "8",
 "marca": "Techtronika",
-"base": "10",
-"dados": "3d6"
+"req": "60",
+"especial": "-20 Fortaleza, Pifia +2",
+"base": "12",
+"dados": "3d8",
+"rango": "30",
+"pa": "S7",
+"price": "565",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "S7",
+"price": "565"
+},
+{
+"rango": "40",
+"pa": "S6",
+"price": "2825"
+},
+{
+"rango": "40",
+"pa": "S6",
+"price": "11300"
+},
+{
+"rango": "40",
+"pa": "S6",
+"price": "33900"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Revolveres",
 "name": "DR-5 Nova",
 "tipo": "NORMAL",
-"modo": "SEMI",
-"calibre": "12.3×41mm",
+"calibre": ".42",
 "rec": "4",
-"rango": "70",
 "precision": "0",
-"efecto": "-2PA,-10RD",
-"pa": "4",
+"efecto": "-3PA,-10RD",
 "cap": "6",
 "marca": "Darra Polytechnic",
-"base": "12",
-"dados": "3d6"
+"req": "60",
+"especial": "-10 Fortaleza, Pifia +1",
+"base": "8",
+"dados": "3d6",
+"rango": "50",
+"pa": "S6",
+"price": "784",
+"quality": 1,
+"variants": [
+{
+"rango": "50",
+"pa": "S6",
+"price": "784"
+},
+{
+"rango": "60",
+"pa": "S5",
+"price": "3920"
+},
+{
+"rango": "60",
+"pa": "S5",
+"price": "15680"
+},
+{
+"rango": "60",
+"pa": "S5",
+"price": "47040"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Revolveres",
 "name": "Overture",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": ".42",
 "rec": "4",
-"rango": "80",
-"precision": "10",
-"efecto": "-2PA,-10RD",
-"pa": "4",
+"precision": "5",
+"efecto": "-3PA,-10RD",
 "cap": "6",
 "marca": "Malorian",
-"base": "14",
-"dados": "3d6"
+"req": "60",
+"especial": "-10 Fortaleza, Pifia -1",
+"base": "10",
+"dados": "3d6",
+"rango": "70",
+"pa": "S6",
+"price": "954",
+"quality": 1,
+"variants": [
+{
+"rango": "70",
+"pa": "S6",
+"price": "954"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "4770"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "19080"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "57240"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Revolveres",
 "name": "DR-12 Quasar",
 "tipo": "TECH",
-"modo": "SEM/AUT",
 "calibre": "8×30mm TSh",
 "rec": "5",
-"rango": "50",
-"precision": "10/-20",
-"efecto": "-1PA,-15RD",
-"pa": "4-A3",
+"precision": "0/-20",
+"efecto": "-1PA",
 "cap": "16",
 "marca": "Darra Polytechnic",
-"base": "9",
-"dados": "2d6"
+"req": "40",
+"especial": "-20 Fortaleza, Pifia +1",
+"base": "2",
+"dados": "3d6",
+"rango": "30",
+"pa": "S6/C2-A4",
+"price": "720",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "S6/C2-A4",
+"price": "720"
+},
+{
+"rango": "40",
+"pa": "S5/C2-A3",
+"price": "3600"
+},
+{
+"rango": "40",
+"pa": "S5/C2-A3",
+"price": "14400"
+},
+{
+"rango": "40",
+"pa": "S5/C2-A3",
+"price": "43200"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Revolveres",
 "name": "RT-46 Burya",
 "tipo": "TECH",
-"modo": "SEMI/HIPER",
 "calibre": "14×40mm TS",
 "rec": "5",
-"rango": "80",
-"precision": "0/-20",
-"efecto": "-2PA,-15RD/-4PA,-30RD",
-"pa": "5/8",
+"precision": "0",
+"efecto": "-3PA,-30RD/-6PA,-60RD",
 "cap": "4",
 "marca": "Techtronika",
-"base": "18/34",
-"dados": "3d8/d8"
+"req": "70",
+"especial": "-40 Fortaleza",
+"base": "12/28",
+"dados": "3d8/d8",
+"rango": "70",
+"pa": "S4/C3-6",
+"price": "914",
+"quality": 1,
+"variants": [
+{
+"rango": "70",
+"pa": "S4/C3-6",
+"price": "914"
+},
+{
+"rango": "80",
+"pa": "S5/C3-5",
+"price": "4570"
+},
+{
+"rango": "80",
+"pa": "S5/C3-5",
+"price": "18280"
+},
+{
+"rango": "80",
+"pa": "S5/C3-5",
+"price": "54840"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "Slaught-O-Matic",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": "9mm",
 "rec": "",
-"rango": "40",
 "precision": "-30",
 "efecto": "-1PA",
-"pa": "A3",
 "cap": "12",
 "marca": "Budget Arms",
-"base": "8",
-"dados": "2d6"
+"req": "30",
+"especial": "Pifia +2",
+"base": "6",
+"dados": "2d6",
+"rango": "35",
+"pa": "A4",
+"price": "100",
+"quality": 1,
+"variants": [
+{
+"rango": "35",
+"pa": "A4",
+"price": "100"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "M10-AF Lexington",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
 "calibre": "9mm",
 "rec": "3",
-"rango": "60",
-"precision": "0/-30",
+"precision": "-15",
 "efecto": "-1PA",
-"pa": "4/A3",
 "cap": "20",
 "marca": "Militech",
+"req": "30",
+"especial": "",
 "base": "8",
-"dados": "2d6"
+"dados": "2d6",
+"rango": "40",
+"pa": "A5",
+"price": "314",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "A5",
+"price": "314"
 },
 {
-"kind": "weapon",
-"cat": "Pistolas",
-"name": "Liberty",
-"tipo": "NORMAL",
-"modo": "SEMI",
-"calibre": ".45",
-"rec": "3",
 "rango": "50",
-"precision": "10",
-"efecto": "-1PA,-10RD",
-"pa": "5",
-"cap": "14",
-"marca": "Constitutional Arms",
-"base": "13",
-"dados": "2d6"
+"pa": "A4",
+"price": "1570"
+},
+{
+"rango": "50",
+"pa": "A4",
+"price": "6280"
+},
+{
+"rango": "50",
+"pa": "A4",
+"price": "18840"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "Unity",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": ".45",
 "rec": "3",
-"rango": "50",
 "precision": "0",
 "efecto": "-2PA",
-"pa": "4",
 "cap": "12",
 "marca": "Constitutional Arms",
-"base": "9",
-"dados": "2d8"
+"req": "40",
+"especial": "",
+"base": "8",
+"dados": "2d8",
+"rango": "40",
+"pa": "S4",
+"price": "420",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "S4",
+"price": "420"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "2100"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "8400"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "25200"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
-"name": "Tamayura",
+"name": "Liberty",
 "tipo": "NORMAL",
-"modo": "SEMI",
-"calibre": ".50 AE",
+"calibre": ".45",
 "rec": "3",
-"rango": "60",
-"precision": "0",
+"precision": "5",
 "efecto": "-2PA",
-"pa": "5",
-"cap": "8",
-"marca": "Arasaka",
-"base": "12",
-"dados": "2d8"
+"cap": "14",
+"marca": "Constitutional Arms",
+"req": "40",
+"especial": "",
+"base": "8",
+"dados": "2d8",
+"rango": "40",
+"pa": "S4",
+"price": "562",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "S4",
+"price": "562"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "2810"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "11240"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "33720"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "Nue",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": ".45 WM",
 "rec": "3",
-"rango": "70",
-"precision": "5",
-"efecto": "-2PA",
-"pa": "5",
+"precision": "0",
+"efecto": "-2PA,-10RD",
 "cap": "10",
 "marca": "Tsunami",
+"req": "60",
+"especial": "-20 Fortaleza",
+"base": "10",
+"dados": "3d6",
+"rango": "60",
+"pa": "S4",
+"price": "728",
+"quality": 1,
+"variants": [
+{
+"rango": "60",
+"pa": "S4",
+"price": "728"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "3640"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "14560"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "43680"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Pistolas",
+"name": "Tamayura",
+"tipo": "NORMAL",
+"calibre": ".50 AE",
+"rec": "3",
+"precision": "0",
+"efecto": "-2PA,-10RD",
+"cap": "8",
+"marca": "Arasaka",
+"req": "60",
+"especial": "-20 Fortaleza",
 "base": "12",
-"dados": "2d8"
+"dados": "3d6",
+"rango": "60",
+"pa": "S4",
+"price": "886",
+"quality": 1,
+"variants": [
+{
+"rango": "60",
+"pa": "S4",
+"price": "886"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "4430"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "17720"
+},
+{
+"rango": "70",
+"pa": "S5",
+"price": "53160"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "3516",
 "tipo": "NORMAL",
-"modo": "SEMI",
-"calibre": ".500 Malour",
+"calibre": "14mm",
 "rec": "4",
-"rango": "90",
-"precision": "15",
-"efecto": "-2PA,-20RD",
-"pa": "5",
+"precision": "10",
+"efecto": "-2PA,-30RD",
 "cap": "10",
 "marca": "Malorian Arms",
-"base": "10",
-"dados": "3d8"
+"req": "80",
+"especial": "-20 Fortaleza, Pifia -1",
+"base": "12",
+"dados": "3d8",
+"rango": "70",
+"pa": "S4",
+"price": "2500",
+"quality": 1,
+"variants": [
+{
+"rango": "70",
+"pa": "S4",
+"price": "2500"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "12500"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "50000"
+},
+{
+"rango": "80",
+"pa": "S5",
+"price": "150000"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "Ticon",
 "tipo": "TECH",
-"modo": "SEMI/RAF",
 "calibre": "5.7×28mm TF",
 "rec": "4",
-"rango": "70",
-"precision": "0/-10",
-"efecto": "-1PA,-10RD",
-"pa": "4-9x3",
+"precision": "-20/0",
+"efecto": "-20RD/-40RD",
 "cap": "21",
 "marca": "Militech",
+"req": "50",
+"especial": "",
 "base": "6",
-"dados": "2d6"
+"dados": "2d6",
+"rango": "70",
+"pa": "R7x3/C4-S6",
+"price": "565",
+"quality": 1,
+"variants": [
+{
+"rango": "70",
+"pa": "R7x3/C4-S6",
+"price": "565"
 },
 {
-"kind": "weapon",
-"cat": "Pistolas",
-"name": "JKE-X2 Kenshin",
-"tipo": "TECH",
-"modo": "SEMI/RAF",
-"calibre": "10x20mm TF",
-"rec": "4",
-"rango": "60",
-"precision": "10/0",
-"efecto": "-1PA,-10RD",
-"pa": "4-9x3",
-"cap": "20",
-"marca": "Arasaka",
-"base": "6",
-"dados": "2d6"
+"rango": "80",
+"pa": "R6x3/C3-S5",
+"price": "2825"
+},
+{
+"rango": "80",
+"pa": "R6x3/C3-S5",
+"price": "11300"
+},
+{
+"rango": "80",
+"pa": "R6x3/C3-S5",
+"price": "33900"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "M-76e Omaha",
 "tipo": "TECH",
-"modo": "SEMI/RAF",
-"calibre": "5.7×28mm TF",
+"calibre": "10x20mm TF",
 "rec": "4",
-"rango": "70",
-"precision": "5/-5",
-"efecto": "-1PA,-10RD",
-"pa": "4-9x3",
-"cap": "13",
+"precision": "0/-20",
+"efecto": "-1PA, -20RD / -2PA, -40RD",
+"cap": "12",
 "marca": "Militech",
-"base": "9",
-"dados": "2d6"
+"req": "50",
+"especial": "",
+"base": "6",
+"dados": "2d8",
+"rango": "50",
+"pa": "S6/C4-R9x4",
+"price": "680",
+"quality": 1,
+"variants": [
+{
+"rango": "50",
+"pa": "S6/C4-R9x4",
+"price": "680"
+},
+{
+"rango": "60",
+"pa": "S5/C3-R8x4",
+"price": "3400"
+},
+{
+"rango": "60",
+"pa": "S5/C3-R8x4",
+"price": "13600"
+},
+{
+"rango": "60",
+"pa": "S5/C3-R8x4",
+"price": "40800"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Pistolas",
+"name": "JKE-X2 Kenshin",
+"tipo": "TECH",
+"calibre": "10x20mm TF",
+"rec": "4",
+"precision": "0",
+"efecto": "-1PA, -20RD / -2PA, -40RD",
+"cap": "20",
+"marca": "Arasaka",
+"req": "40",
+"especial": "-20 Fortaleza",
+"base": "6",
+"dados": "2d8",
+"rango": "50",
+"pa": "R6x2/C4-R6x2",
+"price": "798",
+"quality": 1,
+"variants": [
+{
+"rango": "50",
+"pa": "R6x2/C4-R6x2",
+"price": "798"
+},
+{
+"rango": "60",
+"pa": "R5x2/C3-R5x2",
+"price": "3990"
+},
+{
+"rango": "60",
+"pa": "R5x2/C3-R5x2",
+"price": "15960"
+},
+{
+"rango": "60",
+"pa": "R5x2/C3-R5x2",
+"price": "47880"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "A-22B Chao",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "6.5×25mm Micro",
-"rec": "4",
-"rango": "40",
+"rec": "5",
 "precision": "-10/20",
-"efecto": "-15RD",
-"pa": "A4-5x3 (L2x1T)",
+"efecto": "-10RD",
 "cap": "21",
 "marca": "Kang Tao",
+"req": "30",
+"especial": "-30 Evasión y Reflejos",
 "base": "5",
-"dados": "2d6"
+"dados": "d10",
+"rango": "30",
+"pa": "R7x3/R7x3 (L4x2T)",
+"price": "671",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "R7x3/R7x3 (L4x2T)",
+"price": "671"
+},
+{
+"rango": "40",
+"pa": "R6x3/R6x3 (L3x2T)",
+"price": "3355"
+},
+{
+"rango": "40",
+"pa": "R6x3/R6x3 (L3x2T)",
+"price": "13420"
+},
+{
+"rango": "40",
+"pa": "R6x3/R6x3 (L3x2T)",
+"price": "40260"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Pistolas",
 "name": "HJKE-11 Yukimura",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "6.5×25mm Micro",
-"rec": "4",
-"rango": "40",
+"rec": "5",
 "precision": "0/30",
-"efecto": "-15RD",
-"pa": "A4-5x2 (L2x2T)",
+"efecto": "-10RD",
 "cap": "30",
 "marca": "Arasaka",
+"req": "30",
+"especial": "-30 Evasión y Reflejos",
 "base": "5",
-"dados": "2d6"
+"dados": "d10",
+"rango": "30",
+"pa": "A5/R7x3 (L4x2T)",
+"price": "785",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "A5/R7x3 (L4x2T)",
+"price": "785"
+},
+{
+"rango": "40",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "3925"
+},
+{
+"rango": "40",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "15700"
+},
+{
+"rango": "40",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "47100"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "Guillotine",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
 "calibre": "9x19mm",
 "rec": "4",
-"rango": "70",
-"precision": "-5/-30",
+"precision": "-40",
 "efecto": "-1PA",
-"pa": "5-A3",
-"cap": "20",
+"cap": "45",
 "marca": "Budget Arms",
-"base": "10",
-"dados": "2d6"
+"req": "30",
+"especial": "Pifia +2",
+"base": "9",
+"dados": "2d6",
+"rango": "80",
+"pa": "A4",
+"price": "721",
+"quality": 1,
+"variants": [
+{
+"rango": "80",
+"pa": "A4",
+"price": "721"
 },
 {
-"kind": "weapon",
-"cat": "Sub-metralladoras",
-"name": "DS1 Pulsar",
-"tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": "7.62×39mm",
-"rec": "4",
-"rango": "120",
-"precision": "0/-25",
-"efecto": "-1PA",
-"pa": "5-A3",
-"cap": "50",
-"marca": "Darra Polytechnic",
-"base": "10",
-"dados": "2d6"
+"rango": "90",
+"pa": "A3",
+"price": "3605"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "14420"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "43260"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "M221 Saratoga",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": "10mm",
+"calibre": "10 Auto",
 "rec": "4",
-"rango": "90",
-"precision": "5/-20",
-"efecto": "-1PA",
-"pa": "4-A2",
-"cap": "25",
+"precision": "-20",
+"efecto": "-1PA, -10RD",
+"cap": "40",
 "marca": "Militech",
+"req": "40",
+"especial": "",
 "base": "10",
-"dados": "2d6"
+"dados": "2d8",
+"rango": "80",
+"pa": "A4",
+"price": "1024",
+"quality": 1,
+"variants": [
+{
+"rango": "80",
+"pa": "A4",
+"price": "1024"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "5120"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "20480"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "61440"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "Shigure",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": "10mm",
+"calibre": "10 Auto",
 "rec": "4",
-"rango": "90",
-"precision": "5/-20",
-"efecto": "-1PA",
-"pa": "5-A2",
-"cap": "20",
+"precision": "-20",
+"efecto": "-1PA, -10RD",
+"cap": "50",
 "marca": "Arasaka",
-"base": "14",
-"dados": "2d8"
+"req": "40",
+"especial": "",
+"base": "10",
+"dados": "2d8",
+"rango": "80",
+"pa": "A4",
+"price": "1123",
+"quality": 1,
+"variants": [
+{
+"rango": "80",
+"pa": "A4",
+"price": "1123"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "5615"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "22460"
+},
+{
+"rango": "90",
+"pa": "A3",
+"price": "67380"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Sub-metralladoras",
+"name": "DS1 Pulsar",
+"tipo": "NORMAL",
+"calibre": "7.62×39mm",
+"rec": "4",
+"precision": "-30",
+"efecto": "-1PA, -35RD",
+"cap": "40",
+"marca": "Darra Polytechnic",
+"req": "50",
+"especial": "",
+"base": "12",
+"dados": "2d10",
+"rango": "120",
+"pa": "A4",
+"price": "911",
+"quality": 1,
+"variants": [
+{
+"rango": "120",
+"pa": "A4",
+"price": "911"
+},
+{
+"rango": "150",
+"pa": "A3",
+"price": "4555"
+},
+{
+"rango": "150",
+"pa": "A3",
+"price": "18220"
+},
+{
+"rango": "150",
+"pa": "A3",
+"price": "54660"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "Senkoh LX",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "8×30mm TF",
-"rec": "4",
-"rango": "60",
+"rec": "5",
 "precision": "-5/25",
 "efecto": "-15RD",
-"pa": "A4-8x3 (L2x2T)",
 "cap": "30",
 "marca": "Arasaka",
-"base": "6",
-"dados": "2d6"
+"req": "30",
+"especial": "-30 Evasión y Reflejos",
+"base": "7",
+"dados": "d10",
+"rango": "50",
+"pa": "R7x3/A4 (L4x2T)",
+"price": "753",
+"quality": 1,
+"variants": [
+{
+"rango": "50",
+"pa": "R7x3/A4 (L4x2T)",
+"price": "753"
+},
+{
+"rango": "60",
+"pa": "R6x3/A3 (L3x2T)",
+"price": "3765"
+},
+{
+"rango": "60",
+"pa": "R6x3/A3 (L3x2T)",
+"price": "15060"
+},
+{
+"rango": "60",
+"pa": "R6x3/A3 (L3x2T)",
+"price": "45180"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "G-58 Dian",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "9.5×35mm Micro",
-"rec": "5",
-"rango": "60",
+"rec": "6",
 "precision": "0/30",
-"efecto": "-15RD / T2 x 1T",
-"pa": "A4-7x3 (L2x1T)",
+"efecto": "-15RD",
 "cap": "45",
 "marca": "Kang Tao",
-"base": "8",
-"dados": "2d6"
+"req": "30",
+"especial": "-30 Evasión y Reflejos",
+"base": "7",
+"dados": "d12",
+"rango": "60",
+"pa": "A4/A4(L4x2T)",
+"price": "814",
+"quality": 1,
+"variants": [
+{
+"rango": "60",
+"pa": "A4/A4(L4x2T)",
+"price": "814"
+},
+{
+"rango": "70",
+"pa": "A3/A3(L3x2T)",
+"price": "4070"
+},
+{
+"rango": "70",
+"pa": "A3/A3(L3x2T)",
+"price": "16280"
+},
+{
+"rango": "70",
+"pa": "A3/A3(L3x2T)",
+"price": "48840"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Sub-metralladoras",
 "name": "TKI-20 Shingen",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "9.5×35mm Micro",
-"rec": "5",
-"rango": "60",
-"precision": "10/40",
-"efecto": "-15RD / T3 x 2T",
-"pa": "A4-8x3 (L2x2T)",
+"rec": "6",
+"precision": "0/40",
+"efecto": "-15RD",
 "cap": "30",
 "marca": "Arasaka",
-"base": "8",
-"dados": "2d6"
+"req": "30",
+"especial": "-30 Evasión y Reflejos",
+"base": "7",
+"dados": "d12",
+"rango": "60",
+"pa": "A5/R7x3 (L4x2T)",
+"price": "781",
+"quality": 1,
+"variants": [
+{
+"rango": "60",
+"pa": "A5/R7x3 (L4x2T)",
+"price": "781"
+},
+{
+"rango": "70",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "3905"
+},
+{
+"rango": "70",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "15620"
+},
+{
+"rango": "70",
+"pa": "A4/R6x3 (L3x2T)",
+"price": "46860"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "DA8 Umbra",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
 "calibre": "5.45x39mm",
 "rec": "4",
-"rango": "150",
-"precision": "-5/-20",
-"efecto": "-1PA,-15RD",
-"pa": "5-A4",
+"precision": "0/-30",
+"efecto": "-1PA, -20RD",
 "cap": "40",
 "marca": "Darra Polytechnic",
-"base": "14",
-"dados": "d8"
+"req": "40",
+"especial": "Pifia +1",
+"base": "12",
+"dados": "2d8",
+"rango": "300",
+"pa": "S6/A4",
+"price": "824",
+"quality": 1,
+"variants": [
+{
+"rango": "300",
+"pa": "S6/A4",
+"price": "824"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "4120"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "16480"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "49440"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "D5 Copperhead",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
 "calibre": "5.56x45mm",
 "rec": "4",
-"rango": "150",
-"precision": "10/-10",
-"efecto": "-1PA,-15RD",
-"pa": "5-A4",
+"precision": "0/-20",
+"efecto": "-1PA, -20RD",
 "cap": "30",
 "marca": "Nokota",
-"base": "15",
-"dados": "d8"
+"req": "40",
+"especial": "",
+"base": "12",
+"dados": "2d8",
+"rango": "300",
+"pa": "S6/A4",
+"price": "1354",
+"quality": 1,
+"variants": [
+{
+"rango": "300",
+"pa": "S6/A4",
+"price": "1354"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "6770"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "27080"
+},
+{
+"rango": "400",
+"pa": "S5/A3",
+"price": "81240"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "Nowaki",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": "6.5mm",
+"calibre": "6.5mm Arasaka",
 "rec": "4",
-"rango": "150",
-"precision": "5/-10",
-"efecto": "-1PA,-20RD",
-"pa": "5-10x3",
-"cap": "24",
+"precision": "-20",
+"efecto": "-1PA, -30RD",
+"cap": "21",
 "marca": "Arasaka",
-"base": "16",
-"dados": "d10"
+"req": "50",
+"especial": "",
+"base": "10",
+"dados": "2d10",
+"rango": "400",
+"pa": "R9x3",
+"price": "1504",
+"quality": 1,
+"variants": [
+{
+"rango": "400",
+"pa": "R9x3",
+"price": "1504"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "7520"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "30080"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "90240"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "HJSH-18 Masamune",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": "6.5mm",
-"rec": "4",
-"rango": "150",
-"precision": "10/-10",
-"efecto": "-1PA,-20RD",
-"pa": "5-10x3",
+"calibre": "6.5mm Arasaka",
+"rec": "5",
+"precision": "-15",
+"efecto": "-1PA, -30RD",
 "cap": "24",
 "marca": "Arasaka",
-"base": "18",
-"dados": "d10"
+"req": "50",
+"especial": "",
+"base": "10",
+"dados": "2d10",
+"rango": "400",
+"pa": "R9x3",
+"price": "1798",
+"quality": 1,
+"variants": [
+{
+"rango": "400",
+"pa": "R9x3",
+"price": "1798"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "8990"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "35960"
+},
+{
+"rango": "500",
+"pa": "R8x3",
+"price": "107880"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "M251s Ajax",
 "tipo": "NORMAL",
-"modo": "SEM/AUT",
-"calibre": ".243",
+"calibre": "7.62×39mm",
 "rec": "4",
-"rango": "150",
-"precision": "0/-20",
-"efecto": "-2PA,-30RD",
-"pa": "5-A4",
+"precision": "0/-30",
+"efecto": "-1PA, -10RD",
 "cap": "30",
 "marca": "Militech",
-"base": "15",
-"dados": "2d8"
+"req": "60",
+"especial": "",
+"base": "14",
+"dados": "2d10",
+"rango": "300",
+"pa": "S6/A5",
+"price": "1578",
+"quality": 1,
+"variants": [
+{
+"rango": "300",
+"pa": "S6/A5",
+"price": "1578"
+},
+{
+"rango": "400",
+"pa": "S5/A4",
+"price": "7890"
+},
+{
+"rango": "400",
+"pa": "S5/A4",
+"price": "31560"
+},
+{
+"rango": "400",
+"pa": "S5/A4",
+"price": "94680"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de asalto",
 "name": "D5 Sidewinder",
 "tipo": "SMART",
-"modo": "AUT/RAF",
 "calibre": "10×40mm Micro",
-"rec": "4",
-"rango": "90",
+"rec": "5",
 "precision": "0/30",
-"efecto": "-25RD",
-"pa": "A4-8x3 (L2x2T)",
+"efecto": "-20RD",
 "cap": "30",
 "marca": "Nokota",
-"base": "10",
-"dados": "d8"
+"req": "30",
+"especial": "-40 Evasión y Reflejos",
+"base": "9",
+"dados": "d12",
+"rango": "80",
+"pa": "A5/A5 (L4x2T)",
+"price": "1321",
+"quality": 1,
+"variants": [
+{
+"rango": "80",
+"pa": "A5/A5 (L4x2T)",
+"price": "1321"
+},
+{
+"rango": "90",
+"pa": "A4/A4 (L3x2T)",
+"price": "6605"
+},
+{
+"rango": "90",
+"pa": "A4/A4 (L3x2T)",
+"price": "26420"
+},
+{
+"rango": "90",
+"pa": "A4/A4 (L3x2T)",
+"price": "79260"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de precisión",
 "name": "Kyubi",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": ".308",
 "rec": "4",
-"rango": "300",
-"precision": "10",
-"efecto": "-2PA,-30RD",
-"pa": "5",
+"precision": "0",
+"efecto": "-2PA,-50RD",
 "cap": "20",
 "marca": "Tsunami",
-"base": "17",
-"dados": "2d8"
+"req": "60",
+"especial": "",
+"base": "14",
+"dados": "2d12",
+"rango": "230",
+"pa": "S6",
+"price": "2148",
+"quality": 1,
+"variants": [
+{
+"rango": "230",
+"pa": "S6",
+"price": "2148"
+},
+{
+"rango": "300",
+"pa": "S5",
+"price": "10740"
+},
+{
+"rango": "300",
+"pa": "S5",
+"price": "42960"
+},
+{
+"rango": "300",
+"pa": "S5",
+"price": "128880"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de precisión",
 "name": "SOR-22",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": ".50BMG",
 "rec": "5",
-"rango": "500",
-"precision": "10",
-"efecto": "-2PA,-40RD",
-"pa": "5",
+"precision": "5",
+"efecto": "-2PA,-70RD",
 "cap": "10",
 "marca": "Midnight Arms",
-"base": "20",
-"dados": "2d10"
+"req": "70",
+"especial": "",
+"base": "18",
+"dados": "2d12",
+"rango": "800",
+"pa": "S7",
+"price": "3482",
+"quality": 1,
+"variants": [
+{
+"rango": "800",
+"pa": "S7",
+"price": "3482"
+},
+{
+"rango": "1000",
+"pa": "S6",
+"price": "17410"
+},
+{
+"rango": "1000",
+"pa": "S6",
+"price": "69640"
+},
+{
+"rango": "1000",
+"pa": "S6",
+"price": "208920"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de precisión",
 "name": "Kolac",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": "22×126mm",
 "rec": "5",
-"rango": "400",
-"precision": "10",
-"efecto": "-5PA,-60RD",
-"pa": "6",
+"precision": "0",
+"efecto": "-5PA,-50RD",
 "cap": "6",
 "marca": "Rostović",
-"base": "25",
-"dados": "3d10"
+"req": "70",
+"especial": "",
+"base": "15",
+"dados": "3d10",
+"rango": "900",
+"pa": "S7",
+"price": "4898",
+"quality": 1,
+"variants": [
+{
+"rango": "900",
+"pa": "S7",
+"price": "4898"
+},
+{
+"rango": "1200",
+"pa": "S6",
+"price": "24490"
+},
+{
+"rango": "1200",
+"pa": "S6",
+"price": "97960"
+},
+{
+"rango": "1200",
+"pa": "S6",
+"price": "293880"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Rifles de precisión",
 "name": "M-179e Achilles",
 "tipo": "TECH",
-"modo": "SEMI/HIPER",
-"calibre": "4,7x10mm TF",
+"calibre": "4,7x33mm TF",
 "rec": "5",
-"rango": "90",
-"precision": "10/-10",
-"efecto": "-2PA,-25RD/-4PA,-50RD",
-"pa": "5/8",
+"precision": "0",
+"efecto": "-2PA,-40RD/-4PA,-80RD",
 "cap": "9",
 "marca": "Techtronika",
+"req": "50",
+"especial": "-40 Fortaleza",
 "base": "14/30",
-"dados": "3d8/d8"
+"dados": "3d8/d8",
+"rango": "80",
+"pa": "S6/C5-S6",
+"price": "6782",
+"quality": 1,
+"variants": [
+{
+"rango": "80",
+"pa": "S6/C5-S6",
+"price": "6782"
+},
+{
+"rango": "90",
+"pa": "S5/C4-S5",
+"price": "33910"
+},
+{
+"rango": "90",
+"pa": "S5/C4-S5",
+"price": "135640"
+},
+{
+"rango": "90",
+"pa": "S5/C4-S5",
+"price": "406920"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "R. de francotirador",
 "name": "SPT32 Grad",
 "tipo": "NORMAL",
-"modo": "SEMI",
 "calibre": "23×152mm",
 "rec": "5",
-"rango": "800",
-"precision": "20",
-"efecto": "-5PA,-70RD",
-"pa": "5",
+"precision": "10",
+"efecto": "-5PA,-80RD",
 "cap": "4",
 "marca": "Techtronika",
-"base": "30",
-"dados": "3d10"
+"req": "70",
+"especial": "",
+"base": "24",
+"dados": "3d12",
+"rango": "1700",
+"pa": "S8",
+"price": "8418",
+"quality": 1,
+"variants": [
+{
+"rango": "1700",
+"pa": "S8",
+"price": "8418"
+},
+{
+"rango": "2000",
+"pa": "S7",
+"price": "42090"
+},
+{
+"rango": "2000",
+"pa": "S7",
+"price": "168360"
+},
+{
+"rango": "2000",
+"pa": "S7",
+"price": "505080"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "R. de francotirador",
 "name": "Nekomata",
 "tipo": "TECH",
-"modo": "SEMI/HIPER",
 "calibre": "15×80mm TS",
 "rec": "5",
-"rango": "400",
-"precision": "20/-10",
-"efecto": "-3PA,-30RD/-6PA,-60RD",
-"pa": "5/8",
+"precision": "10/-20",
+"efecto": "-3PA,-50RD/-6PA,-100RD",
 "cap": "4",
 "marca": "Tsunami",
+"req": "70",
+"especial": "-60 Fortaleza",
 "base": "20/40",
-"dados": "3d10/d10"
+"dados": "3d10/d10",
+"rango": "800",
+"pa": "S7/C5-S7",
+"price": "10872",
+"quality": 1,
+"variants": [
+{
+"rango": "800",
+"pa": "S7/C5-S7",
+"price": "10872"
+},
+{
+"rango": "1000",
+"pa": "S6/C4-S6",
+"price": "54360"
+},
+{
+"rango": "1000",
+"pa": "S6/C4-S6",
+"price": "217440"
+},
+{
+"rango": "1000",
+"pa": "S6/C4-S6",
+"price": "652320"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "R. de francotirador",
 "name": "Ashura",
 "tipo": "SMART",
-"modo": "SEMI",
 "calibre": "12.7×70mm Micro",
 "rec": "5",
-"rango": "300",
-"precision": "-10/50",
-"efecto": "-2PA,-40RD",
-"pa": "5 (L3x3T)",
+"precision": "0/50",
+"efecto": "-2PA,-60RD",
 "cap": "1",
 "marca": "Tsunami",
-"base": "20",
-"dados": "2d10"
+"req": "50",
+"especial": "-60 Evasión y Reflejos",
+"base": "25",
+"dados": "d20",
+"rango": "200",
+"pa": "S6 (L4x4T)",
+"price": "11847",
+"quality": 1,
+"variants": [
+{
+"rango": "200",
+"pa": "S6 (L4x4T)",
+"price": "11847"
+},
+{
+"rango": "300",
+"pa": "S5 (L3x3T)",
+"price": "59235"
+},
+{
+"rango": "300",
+"pa": "S5 (L3x3T)",
+"price": "236940"
+},
+{
+"rango": "300",
+"pa": "S5 (L3x3T)",
+"price": "710820"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "DB-2 Testera",
 "tipo": "NORMAL",
-"modo": "DOBLE",
 "calibre": "Cal. 10",
-"rec": "2x1",
-"rango": "40",
-"precision": "10",
+"rec": "4",
+"precision": "0",
 "efecto": "-4PA",
-"pa": "5",
 "cap": "2",
 "marca": "Rostović",
-"base": "15",
-"dados": "4d8"
+"req": "50",
+"especial": "",
+"base": "8",
+"dados": "8d8",
+"rango": "20",
+"pa": "S6",
+"price": "674",
+"quality": 1,
+"variants": [
+{
+"rango": "20",
+"pa": "S6",
+"price": "674"
+},
+{
+"rango": "30",
+"pa": "S5",
+"price": "3370"
+},
+{
+"rango": "30",
+"pa": "S5",
+"price": "13480"
+},
+{
+"rango": "30",
+"pa": "S5",
+"price": "40440"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "DB-4 Igla",
 "tipo": "NORMAL",
-"modo": "DOBLE",
 "calibre": "Cal. 10",
 "rec": "2x1",
-"rango": "70",
-"precision": "20",
+"precision": "0",
 "efecto": "-4PA",
-"pa": "5",
 "cap": "2",
 "marca": "Rostović",
-"base": "22",
-"dados": "4d8"
+"req": "50",
+"especial": "",
+"base": "12",
+"dados": "4d8",
+"rango": "40",
+"pa": "S6",
+"price": "720",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "S6",
+"price": "720"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "3600"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "14400"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "43200"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "Carnage",
 "tipo": "NORMAL",
-"modo": "PUMP",
 "calibre": "Cal. 4",
-"rec": "3x1",
-"rango": "80",
-"precision": "10",
+"rec": "2x1",
+"precision": "0",
 "efecto": "-5PA",
-"pa": "6",
 "cap": "4",
 "marca": "Budget Arms",
-"base": "22",
-"dados": "4d10"
+"req": "70",
+"especial": "",
+"base": "16",
+"dados": "4d10",
+"rango": "70",
+"pa": "S7",
+"price": "936",
+"quality": 1,
+"variants": [
+{
+"rango": "70",
+"pa": "S7",
+"price": "936"
+},
+{
+"rango": "80",
+"pa": "S6",
+"price": "4680"
+},
+{
+"rango": "80",
+"pa": "S6",
+"price": "18720"
+},
+{
+"rango": "80",
+"pa": "S6",
+"price": "56160"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "M2038 Tactician",
 "tipo": "NORMAL",
-"modo": "PUMP",
 "calibre": "Cal. 12",
 "rec": "2x1",
-"rango": "80",
 "precision": "10",
 "efecto": "-3PA",
-"pa": "5",
-"cap": "8",
+"cap": "10",
 "marca": "Constitutional Arms",
-"base": "22",
-"dados": "4d6"
+"req": "50",
+"especial": "",
+"base": "14",
+"dados": "4d6",
+"rango": "60",
+"pa": "S7",
+"price": "814",
+"quality": 1,
+"variants": [
+{
+"rango": "60",
+"pa": "S7",
+"price": "814"
+},
+{
+"rango": "70",
+"pa": "S6",
+"price": "4070"
+},
+{
+"rango": "70",
+"pa": "S6",
+"price": "16280"
+},
+{
+"rango": "70",
+"pa": "S6",
+"price": "48840"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "Crusher",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": "Cal. 12",
 "rec": "5",
-"rango": "60",
 "precision": "0",
 "efecto": "-3PA",
-"pa": "5",
 "cap": "12",
 "marca": "Militech",
-"base": "15",
-"dados": "4d6"
+"req": "50",
+"especial": "",
+"base": "10",
+"dados": "4d6",
+"rango": "40",
+"pa": "S6",
+"price": "928",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "S6",
+"price": "928"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "4640"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "18560"
+},
+{
+"rango": "50",
+"pa": "S5",
+"price": "55680"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "VST-37 Pozhar",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": "Cal. 12",
 "rec": "5",
-"rango": "60",
-"precision": "-10",
+"precision": "-20",
 "efecto": "-3PA",
-"pa": "5",
 "cap": "12",
 "marca": "Techtronika",
-"base": "15",
-"dados": "4d6"
+"req": "50",
+"especial": "",
+"base": "10",
+"dados": "4d6",
+"rango": "40",
+"pa": "A5",
+"price": "1047",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "A5",
+"price": "1047"
+},
+{
+"rango": "50",
+"pa": "A4",
+"price": "5235"
+},
+{
+"rango": "50",
+"pa": "A4",
+"price": "20940"
+},
+{
+"rango": "50",
+"pa": "A4",
+"price": "62820"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "DB-2 Satara",
 "tipo": "TECH",
-"modo": "DOBLE/HIPER",
 "calibre": "Cal. 10 F",
 "rec": "2x1",
-"rango": "70",
 "precision": "0/-20",
-"efecto": "-2PA,-20RD/-6PA,-40RD",
-"pa": "5/8",
+"efecto": "-2PA,-20RD/-4PA,-40RD",
 "cap": "2",
 "marca": "Rostović",
-"base": "14/30",
-"dados": "3d8/d8"
+"req": "50",
+"especial": "-40 Fortaleza",
+"base": "12/28",
+"dados": "4d8/2d8",
+"rango": "40",
+"pa": "S6/C4-S6",
+"price": "1604",
+"quality": 1,
+"variants": [
+{
+"rango": "40",
+"pa": "S6/C4-S6",
+"price": "1604"
+},
+{
+"rango": "50",
+"pa": "S5/C3-S5",
+"price": "8020"
+},
+{
+"rango": "50",
+"pa": "S5/C3-S5",
+"price": "32080"
+},
+{
+"rango": "50",
+"pa": "S5/C3-S5",
+"price": "96240"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "DB-4 Palica",
 "tipo": "SMART",
-"modo": "DOBLE",
 "calibre": "15×55mm Micro",
 "rec": "2x1",
-"rango": "50",
 "precision": "25",
 "efecto": "-2PA,-15RD",
-"pa": "5 (L3x1T)",
 "cap": "2",
 "marca": "Rostović",
-"base": "10",
-"dados": "4d6"
+"req": "40",
+"especial": "-40 Evasión y Reflejos",
+"base": "4",
+"dados": "5d8",
+"rango": "30",
+"pa": "6 (L4x2T)",
+"price": "1847",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "6 (L4x2T)",
+"price": "1847"
+},
+{
+"rango": "40",
+"pa": "5 (L3x2T)",
+"price": "9235"
+},
+{
+"rango": "40",
+"pa": "5 (L3x2T)",
+"price": "36940"
+},
+{
+"rango": "40",
+"pa": "5 (L3x2T)",
+"price": "110820"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Escopetas",
 "name": "L-69 Zhuo",
 "tipo": "SMART",
-"modo": "SEMI",
 "calibre": "18×70mm Micro",
 "rec": "5",
-"rango": "60",
 "precision": "30",
-"efecto": "-2PA,-15RD",
-"pa": "5 (L2x3T)",
+"efecto": "-2PA,-20RD",
 "cap": "4",
 "marca": "Kang Tao",
-"base": "10",
-"dados": "4d6"
+"req": "40",
+"especial": "-30 Evasión y Reflejos",
+"base": "8",
+"dados": "4d10",
+"rango": "30",
+"pa": "6 (L3x3T)",
+"price": "2423",
+"quality": 1,
+"variants": [
+{
+"rango": "30",
+"pa": "6 (L3x3T)",
+"price": "2423"
+},
+{
+"rango": "40",
+"pa": "5 (L2x3T)",
+"price": "12115"
+},
+{
+"rango": "40",
+"pa": "5 (L2x3T)",
+"price": "48460"
+},
+{
+"rango": "40",
+"pa": "5 (L2x3T)",
+"price": "145380"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Armas pesadas",
 "name": "M2067 Defender",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": "5.56x45mm",
 "rec": "8",
-"rango": "150",
-"precision": "-30",
-"efecto": "-1PA,-15RD",
-"pa": "A3",
+"precision": "-20",
+"efecto": "-1PA, -30RD",
 "cap": "80",
 "marca": "Constitutional Arms",
-"base": "14",
-"dados": "d8"
+"req": "60",
+"especial": "",
+"base": "12",
+"dados": "2d8",
+"rango": "400",
+"pa": "A4",
+"price": "8156",
+"quality": 1,
+"variants": [
+{
+"rango": "400",
+"pa": "A4",
+"price": "8156"
+},
+{
+"rango": "500",
+"pa": "A3",
+"price": "40780"
+},
+{
+"rango": "500",
+"pa": "A3",
+"price": "163120"
+},
+{
+"rango": "500",
+"pa": "A3",
+"price": "489360"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Armas pesadas",
 "name": "MA70 HB",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": ".308",
 "rec": "8",
-"rango": "250",
-"precision": "-30",
-"efecto": "-3PA,-40RD",
-"pa": "A4",
+"precision": "-40",
+"efecto": "-2PA,-50RD",
 "cap": "60",
 "marca": "Midnight Arms",
-"base": "15",
-"dados": "2d8"
+"req": "80",
+"especial": "",
+"base": "12",
+"dados": "2d12",
+"rango": "180",
+"pa": "A5",
+"price": "12147",
+"quality": 1,
+"variants": [
+{
+"rango": "180",
+"pa": "A5",
+"price": "12147"
+},
+{
+"rango": "250",
+"pa": "A4",
+"price": "60735"
+},
+{
+"rango": "250",
+"pa": "A4",
+"price": "242940"
+},
+{
+"rango": "250",
+"pa": "A4",
+"price": "728820"
+}
+]
 },
 {
 "kind": "weapon",
 "cat": "Armas pesadas",
 "name": "Mk. 31 HMG",
 "tipo": "NORMAL",
-"modo": "AUTO",
 "calibre": ".50 BMG",
 "rec": "15",
-"rango": "400",
-"precision": "-30",
-"efecto": "-4PA,-50RD",
-"pa": "A4",
+"precision": "-50",
+"efecto": "-2PA,-70RD",
 "cap": "200",
 "marca": "Militech",
-"base": "20",
-"dados": "2d10"
+"req": "80",
+"especial": "",
+"base": "16",
+"dados": "2d12",
+"rango": "300",
+"pa": "A5",
+"price": "15785",
+"quality": 1,
+"variants": [
+{
+"rango": "300",
+"pa": "A5",
+"price": "15785"
+},
+{
+"rango": "400",
+"pa": "A4",
+"price": "78925"
+},
+{
+"rango": "400",
+"pa": "A4",
+"price": "315700"
+},
+{
+"rango": "400",
+"pa": "A4",
+"price": "947100"
+}
+]
 },
 {
 "kind": "weapon",
@@ -3851,7 +5107,7 @@ null
 "Precio": "50",
 "Aplicación": "Inhalación",
 "Duración": "3T (6T*)",
-"Efecto": "Recupera 5 (10**) de Vitalidad (-1 sangrado***)"
+"Efecto": "Recupera 3 (6**) + Vel. Curación (2**) de Vitalidad (-1 sangrado***)"
 }
 },
 {
@@ -3862,7 +5118,7 @@ null
 "Precio": "100",
 "Aplicación": "Inhalación",
 "Duración": "3T (6T*)",
-"Efecto": "Recupera 10 (20**) de Vitalidad (-2 sangrado***)"
+"Efecto": "Recupera 4 (8**) + Vel. Curación x 2 (4**) de Vitalidad (-2 sangrado***)"
 }
 },
 {
@@ -3873,7 +5129,7 @@ null
 "Precio": "200",
 "Aplicación": "Inhalación",
 "Duración": "3T (6T*)",
-"Efecto": "Recupera 15 (30**) de Vitalidad (-3 sangrado***)"
+"Efecto": "Recupera 5 (10**) + Vel. Curación x 3 (6**) de Vitalidad (-3 sangrado***)"
 }
 },
 {
@@ -3883,7 +5139,7 @@ null
 "attrs": {
 "Precio": "100",
 "Aplicación": "Inyectable",
-"Efecto": "Recupera 30% (60%**) de Vitalidad (-1 sangrado***)"
+"Efecto": "Recupera 10+2D10 (20+4D10**) de Vitalidad (-1 sangrado***)"
 }
 },
 {
@@ -3893,7 +5149,7 @@ null
 "attrs": {
 "Precio": "200",
 "Aplicación": "Inyectable",
-"Efecto": "Recupera 50% (100%**) de Vitalidad  (-2 sangrado***)"
+"Efecto": "Recupera 15+3D10 (30+6D10**) de Vitalidad (-2 sangrado***)"
 }
 },
 {
@@ -3903,7 +5159,7 @@ null
 "attrs": {
 "Precio": "400",
 "Aplicación": "Inyectable",
-"Efecto": "Recupera 80% (100%**) de Vitalidad  (-3 sangrado***)"
+"Efecto": "Recupera Recupera 20+4D10 (40+8D10**) de Vitalidad (-3 sangrado***)"
 }
 },
 {
@@ -4259,7 +5515,7 @@ null
 "name": "CQO Kanone MINI Mk.72",
 "attrs": {
 "Efecto": "+10 Precisión, +15 Rango de tiro, -1 PA apuntado",
-"Precio": "1600",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4269,7 +5525,7 @@ null
 "name": "Type 2067",
 "attrs": {
 "Efecto": "+5 Precisión, +5 Rango de tiro, -10 Penalizador por fuego automático",
-"Precio": "1300",
+"Precio": "800",
 "Marca": "Kang Tao"
 }
 },
@@ -4279,7 +5535,7 @@ null
 "name": "Handyman",
 "attrs": {
 "Efecto": "+10 Precisión, +10 Rango de tiro, -10 Penalizador al apuntar",
-"Precio": "3700",
+"Precio": "500",
 "Marca": "SoftSys"
 }
 },
@@ -4289,7 +5545,7 @@ null
 "name": "Kanetsugu",
 "attrs": {
 "Efecto": "+5 Precisión, +5 Rango de tiro, +5 Crítico",
-"Precio": "4500",
+"Precio": "800",
 "Marca": "Arasaka"
 }
 },
@@ -4308,7 +5564,7 @@ null
 "name": "ClearVue Mk.8",
 "attrs": {
 "Efecto": "+15 Precisión, x3 Rango de tiro, -1 PA apuntado",
-"Precio": "2900",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4318,7 +5574,7 @@ null
 "name": "Mk.2x Grandstand",
 "attrs": {
 "Efecto": "+20 Precisión, x4 Rango de tiro, -1 PA apuntado",
-"Precio": "3400",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4328,7 +5584,7 @@ null
 "name": "E255 Percipient",
 "attrs": {
 "Efecto": "+25 Precisión, x5 Rango de tiro, -1 PA apuntado",
-"Precio": "4200",
+"Precio": "500",
 "Marca": "Nokota"
 }
 },
@@ -4338,7 +5594,7 @@ null
 "name": "Jue",
 "attrs": {
 "Efecto": "+35 Precisión, x10 Rango de tiro, +2 PA apuntado, +1 Letalidad",
-"Precio": "5000",
+"Precio": "800",
 "Marca": "Kang Tao"
 }
 },
@@ -4348,7 +5604,7 @@ null
 "name": "SO-21 Saika",
 "attrs": {
 "Efecto": "+15 Precisión, x3 Rango de tiro, -1 PA apuntado, +5 crítico",
-"Precio": "5700",
+"Precio": "500",
 "Marca": "Arasaka"
 }
 },
@@ -4358,7 +5614,7 @@ null
 "name": "E305 Prospecta",
 "attrs": {
 "Efecto": "+30 Precisión, x15 Rango de tiro, +3 PA apuntado, +2 Letalidad",
-"Precio": "12000",
+"Precio": "800",
 "Marca": "Nokota"
 }
 },
@@ -4368,7 +5624,7 @@ null
 "name": "Gaki",
 "attrs": {
 "Efecto": "+40 Precisión, x20 Rango de tiro, +4 PA apuntado, +2 Letalidad",
-"Precio": "14000",
+"Precio": "500",
 "Marca": "Tsunami"
 }
 },
@@ -4378,7 +5634,7 @@ null
 "name": "HPO Kanone MAX Mk.77",
 "attrs": {
 "Efecto": "+30 Precisión, x30 Rango de tiro, +4 PA apuntado, +2 Letalidad",
-"Precio": "15000",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4388,7 +5644,7 @@ null
 "name": "CS-1 Taipan",
 "attrs": {
 "Efecto": "Reducción de sonido 50%",
-"Precio": "500",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4398,7 +5654,7 @@ null
 "name": "XC-10 Strix",
 "attrs": {
 "Efecto": "Reducción de sonido 75%",
-"Precio": "1500",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4408,7 +5664,7 @@ null
 "name": "TSX Tocororo",
 "attrs": {
 "Efecto": "+5 Crítico, Reducción de sonido 75%",
-"Precio": "7000",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4418,7 +5674,7 @@ null
 "name": "XC-10 Cetus",
 "attrs": {
 "Efecto": "+5 Crítico, +1 Letalidad, Reducción de sonido 75%",
-"Precio": "8000",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4428,7 +5684,7 @@ null
 "name": "RC-7 Yokai",
 "attrs": {
 "Efecto": "+5 Precisión, -5 Penalizador por fuego automático",
-"Precio": "2800",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4438,7 +5694,7 @@ null
 "name": "RC-7 Kutrub",
 "attrs": {
 "Efecto": "-15 Penalizador por fuego automático",
-"Precio": "3000",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4448,7 +5704,7 @@ null
 "name": "RC-7 Liger",
 "attrs": {
 "Efecto": "+5 Precisión, -1 PA",
-"Precio": "5200",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4458,7 +5714,7 @@ null
 "name": "RC-7 Dybbuk",
 "attrs": {
 "Efecto": "+5 Precisión, -1 PA, +5 Crítico",
-"Precio": "6000",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4468,7 +5724,7 @@ null
 "name": "RC-7 Babaroga",
 "attrs": {
 "Efecto": "-15 Penalizador por fuego automático, -1 PA Auto, +5 Crítico Auto 2",
-"Precio": "6500",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4478,7 +5734,7 @@ null
 "name": "RC-7 Zaar",
 "attrs": {
 "Efecto": "+5 Precisión, -10 Penalizador por fuego automático",
-"Precio": "3000",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4488,7 +5744,7 @@ null
 "name": "RC-7 Ifrit",
 "attrs": {
 "Efecto": "-20 Penalizador por fuego automático",
-"Precio": "3500",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4498,7 +5754,7 @@ null
 "name": "RC-7 Aswang",
 "attrs": {
 "Efecto": "-15 Penalizador por fuego automático, -1 PA Auto",
-"Precio": "5800",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4508,7 +5764,7 @@ null
 "name": "RC-7 Varkolak",
 "attrs": {
 "Efecto": "+10 Precisión, -1 PA, +5 Crítico",
-"Precio": "7500",
+"Precio": "500",
 "Marca": "Militech"
 }
 },
@@ -4518,7 +5774,7 @@ null
 "name": "RC-7 Strigoi",
 "attrs": {
 "Efecto": "-20 Penalizador por fuego automático, -1 PA Auto, +5 Crítico Auto 3",
-"Precio": "8500",
+"Precio": "800",
 "Marca": "Militech"
 }
 },
@@ -4527,11 +5783,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping I",
 "attrs": {
-"Precio": "500",
+"Precio": "2000",
 "RAM": "2",
-"PA": "3",
+"PA": "5",
 "Duración": "3T",
-"Efecto": "Revela los dispositivos cercanos conectados una red local. 15m radio"
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. 30m radio"
 }
 },
 {
@@ -4539,11 +5795,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping II",
 "attrs": {
-"Precio": "2500",
-"RAM": "4",
-"PA": "3",
-"Duración": "4T",
-"Efecto": "Revela los dispositivos cercanos conectados una red local. 25m radio"
+"Precio": "10000",
+"RAM": "3",
+"PA": "5",
+"Duración": "3T",
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. 30m radio"
 }
 },
 {
@@ -4551,11 +5807,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping III",
 "attrs": {
-"Precio": "12500",
-"RAM": "6",
-"PA": "3",
-"Duración": "5T",
-"Efecto": "Revela los dispositivos cercanos conectados una red local. 50m radio"
+"Precio": "100000",
+"RAM": "3",
+"PA": "5",
+"Duración": "3T",
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. +10 Defensas vs enemigos afectados. 30m radio"
 }
 },
 {
@@ -4563,10 +5819,10 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Silencio I",
 "attrs": {
-"Precio": "500",
+"Precio": "2000",
 "RAM": "3",
 "PA": "3",
-"Duración": "10T",
+"Duración": "30T",
 "Efecto": "Deshabilita las comunicaciones del objetivo"
 }
 },
@@ -4575,10 +5831,10 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Silencio II",
 "attrs": {
-"Precio": "2500",
+"Precio": "10000",
 "RAM": "5",
 "PA": "3",
-"Duración": "10T",
+"Duración": "30T",
 "Efecto": "Deshabilita las comunicaciones del objetivo. Genera un loop de respuesta por parte del objetivo mientras se encuentre con vida"
 }
 },
@@ -4587,11 +5843,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Borrado De Memoria I",
 "attrs": {
-"Precio": "2000",
-"RAM": "4",
-"PA": "3",
+"Precio": "5000",
+"RAM": "5",
+"PA": "4",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo reduciendo en 4 sus PA"
+"Efecto": "Causa confusión en el enemigo. -4PA"
 }
 },
 {
@@ -4599,11 +5855,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Borrado De Memoria II",
 "attrs": {
-"Precio": "10000",
+"Precio": "25000",
 "RAM": "6",
-"PA": "3",
+"PA": "6",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo reduciendo en 8 sus PA"
+"Efecto": "Causa confusión en el enemigo. -8PA"
 }
 },
 {
@@ -4611,71 +5867,215 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Borrado De Memoria III",
 "attrs": {
-"Precio": "100000",
-"RAM": "8",
+"Precio": "250000",
+"RAM": "6",
+"PA": "6",
+"Duración": "INSTAN.",
+"Efecto": "Causa confusión en el enemigo. -12PA"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Falla",
+"attrs": {
+"Precio": "700",
+"RAM": "4",
 "PA": "3",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo reduciendo en 12 sus PA"
+"Efecto": "Causa una falla menor en dispositivos pequeños. Interferencia de radio, malfuncionamiento menor"
 }
 },
 {
 "kind": "item",
-"cat": "Quickhacks · Control",
-"name": "Control I",
+"cat": "Quickhacks · Dispositivos",
+"name": "Sobrecarga",
+"attrs": {
+"Precio": "90000",
+"RAM": "5",
+"PA": "3",
+"Duración": "INSTAN.",
+"Efecto": "Causa una falla mayor en dispositivos pequeños que causa que sean destruidos afectando su entorno"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Desactivar",
 "attrs": {
 "Precio": "500",
-"RAM": "2",
-"PA": "5",
-"Duración": "CON",
-"Efecto": "Permite tomar control de artefáctos electrónicos pequeños que no esten conectados a un sistema orgánico (Ej: cámaras)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Control",
-"name": "Control II",
-"attrs": {
-"Precio": "2500",
 "RAM": "4",
+"PA": "3",
+"Duración": "INSTAN.",
+"Efecto": "Desactiva artefactos electrónicos, como cámaras o torretas"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Cambiar Objetivo",
+"attrs": {
+"Precio": "25000",
+"RAM": "6",
 "PA": "5",
 "Duración": "CON",
-"Efecto": "Permite tomar control de artefáctos electrónicos grandes que no esten conectados a un sistema orgánico (Ej: vehículos)"
+"Efecto": "Cambia el sistema amigo-enemigo de torretas y detectores"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Control",
+"attrs": {
+"Precio": "150000",
+"RAM": "6",
+"PA": "8",
+"Duración": "CON",
+"Efecto": "Permite tomar control de artefáctos electrónicos"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Acelerar",
+"attrs": {
+"Precio": "12000",
+"RAM": "6",
+"PA": "4",
+"Duración": "1T",
+"Efecto": "Causa aceleración máxima en vehículos pero reduce su maniobrabilidad"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Frenado De Emergencia",
+"attrs": {
+"Precio": "120000",
+"RAM": "8",
+"PA": "8",
+"Duración": "1T",
+"Efecto": "El vehículo frena de repente"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Dispositivos",
+"name": "Autodestrucción",
+"attrs": {
+"Precio": "200000",
+"RAM": "10",
+"PA": "10",
+"Duración": "1T",
+"Efecto": "Sobrecarga el motor del vehículo destruyendolo"
 }
 },
 {
 "kind": "item",
 "cat": "Quickhacks · Control",
-"name": "Reiniciar Sistema I",
+"name": "Reiniciar Opticas I",
 "attrs": {
 "Precio": "3000",
 "RAM": "4",
 "PA": "6",
-"Duración": "2(5)T",
-"Efecto": "Reinicia las ópticas del objetivo (puede ser utilizado en cámaras)"
+"Duración": "2T",
+"Efecto": "Reinicia las ópticas del objetivo reduciendo su percepción. -20 Percepción y Puntería"
 }
 },
 {
 "kind": "item",
 "cat": "Quickhacks · Control",
-"name": "Reiniciar Sistema II",
+"name": "Reiniciar Opticas II",
 "attrs": {
 "Precio": "15000",
 "RAM": "6",
 "PA": "6",
-"Duración": "2(5)T",
-"Efecto": "Reinicia los brazos o piernas del objetivo. Puede ser utilizado en dispositivos de vigilancia complejos (Ej: scanner biométrico)"
+"Duración": "2T",
+"Efecto": "Reinicia las ópticas del objetivo reduciendo su percepción. -40 Percepción y Puntería"
 }
 },
 {
 "kind": "item",
 "cat": "Quickhacks · Control",
-"name": "Reiniciar Sistema III",
+"name": "Reiniciar Opticas III",
 "attrs": {
 "Precio": "150000",
 "RAM": "8",
 "PA": "6",
-"Duración": "2(5)T",
-"Efecto": "Reinicia todos los sistemas no vitales del objetivo. Puede ser utilizado en dispositivos de vigilancia complejos (Ej: scanner de adn)"
+"Duración": "2T",
+"Efecto": "Reinicia las ópticas del objetivo reduciendo su percepción. -60 Percepción y Puntería"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Error De Cyberware I",
+"attrs": {
+"Precio": "4000",
+"RAM": "4",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Inhabilita un Cyberware a elección"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Error De Cyberware II",
+"attrs": {
+"Precio": "20000",
+"RAM": "6",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Inhabilita un Cyberware a elección y causa 5+3d6 de daño Eléctrico"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Error De Cyberware III",
+"attrs": {
+"Precio": "200000",
+"RAM": "8",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Inhabilita un Cyberware a elección, los activables entran en Cooldown por la duración de este Quickhack y causa 5+3d6 de daño Eléctrico"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Impedir Movimiento I",
+"attrs": {
+"Precio": "3000",
+"RAM": "4",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Reduce la movilidad del objetivo. PA para movimiento x 2"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Impedir Movimiento II",
+"attrs": {
+"Precio": "15000",
+"RAM": "6",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Reduce la movilidad del objetivo. PA para movimiento x 3"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Control",
+"name": "Impedir Movimiento III",
+"attrs": {
+"Precio": "150000",
+"RAM": "8",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "Reduce la movilidad del objetivo. PA para movimiento x 4"
 }
 },
 {
@@ -4683,7 +6083,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Glitch I",
 "attrs": {
-"Precio": "1200",
+"Precio": "2000",
 "RAM": "2",
 "PA": "4",
 "Duración": "2T",
@@ -4695,7 +6095,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Glitch II",
 "attrs": {
-"Precio": "6000",
+"Precio": "10000",
 "RAM": "4",
 "PA": "4",
 "Duración": "2T",
@@ -4707,7 +6107,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Glitch III",
 "attrs": {
-"Precio": "60000",
+"Precio": "100000",
 "RAM": "6",
 "PA": "4",
 "Duración": "2T",
@@ -4716,272 +6116,10 @@ null
 },
 {
 "kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Rompehielos I",
-"attrs": {
-"Precio": "2000",
-"RAM": "2",
-"PA": "4",
-"Duración": "2T",
-"Efecto": "-10 resistencia al siguiente hack. Atravieza resistencia a hacks"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Rompehielos II",
-"attrs": {
-"Precio": "10000",
-"RAM": "4",
-"PA": "4",
-"Duración": "2T",
-"Efecto": "-20 resistencia al siguiente hack. Atravieza resistencia a hacks"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Rompehielos III",
-"attrs": {
-"Precio": "100000",
-"RAM": "6",
-"PA": "4",
-"Duración": "2T",
-"Efecto": "-30 resistencia al siguiente hack. Atravieza resistencia a hacks"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Overclock I",
-"attrs": {
-"Precio": "1500",
-"RAM": "4",
-"PA": "8",
-"Duración": "5T",
-"Efecto": "Proporciona bonificadores a los implantes afectados (1 implante)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Overclock II",
-"attrs": {
-"Precio": "7500",
-"RAM": "6",
-"PA": "8",
-"Duración": "5T",
-"Efecto": "Proporciona bonificadores a los implantes afectado (2 implantes)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Overclock III",
-"attrs": {
-"Precio": "75000",
-"RAM": "8",
-"PA": "8",
-"Duración": "5T",
-"Efecto": "Proporciona bonificadores a los implantes afectado (3 implantes)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Icewall I",
-"attrs": {
-"Precio": "2000",
-"RAM": "1",
-"PA": "4",
-"Duración": "5T",
-"Efecto": "+10 Icewall"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Icewall II",
-"attrs": {
-"Precio": "10000",
-"RAM": "3",
-"PA": "4",
-"Duración": "5T",
-"Efecto": "+20 Icewall"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Soporte",
-"name": "Icewall III",
-"attrs": {
-"Precio": "100000",
-"RAM": "5",
-"PA": "4",
-"Duración": "5T",
-"Efecto": "Cancela el siguiente hack entrante"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Contagio I",
-"attrs": {
-"Precio": "2500",
-"RAM": "6",
-"PA": "10",
-"Duración": "3T",
-"Efecto": "2+1D6 de daño. Afecta a objetivos (máx. 3) a 10mts de distancia. Fortaleza 1/2"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Contagio II",
-"attrs": {
-"Precio": "12500",
-"RAM": "8",
-"PA": "10",
-"Duración": "3T",
-"Efecto": "2+2D6 de daño. Afecta a objetivos (máx. 4) a 10mts de distancia. Fortaleza 1/2"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Contagio III",
-"attrs": {
-"Precio": "62500",
-"RAM": "10",
-"PA": "10",
-"Duración": "3T",
-"Efecto": "2+3D6 de daño. Afecta a objetivos (máx. 5) a 10mts de distancia. Fortaleza 1/2"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Cortocircuito I",
-"attrs": {
-"Precio": "2000",
-"RAM": "1",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "10+2d6 daño por malfuncionamiento de implantes. (no-letal)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Cortocircuito II",
-"attrs": {
-"Precio": "10000",
-"RAM": "3",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "10+2d8 daño por malfuncionamiento de implantes. (no-letal)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Cortocircuito III",
-"attrs": {
-"Precio": "50000",
-"RAM": "5",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "10+2d10 daño por malfuncionamiento de implantes. (no-letal)"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Sobrecarga I",
-"attrs": {
-"Precio": "2000",
-"RAM": "3",
-"PA": "6",
-"Duración": "2T",
-"Efecto": "5+1d8 daño por sobrecalentamiento de implantes."
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Sobrecarga II",
-"attrs": {
-"Precio": "10000",
-"RAM": "5",
-"PA": "7",
-"Duración": "2T",
-"Efecto": "5+2d8 daño por sobrecalentamiento de implantes."
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Sobrecarga III",
-"attrs": {
-"Precio": "50000",
-"RAM": "7",
-"PA": "8",
-"Duración": "2T",
-"Efecto": "5+3d8 daño por sobrecalentamiento de implantes."
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Quemadura De Sinapsis I",
-"attrs": {
-"Precio": "3000",
-"RAM": "6",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "Causa daños dependiendo de la cantidad de RAM disponible. 10+(RAM máx.-RAM actual)x2"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Quemadura De Sinapsis II",
-"attrs": {
-"Precio": "15000",
-"RAM": "8",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "Causa daños dependiendo de la cantidad de RAM disponible. 10+(RAM máx.-RAM actual)x3"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Combate",
-"name": "Quemadura De Sinapsis III",
-"attrs": {
-"Precio": "75000",
-"RAM": "10",
-"PA": "5",
-"Duración": "INSTAN.",
-"Efecto": "Causa daños dependiendo de la cantidad de RAM disponible. 10+(RAM máx.-RAM actual)x4"
-}
-},
-{
-"kind": "item",
-"cat": "Quickhacks · Subterfugio",
-"name": "Fantasma",
-"attrs": {
-"RAM": "10",
-"PA": "4",
-"Duración": "2T",
-"Efecto": "Impide que el objetivo puede detectar al usuario hasta que el mismo realice una acción ofensiva"
-}
-},
-{
-"kind": "item",
 "cat": "Quickhacks · Control",
 "name": "Cyberpsicosis",
 "attrs": {
+"Precio": "500000",
 "RAM": "10",
 "PA": "8",
 "Duración": "5T",
@@ -4991,23 +6129,289 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Soporte",
+"name": "Icepick I",
+"attrs": {
+"Precio": "2000",
+"RAM": "2",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "-1 ICE enemigo"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Icepick II",
+"attrs": {
+"Precio": "10000",
+"RAM": "4",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "-3 ICE enemigo"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Icepick III",
+"attrs": {
+"Precio": "100000",
+"RAM": "6",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "-5 ICE enemigo"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Turbocharge I",
+"attrs": {
+"Precio": "4000",
+"RAM": "6",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "Proporciona bonificadores a los implantes afectados (1 implante)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Turbocharge II",
+"attrs": {
+"Precio": "20000",
+"RAM": "8",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "Proporciona bonificadores a los implantes afectados (2 implantes)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Turbocharge III",
+"attrs": {
+"Precio": "200000",
+"RAM": "10",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "Proporciona bonificadores a los implantes afectados (3 implantes)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
 "name": "Impulso",
 "attrs": {
-"RAM": "8",
+"Precio": "3000",
+"RAM": "5",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "+1 PA, +5 Defensas"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Impulso",
+"attrs": {
+"Precio": "15000",
+"RAM": "6",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "+1 PA, +10 Defensas"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Impulso",
+"attrs": {
+"Precio": "150000",
+"RAM": "7",
+"PA": "5",
+"Duración": "2T",
+"Efecto": "+2 PA, +15 Defensas"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Icewall I",
+"attrs": {
+"Precio": "3000",
+"RAM": "1",
 "PA": "4",
-"Duración": "4T",
-"Efecto": "+4 PA, +5 Crítico, +15 Defensas"
+"Duración": "5T",
+"Efecto": "+1 Icewall"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Icewall II",
+"attrs": {
+"Precio": "15000",
+"RAM": "3",
+"PA": "4",
+"Duración": "5T",
+"Efecto": "+2 Icewall"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Soporte",
+"name": "Icewall III",
+"attrs": {
+"Precio": "150000",
+"RAM": "5",
+"PA": "4",
+"Duración": "5T",
+"Efecto": "+3 Icewall"
 }
 },
 {
 "kind": "item",
 "cat": "Quickhacks · Combate",
-"name": "Nuke",
+"name": "Contagio I",
 "attrs": {
+"Precio": "5000",
+"RAM": "6",
+"PA": "10",
+"Duración": "3T",
+"Efecto": "D6 de daño. Afecta a objetivos (máx. 3) a 15mts de distancia.-10 Defensas (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Contagio II",
+"attrs": {
+"Precio": "25000",
+"RAM": "8",
+"PA": "10",
+"Duración": "3T",
+"Efecto": "2d6 de daño. Afecta a objetivos (máx. 4) a 15mts de distancia. -15 Defensas (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Contagio III",
+"attrs": {
+"Precio": "125000",
 "RAM": "10",
-"PA": "8",
+"PA": "10",
+"Duración": "3T",
+"Efecto": "2d6  de daño. Afecta a objetivos (máx. 5) a 15mts de distancia. -20 Defensas (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Cortocircuito I",
+"attrs": {
+"Precio": "5000",
+"RAM": "5",
+"PA": "5",
 "Duración": "INSTAN.",
-"Efecto": "Inflije 1d10 por cada punto de RAM utilizado en el ataque"
+"Efecto": "5+2d6 daño Eléctrico por malfuncionamiento de implantes. -2 PA. Doble daño a electrónicos (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Cortocircuito II",
+"attrs": {
+"Precio": "25000",
+"RAM": "6",
+"PA": "5",
+"Duración": "INSTAN.",
+"Efecto": "5+3d6 daño Eléctrico por malfuncionamiento de implantes. -4 PA. Doble daño a electrónicos (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Cortocircuito III",
+"attrs": {
+"Precio": "125000",
+"RAM": "7",
+"PA": "5",
+"Duración": "INSTAN.",
+"Efecto": "10+3d6 daño Eléctrico por malfuncionamiento de implantes. -6 PA. Doble daño a electrónicos (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Sobrecarga I",
+"attrs": {
+"Precio": "6000",
+"RAM": "3",
+"PA": "6",
+"Duración": "2T",
+"Efecto": "5+d6 daño Térmico por sobrecalentamiento de implantes. -10 RD General (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Sobrecarga II",
+"attrs": {
+"Precio": "30000",
+"RAM": "5",
+"PA": "7",
+"Duración": "2T",
+"Efecto": "5+2d6 daño Térmico por sobrecalentamiento de implantes. -20 RD General (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Sobrecarga III",
+"attrs": {
+"Precio": "150000",
+"RAM": "7",
+"PA": "8",
+"Duración": "2T",
+"Efecto": "5+3d6 daño Térmico por sobrecalentamiento de implantes. -30 RD General (no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Quemadura De Sinapsis I",
+"attrs": {
+"Precio": "8000",
+"RAM": "6",
+"PA": "5",
+"Duración": "INSTAN.",
+"Efecto": "Causa daños dependiendo de la cantidad de RAM usada. Base de RAM + D6 x cada 1 RAM usada (máx. 3)(no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Quemadura De Sinapsis II",
+"attrs": {
+"Precio": "40000",
+"RAM": "7",
+"PA": "6",
+"Duración": "INSTAN.",
+"Efecto": "Causa daños dependiendo de la cantidad de RAM usada. Base de RAM + D6 x cada 1 RAM usada (máx. 3)(no-letal)"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Combate",
+"name": "Quemadura De Sinapsis III",
+"attrs": {
+"Precio": "200000",
+"RAM": "8",
+"PA": "7",
+"Duración": "INSTAN.",
+"Efecto": "Causa daños dependiendo de la cantidad de RAM usada. Base de RAM + D10 x cada 1 RAM usada (máx. 3)(no-letal)"
 }
 }
 ]

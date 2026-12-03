@@ -60,13 +60,16 @@ function parseEffect(text) {
     if ((m = s.match(/enfriamiento.*?(\d+)\s*%/) || s.match(/(\d+)\s*% enfriamiento/))) { out.cdr += +m[1]; continue; }
     if ((m = s.match(/(\d+)\s*% carga de implantes/))) { out.loadPct += +m[1]; continue; }
     if (/\b(cuando|si|grupo)\b/.test(s)) continue;
+    let prev = null; // "+20 Pelea, Puntería, Tecnología": el número vale para cada objetivo de la lista
     for (let ph of s.split(/,| y /)) {
       ph = ph.trim();
+      if (prev && /^[a-z ]+$/.test(ph)) { out.mods.push({...prev, target: ph}); continue; }
+      prev = null;
       if ((m = ph.match(/^d (\d+)t$/))) { out.dur = +m[1]; continue; }
       if ((m = ph.match(/^cd (\d+)t$/))) { out.cd = +m[1]; continue; }
       if ((m = ph.match(/^ram (\d+)\s*\+\s*int\/10$/))) { out.mods.push({v: +m[1], set: true, target: 'ram', int10: true, when: null}); continue; }
       m = ph.match(/^([+-])?\s*(\d+)\s+(?:a (?:los |las |la )?)?(.+?)(?: al usar (.+))?$/);
-      if (m) out.mods.push({v: (m[1] === '-' ? -1 : 1) * m[2], set: !m[1], target: m[3], when: m[4] || null});
+      if (m) { prev = {v: (m[1] === '-' ? -1 : 1) * m[2], set: !m[1], target: m[3], when: m[4] || null}; out.mods.push(prev); }
     }
   }
   return out;
@@ -232,7 +235,7 @@ function blankCharacter() {
     attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 50, lvl: 0}])),
     skills: DEFAULT_SKILLS.map(([name, a, b]) => ({name, a, b, mod: 0, spec: false, custom: false})),
     traits: [], merits: [], implants: [], strain: 0, armor: {normal: 0, termal: 0, electrica: 0, quimica: 0, hack: 0},
-    items: [], paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
+    items: [], eddies: 0, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
 }
 
 // Completa campos faltantes (personajes importados o de versiones viejas) sin pisar lo existente.
@@ -241,6 +244,9 @@ function normalize(ch) {
   out.attrs = Object.fromEntries(ATTRS.map(([k]) => [k, {...b.attrs[k], ...(ch.attrs?.[k] || {})}]));
   out.armor = {...b.armor, ...(ch.armor || {})};
   for (const k of ['skills', 'traits', 'merits', 'implants', 'items']) if (!Array.isArray(out[k])) out[k] = b[k];
+  out.items.forEach(it => { it.quick = !!it.quick; });
+  // El "Acceso rápido" ahora se marca por objeto; el texto viejo pasa a las notas para no perderlo.
+  if (out.quick) { out.inventory = [out.inventory, 'Acceso rápido (anterior): ' + out.quick].filter(Boolean).join('\n\n'); out.quick = ''; }
   // Fichas viejas: agrega las habilidades por defecto que falten (ej. Estilo) y convierte la versión personalizada en la estándar.
   for (const s of out.skills) if (norm(s.name) === 'informatica') s.name = 'Tecnología'; // Tecnología reemplaza a Informática
   for (const t of out.traits) if (norm(t.skill) === 'informatica') t.skill = 'Tecnología';

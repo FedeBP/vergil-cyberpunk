@@ -75,7 +75,10 @@ const old = R.blankCharacter(); old.skills = old.skills.filter(x => x.name !== '
 assert.deepStrictEqual(R.normalize(old).skills.at(-1), {name: 'Estilo', a: 'det', b: 'det', mod: 0, spec: false, custom: false}, 'fichas viejas reciben Estilo');
 assert.strictEqual(ch.skills.find(x => x.name === 'Estilo').custom, false, 'el Estilo personalizado pasa a ser el estándar');
 const burya = CATALOG.items.find(i => i.name === 'RT-46 Burya');
-assert.deepStrictEqual([burya.base, burya.dados], ['18/34', '3d8/d8'], 'armas: daño separado por modo');
+assert.deepStrictEqual([burya.base, burya.dados, burya.variants.length, burya.variants[3].price], ['12/28', '3d8/d8', 4, '54840'], 'armas: daño por modo y 4 calidades');
+const chimera = CATALOG.implants.find(i => i.name === 'Arasaka Chimera');
+assert.deepStrictEqual([chimera.unique, chimera.costs[0], R.implantInfo({...chimera, tier: 1}).dur], [true, 34, 2], 'implante único (tier U), activable');
+assert.deepStrictEqual(R.parseEffect('+20 Pelea, Puntería, Tecnología').mods.map(m => [m.v, m.target]), [[20, 'pelea'], [20, 'punteria'], [20, 'tecnologia']], 'un número para varios objetivos');
 const ika = CATALOG.items.find(i => i.name === 'Ikazuchi');
 assert.deepStrictEqual([ika.base, ika.dados, ika.elem, ika.crit], ['POT', 'D6', [{dados: '2D6', tipo: 'Eléctrico'}], 5], 'cuerpo a cuerpo con daño eléctrico');
 assert.ok(!CATALOG.items.some(i => i.name === 'Sistema Operativo'), 'la tabla de Overclock no es un quickhack');
