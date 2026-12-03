@@ -251,7 +251,7 @@ function blankCharacter() {
     attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 50, lvl: 0}])),
     skills: DEFAULT_SKILLS.map(([name, a, b]) => ({name, a, b, mod: 0, spec: false, custom: false})),
     traits: [], merits: [], implants: [], strain: 0, armor: {normal: 0, termal: 0, electrica: 0, quimica: 0, hack: 0},
-    items: [], eddies: 0, stats: {vehiculo: 0, equipamiento: 0, economia: 0, cyberware: 0, contactos: 0}, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
+    items: [], eddies: 0, stats: {vehiculo: 0, equipamiento: 0, economia: 0, cyberware: 0, contactos: 0}, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', roleDetails: '', notes: ''};
 }
 
 // Completa campos faltantes (personajes importados o de versiones viejas) sin pisar lo existente.
@@ -268,8 +268,6 @@ function normalize(ch) {
   for (const k in out.stats) out.stats[k] = num(out.stats[k]);
   out.merits.forEach(m => { m.lvl = num(m.lvl) || 1; m.max = num(m.max) || 1; m.ranks = num(m.ranks) || 1; });
   out.items.forEach(it => { it.qty = num(it.qty); if (it.quality != null) it.quality = num(it.quality); it.quick = !!it.quick; if (it.kind === 'weapon') it.ammo = {normal: 0, termica: 0, electrica: 0, quimica: 0, ...it.ammo}; });
-  // El "Acceso rápido" ahora se marca por objeto; el texto viejo pasa a las notas para no perderlo.
-  if (out.quick) { out.inventory = [out.inventory, 'Acceso rápido (anterior): ' + out.quick].filter(Boolean).join('\n\n'); out.quick = ''; }
   // Fichas viejas: agrega las habilidades por defecto que falten (ej. Estilo) y convierte la versión personalizada en la estándar.
   for (const s of out.skills) if (norm(s.name) === 'informatica') s.name = 'Tecnología'; // Tecnología reemplaza a Informática
   for (const t of out.traits) if (norm(t.skill) === 'informatica') t.skill = 'Tecnología';
@@ -285,6 +283,6 @@ function normalize(ch) {
   return out;
 }
 
-globalThis.Rules = {F, norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFAULT_SKILLS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
+globalThis.Rules = {norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
   compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, humCost, nextTurn, groupOf, modCrit, damage, blankCharacter, normalize};
 })();

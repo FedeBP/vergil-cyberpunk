@@ -52,4 +52,4 @@ Los méritos generales (la tabla de la foto) están dentro de `tools/build_catal
 
 ## Instalar en el celular
 
-Abrir [la ficha](https://fedebp.github.io/vergil-cyberpunk/) desde Safari, después **Compartir → Agregar a pantalla de inicio**. Los datos quedan en el dispositivo; exportá el JSON para respaldarlos. La ficha guardada por la versión anterior se migra sola la primera vez.
+Abrir [la ficha](https://fedebp.github.io/vergil-cyberpunk/) desde Safari, después **Compartir → Agregar a pantalla de inicio**. Los datos quedan en el dispositivo; exportá el JSON para respaldarlos.

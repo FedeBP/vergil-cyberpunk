@@ -1,7 +1,7 @@
 'use strict';
 // Abreviaturas usadas en todo el archivo: c = personaje guardado, sh = ficha calculada (R.compute), im = implante, it = objeto,
 // i = índice en la lista guardada (los botones lo llevan en data-i). R = rules.js, C = catálogo generado del Excel.
-const R = Rules, {damage, groupOf, modCrit} = Rules, C = CATALOG, STORE = 'ficha-cyberpunk-v3', OLD = 'vergil-cyberpunk-v2';
+const R = Rules, {damage, groupOf, modCrit} = Rules, C = CATALOG, STORE = 'ficha-cyberpunk-v3';
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const sg = v => (v >= 0 ? '+' : '') + v;
 const $ = id => document.getElementById(id);
@@ -33,27 +33,11 @@ function refreshImplants(c) {
 const refresh = c => refreshImplants(refreshMerits(c));
 function addChar(c) { const id = uid(); db.chars[id] = refresh(R.normalize(c)); db.current = id; }
 
-// Convierte el guardado de la versión anterior (ficha fija de Vergil) al formato genérico.
-function fromV2(o) {
-  const c = R.blankCharacter();
-  Object.assign(c, {name: o.name, player: o.player, role: o.role, roleDesc: o.roleDesc, level: o.level, exp: o.exp,
-    vitality: o.vitality, luck: o.luck, resolution: o.resolution, notes: o.notes || ''});
-  for (const [k] of R.ATTRS) c.attrs[k].ini = +o.attrs?.[k] || 0;
-  for (const s of c.skills) { const id = R.norm(s.name); s.mod = +o.skillMods?.[id] || 0; s.spec = !!o.specialties?.[id]; }
-  c.traits = (o.traits || []).map(([text, skill]) => ({text, skill: String(skill).split(' / ')[0]}));
-  c.merits = (o.merits || []).map(m => ({...(catMerit(m.name) || {name: m.name, lvl: 1, req: '-', max: 1, desc: m.effect || ''}), ranks: 1}));
-  const a = o.armors || {};
-  c.armor = {normal: a.normal || 0, termal: a.thermal || 0, electrica: a.electric || 0, quimica: a.chemical || 0};
-  return c;
-}
-
 function load() {
   try { db = JSON.parse(localStorage.getItem(STORE)); } catch (e) { db = null; }
   if (!db?.chars || !Object.keys(db.chars).length) {
     db = {chars: {}};
-    let old = null;
-    try { old = JSON.parse(localStorage.getItem(OLD)); } catch (e) { /* sin guardado viejo */ }
-    addChar(old?.attrs ? fromV2(old) : fillResources(R.blankCharacter()));
+    addChar(fillResources(R.blankCharacter()));
   }
   for (const id in db.chars) clampResources(db.chars[id] = refresh(R.normalize(db.chars[id])));
   if (!db.chars[db.current]) db.current = Object.keys(db.chars)[0];
@@ -109,8 +93,8 @@ function warnings(c, sh) {
 }
 // Defensas, RD y secundarias.
 const statsBlock = (c, sh) => `<div class="grid four">${R.DEFENSES.map(([k, l, f]) => tile(l, sh.def[k], `<br>${f}`)).join('')}</div>
-  <div class="grid four" style="margin-top:10px">${R.RD.map(([k, l]) => tile('RD ' + l, sh.rd[k])).join('')}</div>
-  <div class="grid three" style="margin-top:10px">${R.SECONDARY.filter(s => !['ram', 'ramregen', 'icewall'].includes(s[0]) || sh.sec[s[0]].total).map(([k, l, f]) => tile(l, sh.sec[k], `<br>${f}`)).join('')}</div>`;
+  <div class="grid four mt-10">${R.RD.map(([k, l]) => tile('RD ' + l, sh.rd[k])).join('')}</div>
+  <div class="grid three mt-10">${R.SECONDARY.filter(s => !['ram', 'ramregen', 'icewall'].includes(s[0]) || sh.sec[s[0]].total).map(([k, l, f]) => tile(l, sh.sec[k], `<br>${f}`)).join('')}</div>`;
 
 // Hexágono de características como en la planilla: FUE arriba, DES/PER a la derecha, INT abajo, DET/CON a la izquierda.
 const HEX_POS = {fue: [0, -1], des: [0.75, -0.5], per: [0.75, 0.5], int: [0, 1], det: [-0.75, 0.5], con: [-0.75, -0.5]};
@@ -148,8 +132,8 @@ function skillsBody(c, sh) {
   }).join('');
   return `<p class="help">La base sale de la fórmula. Vos asignás los puntos (+/-); especialidad suma +20 y duplica tus puntos.</p>
     <div class="grid three">${plain('PH por nivel', sh.sec.ph.total, 'INT/5+5')}${plain('PH disponibles', pts.avail, `INT/2+30 + PH × ${c.level - 1} niveles`)}${plain('PH asignados', pts.spent, pts.spent > pts.avail ? 'Te pasaste' : `Quedan ${pts.avail - pts.spent}`, pts.spent > pts.avail ? 'bad' : 'emph')}</div>
-    <div class="card"><div class="skill-headers"><span style="text-align:left">HABILIDAD</span><span>PUNTOS</span><span>TOTAL</span><span>CRÍT.</span></div>${rows}
-    <div class="actions" style="margin-top:12px"><button class="btn" data-a="addSkill">+ Agregar habilidad</button></div></div>`;
+    <div class="card"><div class="skill-headers"><span class="left">HABILIDAD</span><span>PUNTOS</span><span>TOTAL</span><span>CRÍT.</span></div>${rows}
+    <div class="actions mt-12"><button class="btn" data-a="addSkill">+ Agregar habilidad</button></div></div>`;
 }
 function meritsBody(c, sh) {
   const lvls = [...new Set(C.merits.map(m => m.lvl))];
@@ -159,18 +143,18 @@ function meritsBody(c, sh) {
     return `<div class="merit"><div class="row"><div><span class="pill">N${m.lvl}</span> <b>${esc(m.name)}</b>${m.req && m.req !== '-' ? ` <span class="muted small">req. ${esc(m.req)}</span>` : ''}</div>
       <div class="actions">${m.max > 1 ? `<button class="btn tiny" data-a="rank" data-i="${i}" data-v="-1">−</button><span class="pill">${m.ranks}/${m.max}</span><button class="btn tiny" data-a="rank" data-i="${i}" data-v="1">+</button>` : ''}<button class="btn tiny ghost" data-a="delMerit" data-i="${i}" aria-label="Quitar mérito">✕</button></div></div>
       ${bad.length ? `<div class="red small">No cumple: ${esc(bad.join(', '))}</div>` : ''}
-      ${m.custom ? `<div class="field-grid" style="margin-top:8px">${field('Nombre', `merits.${i}.name`, m.name)}${field('Efecto', `merits.${i}.desc`, m.desc)}</div>` : `<div class="help">${esc(m.desc)}</div>`}
+      ${m.custom ? `<div class="field-grid mt-8">${field('Nombre', `merits.${i}.name`, m.name)}${field('Efecto', `merits.${i}.desc`, m.desc)}</div>` : `<div class="help">${esc(m.desc)}</div>`}
       ${chips.length ? `<div class="chips">${chips.map(t => `<span class="pill on">${esc(t)}${m.ranks > 1 ? ' ×' + m.ranks : ''}</span>`).join('')}</div>` : ''}</div>`;
   }).join('');
   return `<div class="card">${merits || '<p class="empty">Sin méritos.</p>'}
-    <label style="margin-top:12px">Agregar mérito</label><div class="select-roll"><select id="addMerit"><option value="">Elegí…</option>${lvls.map(l => `<optgroup label="Nivel ${l}">${C.merits.filter(m => m.lvl === l).map(m => opt('addMerit', m.name, m.name, l > c.level)).join('')}</optgroup>`).join('')}<option value="*">Personalizado…</option></select>
+    <label class="mt-12">Agregar mérito</label><div class="select-roll"><select id="addMerit"><option value="">Elegí…</option>${lvls.map(l => `<optgroup label="Nivel ${l}">${C.merits.filter(m => m.lvl === l).map(m => opt('addMerit', m.name, m.name, l > c.level)).join('')}</optgroup>`).join('')}<option value="*">Personalizado…</option></select>
     <button class="btn primary" data-a="addMerit">Agregar</button></div>${meritPreview(c, sh)}</div>`;
 }
 function traitsBody(c) {
   const skillOpts = sel => c.skills.map(s => `<option ${s.name === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
   return `<p class="help">Suman +20 a la tirada cuando aplican.</p><div class="card">
     ${c.traits.map((t, i) => `<div class="trait-row">${inp(`traits.${i}.text`, t.text, 'text', 'placeholder="Ej: Especialidad en Pelea con armas grandes"')}<select data-f="traits.${i}.skill">${skillOpts(t.skill)}</select><button class="btn tiny ghost" data-a="delTrait" data-i="${i}" aria-label="Quitar rasgo">✕</button></div>`).join('') || '<p class="empty">Sin rasgos.</p>'}
-    <div class="actions" style="margin-top:12px"><button class="btn" data-a="addTrait">+ Agregar rasgo</button></div></div>`;
+    <div class="actions mt-12"><button class="btn" data-a="addTrait">+ Agregar rasgo</button></div></div>`;
 }
 function renderPersonaje(c, sh) {
   const pts = sh.points, attrLeft = pts.ini.avail - pts.ini.spent + pts.attr.avail - pts.attr.spent, skillLeft = pts.skill.avail - pts.skill.spent;
@@ -243,7 +227,7 @@ function implantPreview(c) {
   const m = C.implants[ui.pick.addImplant];
   if (!m || ui.pick.addImplant === '' || ui.pick.addImplant === '*') return '';
   const why = R.cantInstall(c, m), when = R.implantInfo({...m, tier: 3}).when;
-  return preview(`<div class="eyebrow" style="color:var(--muted);font-size:9px">${esc(m.slot).toUpperCase()}</div><b>${esc(m.name)}</b>${m.desc ? `<div class="help">${esc(m.desc)}</div>` : ''}
+  return preview(`<div class="eyebrow kicker dim">${esc(m.slot).toUpperCase()}</div><b>${esc(m.name)}</b>${m.desc ? `<div class="help">${esc(m.desc)}</div>` : ''}
     ${why ? `<div class="red small">${esc(why)}</div>` : ''}${when ? `<div class="help">Sus efectos solo valen con ${esc(when)} activo.</div>` : ''}
     <ul class="effect-list">${m.tiers.map((t, k) => t ? `<li><strong>T${k + 1}</strong> · Humanidad ${m.costs[k]}${m.prices[k] ? ` · ${m.prices[k].toLocaleString('es-AR')} €$` : ''}<br>${esc(t)}</li>` : '').join('')}</ul>`);
 }
@@ -251,7 +235,7 @@ function itemPreview(c, sh, id) {
   const x = C.items[ui.pick[id]];
   if (!x || ui.pick[id] === '' || ui.pick[id] == null) return '';
   const body = x.kind === 'weapon' ? weaponKv({...blankWeapon(), skill: 'Puntería', ...x}, c, sh) : kv(Object.entries(x.attrs || {}));
-  return preview(`<div class="eyebrow" style="color:var(--muted);font-size:9px">${esc(x.cat).toUpperCase()}</div><b>${esc(x.name)}</b>${body}${x.notes ? `<div class="help">${esc(x.notes)}</div>` : ''}`);
+  return preview(`<div class="eyebrow kicker dim">${esc(x.cat).toUpperCase()}</div><b>${esc(x.name)}</b>${body}${x.notes ? `<div class="help">${esc(x.notes)}</div>` : ''}`);
 }
 function meritPreview(c, sh) {
   const m = ui.pick.addMerit && catMerit(ui.pick.addMerit);
@@ -268,7 +252,7 @@ function implantCard(c, sh, im, i) {
     <div class="actions"><button class="btn tiny" data-a="editImp" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delImp" data-i="${i}">Quitar</button></div></div>
         <div class="tier-wrap">${tierList(im).map(t => `<button class="tier-dot ${t === im.tier ? 'selected' : t < im.tier ? 'past' : ''}" data-a="tier" data-i="${i}" data-v="${t}" aria-label="Tier ${t}">${im.unique ? 'U' : t}</button>`).join('')}</div>
         ${chips.length ? `<div class="chips">${chips.map(t => `<span class="pill on">${esc(t)}</span>`).join('')}${x.dur ? '<span class="pill">solo activo</span>' : ''}${x.when ? `<span class="pill">solo con ${esc(x.when)} activo</span>` : ''}</div>` : ''}
-        ${edit ? `<div class="field-grid" style="margin-top:12px">${field('Nombre', `implants.${i}.name`, im.name)}<div class="field"><label>Ranura</label><select data-f="implants.${i}.slot">${R.SLOTS.map(s => `<option ${s === im.slot ? 'selected' : R.slotFull(c, s) ? 'disabled' : ''}>${s}${slotLabel(c, s)}</option>`).join('')}</select></div>
+        ${edit ? `<div class="field-grid mt-12">${field('Nombre', `implants.${i}.name`, im.name)}<div class="field"><label>Ranura</label><select data-f="implants.${i}.slot">${R.SLOTS.map(s => `<option ${s === im.slot ? 'selected' : R.slotFull(c, s) ? 'disabled' : ''}>${s}${slotLabel(c, s)}</option>`).join('')}</select></div>
           ${im.costs.map((v, k) => field(`Humanidad T${k + 1}`, `implants.${i}.costs.${k}`, v, 'number')).join('')}
           ${im.tiers.map((t, k) => area(`Tier ${k + 1}`, `implants.${i}.tiers.${k}`, t || '', 'Ej: +10 Reflejos, D 2T, CD 6T')).join('')}</div>
           <p class="help">Se aplica solo lo escrito como “+N Objetivo” (Percepción, Reflejos, PA, RD, Pelea…). “D 2T, CD 6T” lo vuelve activable: sus bonos valen solo activo. “+N X al usar Kerenzikov” vale con ese implante activo. “RAM N+INT/10” fija la RAM base. Los efectos de cada tier se suman.</p>`
@@ -278,7 +262,7 @@ function implantCard(c, sh, im, i) {
 function slotPicker(c, slot) {
   const l = C.implants.filter(i => i.slot === slot);
   return `<div class="slot-pick"><div class="select-roll"><select id="addImplant"><option value="">Elegí implante de ${esc(slot)}…</option>${l.map(i => opt('addImplant', C.implants.indexOf(i), i.name, R.cantInstall(c, i))).join('')}<option value="*">Personalizado…</option></select><button class="btn primary" data-a="addImplant">Instalar</button></div>
-    ${implantPreview(c)}<div class="actions" style="margin-top:8px"><button class="btn tiny ghost" data-a="pickSlot">Cancelar</button></div></div>`;
+    ${implantPreview(c)}<div class="actions mt-8"><button class="btn tiny ghost" data-a="pickSlot">Cancelar</button></div></div>`;
 }
 function implantsBody(c, sh) {
   const sorted = sortedImplants(c);
@@ -305,7 +289,7 @@ function renderPerfil(c, sh) {
   return heroCard(c) +
     heading('01', 'Personajes', 'Todo se guarda en este dispositivo. Exportá para pasarlo a otro.') +
     `<div class="card"><div class="select-roll"><select data-a-change="switch">${Object.entries(db.chars).map(([id, x]) => `<option value="${id}" ${id === db.current ? 'selected' : ''}>${esc(x.name || 'Sin nombre')}${x.player ? ' — ' + esc(x.player) : ''}</option>`).join('')}</select><button class="btn primary" data-a="newChar">Nuevo</button></div>
-      <div class="actions" style="margin-top:10px"><button class="btn" data-a="dupChar">Duplicar</button><button class="btn" data-a="export">Exportar JSON</button><button class="btn" data-a="import">Importar JSON</button><button class="btn danger" data-a="delChar">Borrar</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>` +
+      <div class="actions mt-10"><button class="btn" data-a="dupChar">Duplicar</button><button class="btn" data-a="export">Exportar JSON</button><button class="btn" data-a="import">Importar JSON</button><button class="btn danger" data-a="delChar">Borrar</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>` +
     heading('02', 'Stats', 'Afinidad del personaje con cada área.') + statsCard(c) +
     heading('03', 'Identidad') +
     `<div class="card"><div class="field-grid">${field('Personaje', 'name', c.name)}${field('Jugador', 'player', c.player)}${field('Nivel', 'level', c.level, 'number', 'min="1"')}${field('Experiencia', 'exp', c.exp, 'number', 'min="0"')}
@@ -341,7 +325,7 @@ const AMMO = [['normal', 'Normal', ''], ['termica', 'Térmica', '50% del daño e
   ['quimica', 'Química', '50% del daño es químico · Sangrado: daño químico ×3T · −20 Fortaleza al objetivo por impacto']];
 const capOf = w => parseInt(w.cap) || 0;
 const ammoTotal = w => AMMO.reduce((n, [k]) => n + (+w.ammo?.[k] || 0), 0);
-const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow" style="font-size:9px">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)} balas · cargador ${capOf(w)}</span></div>
+const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow kicker">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)} balas · cargador ${capOf(w)}</span></div>
   ${AMMO.map(([k, l, d]) => { const n = +w.ammo?.[k] || 0, cap = capOf(w), btn = (v, t) => `<button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="${v}" aria-label="${v > 0 ? 'Sumar' : 'Restar'} ${Math.abs(v)} ${l}" ${v < 0 && !n ? 'disabled' : ''}>${t}</button>`;
     return `<div class="ammo-row"><b>${l}</b><div class="actions">${cap > 1 ? btn(-cap, `−${cap}`) : ''}${btn(-1, '−')}${inp(`items.${i}.ammo.${k}`, n, 'number', `min="0" class="ammo-n" aria-label="Balas ${l}"`)}${btn(1, '+')}${cap > 1 ? btn(cap, `+${cap}`) : ''}</div>${d ? `<div class="help">${d}</div>` : ''}</div>`; }).join('')}</div>`;
 
@@ -355,11 +339,11 @@ function modsBlock(w, i, c) {
 
 function itemCard(it, i, c, sh) {
   const edit = ui.editItem === i, w = it.kind === 'weapon';
-  const head = `<div class="implant-top"><div><div class="eyebrow" style="color:var(--muted);font-size:9px">${esc(it.cat).toUpperCase()}</div><h3>${esc(it.name)}</h3></div>
+  const head = `<div class="implant-top"><div><div class="eyebrow kicker dim">${esc(it.cat).toUpperCase()}</div><h3>${esc(it.name)}</h3></div>
     <div class="actions">${qtyBtns(i, it)}<button class="btn tiny" data-a="editItem" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delItem" data-i="${i}">Quitar</button></div></div>
     <div class="row-tools"><label class="check-inline"><input type="checkbox" data-f="items.${i}.quick" ${it.quick ? 'checked' : ''}> Acceso rápido</label>
-    ${it.variants?.length > 1 ? `<span class="muted small">Calidad</span><span class="tier-wrap" style="margin:0">${it.variants.map((_, k) => `<button class="tier-dot ${k + 1 === it.quality ? 'selected' : ''}" data-a="quality" data-i="${i}" data-v="${k + 1}" aria-label="Calidad ${k + 1}">${k + 1}</button>`).join('')}</span>` : ''}</div>`;
-  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) + ammoBlock(it, i) + modsBlock(it, i, c) : kv(Object.entries(it.attrs || {}))}${it.notes ? `<div class="help" style="margin-top:8px">${esc(it.notes)}</div>` : ''}</div>`;
+    ${it.variants?.length > 1 ? `<span class="muted small">Calidad</span><span class="tier-wrap flush">${it.variants.map((_, k) => `<button class="tier-dot ${k + 1 === it.quality ? 'selected' : ''}" data-a="quality" data-i="${i}" data-v="${k + 1}" aria-label="Calidad ${k + 1}">${k + 1}</button>`).join('')}</span>` : ''}</div>`;
+  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) + ammoBlock(it, i) + modsBlock(it, i, c) : kv(Object.entries(it.attrs || {}))}${it.notes ? `<div class="help mt-8">${esc(it.notes)}</div>` : ''}</div>`;
   const f = (label, k, type = 'text', more = '') => field(label, `items.${i}.${k}`, it[k], type, more);
   const body = w ? `${f('Nombre', 'name')}<div class="field"><label>Habilidad</label><select data-f="items.${i}.skill">${c.skills.map(s => `<option ${s.name === it.skill ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
       ${f('Daño base', 'base', 'text', 'placeholder="Ej: 12 (o 18/30 si tiene dos modos)"')}${f('Dados de daño', 'dados', 'text', 'placeholder="Ej: 3d6"')}
@@ -368,7 +352,7 @@ function itemCard(it, i, c, sh) {
         <select data-f="items.${i}.elem.${k}.tipo">${ELEMENTS.map(t => `<option ${t === e.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select><button class="btn tiny ghost" data-a="delElem" data-i="${i}" data-k="${k}" aria-label="Quitar daño elemental">✕</button></div>`).join('')}
         <button class="btn tiny" data-a="addElem" data-i="${i}">+ Daño elemental</button></div>`
     : `${f('Nombre', 'name')}${f('Categoría', 'cat')}${it.attrs && Object.keys(it.attrs).length ? `<div class="field span">${kv(Object.entries(it.attrs))}</div>` : ''}`;
-  return `<div class="implant">${head}<div class="field-grid" style="margin-top:12px">${body}${area('Notas', `items.${i}.notes`, it.notes, w ? 'Ej: efecto especial al golpear' : 'Descripción')}</div></div>`;
+  return `<div class="implant">${head}<div class="field-grid mt-12">${body}${area('Notas', `items.${i}.notes`, it.notes, w ? 'Ej: efecto especial al golpear' : 'Descripción')}</div></div>`;
 }
 
 // ---------- Equipo: eurodólares, armas, consumibles, implantes y equipo ----------
@@ -377,7 +361,7 @@ function renderEquipo(c, sh) {
   const adder = g => { const id = 'add-' + g, cat = C.items.filter(x => groupOf(x) === g), cats = [...new Set(cat.map(x => x.cat))];
     return `<div class="card"><div class="select-roll"><select id="${id}" aria-label="Agregar del catálogo"><option value="">Agregar del catálogo…</option>${cats.map(k => `<optgroup label="${esc(k.replace(/^(Mejoras|Quickhacks) · /, ''))}">${cat.filter(x => x.cat === k).map(x => opt(id, C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select>
       <button class="btn primary" data-a="addItem" data-g="${g}">Agregar</button></div>${itemPreview(c, sh, id)}
-      <div class="actions" style="margin-top:10px"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
+      <div class="actions mt-10"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
   return heading('01', 'Equipo', 'Marcá “Acceso rápido” en lo que quieras tener a mano en Combate.') +
     `<div class="card eddies"><label for="eddies">Eurodólares (€$)</label>${inp('eddies', c.eddies, 'number', 'id="eddies" min="0"')}</div>` +
     GROUPS.map(([g, title, none]) => fold(g, title, (itemsIn(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(itemsIn(g).length))).join('') +
@@ -538,7 +522,7 @@ document.addEventListener('click', e => {
   const act = e.target.closest('[data-a]');
   if (!act || !ACTIONS[act.dataset.a]) return;
   const r = ACTIONS[act.dataset.a](act);
-  if (r === false || r instanceof Promise || act.dataset.a === 'why') return;
+  if (r === false || act.dataset.a === 'why') return; // una acción devuelve false cuando no cambió nada (no guardar ni redibujar)
   save(); render();
 });
 document.addEventListener('toggle', e => { if (e.target.dataset?.k) ui.open[e.target.dataset.k] = e.target.open; }, true);
