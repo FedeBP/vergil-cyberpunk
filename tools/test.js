@@ -87,4 +87,6 @@ const cc = R.blankCharacter(); cc.implants.push({...JSON.parse(JSON.stringify(ch
 R.activate(cc, 0); assert.strictEqual(cc.strain, 3, 'Chimera: -3 humanidad por activación');
 R.undoActivate(cc, 0); assert.strictEqual(cc.strain, 0, 'deshacer devuelve la humanidad');
 cc.implants[0].cdLeft = 2; R.activate(cc, 0, true); assert.strictEqual(cc.strain, 8, 'forzado + experimental');
+const evil = R.normalize({...R.blankCharacter(), exp: '<img src=x onerror=alert(1)>', level: '3<b>', merits: [{name: 'x', lvl: '<i>', ranks: 2, max: 3, custom: true}], items: [{kind: 'item', name: 'y', qty: '"><svg>'}]});
+assert.deepStrictEqual([evil.exp, evil.level, evil.merits[0].lvl, evil.items[0].qty], [0, 1, 1, 0], 'números importados se fuerzan a número');
 console.log('OK');

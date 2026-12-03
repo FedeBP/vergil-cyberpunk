@@ -248,7 +248,13 @@ function normalize(ch) {
   out.armor = {...b.armor, ...(ch.armor || {})};
   out.stats = {...b.stats, ...(ch.stats || {})};
   for (const k of ['skills', 'traits', 'merits', 'implants', 'items']) if (!Array.isArray(out[k])) out[k] = b[k];
-  out.items.forEach(it => { it.quick = !!it.quick; if (it.kind === 'weapon') it.ammo = {normal: 0, termica: 0, electrica: 0, quimica: 0, ...it.ammo}; });
+  // Los números se fuerzan a número: un JSON importado con texto en su lugar no debe poder meter HTML en la página.
+  const num = v => Math.floor(+v) || 0;
+  for (const k of ['level', 'exp', 'round', 'paUsed', 'initRoll', 'vitality', 'luck', 'resolution', 'strain', 'eddies']) out[k] = num(out[k]);
+  out.level = Math.max(1, out.level); out.round = Math.max(1, out.round);
+  for (const k in out.stats) out.stats[k] = num(out.stats[k]);
+  out.merits.forEach(m => { m.lvl = num(m.lvl) || 1; m.max = num(m.max) || 1; m.ranks = num(m.ranks) || 1; });
+  out.items.forEach(it => { it.qty = num(it.qty); if (it.quality != null) it.quality = num(it.quality); it.quick = !!it.quick; if (it.kind === 'weapon') it.ammo = {normal: 0, termica: 0, electrica: 0, quimica: 0, ...it.ammo}; });
   // El "Acceso rápido" ahora se marca por objeto; el texto viejo pasa a las notas para no perderlo.
   if (out.quick) { out.inventory = [out.inventory, 'Acceso rápido (anterior): ' + out.quick].filter(Boolean).join('\n\n'); out.quick = ''; }
   // Fichas viejas: agrega las habilidades por defecto que falten (ej. Estilo) y convierte la versión personalizada en la estándar.
@@ -261,8 +267,8 @@ function normalize(ch) {
   }
   // Implantes del sistema anterior (6 tiers) se quitan: cada jugador reinstala desde el catálogo nuevo.
   out.implants = out.implants.filter(im => im.v === 2);
-  out.implants.forEach(im => { im.on ||= 0; im.cdLeft ||= 0; im.tiers = Array.from({length: 3}, (_, i) => im.tiers?.[i] ?? null);
-    im.costs = Array.from({length: 3}, (_, i) => +im.costs?.[i] || 0); im.tier = Math.min(3, Math.max(im.minTier || 1, +im.tier || 1)); });
+  out.implants.forEach(im => { im.on = num(im.on); im.cdLeft = num(im.cdLeft); im.tiers = Array.from({length: 3}, (_, i) => im.tiers?.[i] ?? null);
+    im.costs = Array.from({length: 3}, (_, i) => num(im.costs?.[i])); im.tier = Math.min(3, Math.max(im.minTier || 1, +im.tier || 1)); });
   return out;
 }
 

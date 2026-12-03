@@ -523,8 +523,19 @@ document.addEventListener('change', async e => {
   }
   if (t.id === 'addImplant' || t.id === 'addMerit' || t.id?.startsWith('add-')) { ui.pick[t.id] = t.value; return render(); }
   if (t.dataset.aChange === 'switch') { db.current = t.value; ui.edit = ui.editItem = -1; save(); return render(); }
-  if (t.dataset.f) { setPath(t.dataset.f, t); save(); render(); }
+  if (t.dataset.f) { setPath(t.dataset.f, t); save(); renderAfterEdit(t); }
 });
+// Redibujar reemplaza los campos de la pestaña: si el jugador ya tocó otro campo, se lo borraríamos de abajo del dedo
+// (se cierra el teclado). En ese caso se espera a que salga de todos los campos.
+let renderWaiting = false;
+function renderAfterEdit(changed) {
+  setTimeout(() => {
+    const now = document.activeElement;
+    renderWaiting = now !== changed && !!now?.matches('input, select, textarea');
+    if (!renderWaiting) render();
+  });
+}
+document.addEventListener('focusout', e => { if (renderWaiting) renderAfterEdit(e.target); }, true);
 
 load(); save(); render();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Sin modo offline', err)));
