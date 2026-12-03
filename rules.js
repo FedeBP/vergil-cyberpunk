@@ -238,7 +238,7 @@ function blankCharacter() {
     attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 50, lvl: 0}])),
     skills: DEFAULT_SKILLS.map(([name, a, b]) => ({name, a, b, mod: 0, spec: false, custom: false})),
     traits: [], merits: [], implants: [], strain: 0, armor: {normal: 0, termal: 0, electrica: 0, quimica: 0, hack: 0},
-    items: [], eddies: 0, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
+    items: [], eddies: 0, stats: {vehiculo: 0, equipamiento: 0, economia: 0, cyberware: 0, contactos: 0}, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', quick: '', roleDetails: '', notes: ''};
 }
 
 // Completa campos faltantes (personajes importados o de versiones viejas) sin pisar lo existente.
@@ -246,6 +246,7 @@ function normalize(ch) {
   const b = blankCharacter(), out = {...b, ...ch};
   out.attrs = Object.fromEntries(ATTRS.map(([k]) => [k, {...b.attrs[k], ...(ch.attrs?.[k] || {})}]));
   out.armor = {...b.armor, ...(ch.armor || {})};
+  out.stats = {...b.stats, ...(ch.stats || {})};
   for (const k of ['skills', 'traits', 'merits', 'implants', 'items']) if (!Array.isArray(out[k])) out[k] = b[k];
   out.items.forEach(it => { it.quick = !!it.quick; });
   // El "Acceso rápido" ahora se marca por objeto; el texto viejo pasa a las notas para no perderlo.

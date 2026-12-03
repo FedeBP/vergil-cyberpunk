@@ -259,14 +259,22 @@ function implantsBody(c, sh) {
     }).join('');
 }
 
+const STATS = [['vehiculo', 'Vehículo'], ['equipamiento', 'Equipamiento'], ['economia', 'Economía'], ['cyberware', 'Cyberware'], ['contactos', 'Contactos']];
+const STAT_POINTS = 10;
+function statsCard(c) {
+  const left = STAT_POINTS - STATS.reduce((n, [k]) => n + (+c.stats[k] || 0), 0);
+  return `<div class="card"><div class="row"><span class="muted small">Puntos por repartir</span><b class="mono ${left < 0 ? 'red' : left ? 'yellow' : ''}">${left}/${STAT_POINTS}</b></div>
+    ${STATS.map(([k, l]) => `<div class="ammo-row"><b>${l}</b><div class="actions"><button class="btn tiny" data-a="stat" data-k="${k}" data-v="-1" aria-label="Restar ${l}" ${c.stats[k] ? '' : 'disabled'}>−</button><span class="pill">${c.stats[k]}</span><button class="btn tiny" data-a="stat" data-k="${k}" data-v="1" aria-label="Sumar ${l}" ${left > 0 ? '' : 'disabled'}>+</button></div></div>`).join('')}</div>`;
+}
 function renderPerfil(c, sh) {
   return heroCard(c) +
     heading('01', 'Personajes', 'Todo se guarda en este dispositivo. Exportá para pasarlo a otro.') +
     `<div class="card"><div class="select-roll"><select data-a-change="switch">${Object.entries(db.chars).map(([id, x]) => `<option value="${id}" ${id === db.current ? 'selected' : ''}>${esc(x.name || 'Sin nombre')}${x.player ? ' — ' + esc(x.player) : ''}</option>`).join('')}</select><button class="btn primary" data-a="newChar">Nuevo</button></div>
       <div class="actions" style="margin-top:10px"><button class="btn" data-a="dupChar">Duplicar</button><button class="btn" data-a="export">Exportar JSON</button><button class="btn" data-a="import">Importar JSON</button><button class="btn danger" data-a="delChar">Borrar</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>` +
-    heading('02', 'Identidad') +
+    heading('02', 'Stats', 'Afinidad del personaje con cada área.') + statsCard(c) +
+    heading('03', 'Identidad') +
     `<div class="card"><div class="field-grid">${field('Personaje', 'name', c.name)}${field('Jugador', 'player', c.player)}${field('Nivel', 'level', c.level, 'number', 'min="1"')}${field('Experiencia', 'exp', c.exp, 'number', 'min="0"')}${field('Edad', 'age', c.age)}${field('Estatura', 'height', c.height)}${field('Peso', 'weight', c.weight)}${field('Aspecto', 'look', c.look)}${area('Apariencia', 'appearance', c.appearance)}</div></div>` +
-    heading('03', 'Rol') +
+    heading('04', 'Rol') +
     `<div class="card"><div class="field-grid">${field('Rol', 'role', c.role)}${field('Profesión', 'profession', c.profession)}${area('Descripción del rol', 'roleDesc', c.roleDesc)}${area('Detalles de rol', 'roleDetails', c.roleDetails)}${area('Notas', 'notes', c.notes)}</div></div>`;
 }
 
@@ -298,14 +306,15 @@ const GROUPS = [['weapons', 'Armas', 'Sin armas.'], ['consum', 'Consumibles', 'S
 const groupOf = it => it.kind === 'weapon' ? 'weapons' : /^consumible/i.test(it.cat) ? 'consum' : /^mejoras/i.test(it.cat) ? 'mods' : /^quickhack/i.test(it.cat) ? 'hacks' : 'other';
 const CUSTOM_CAT = {consum: 'Consumibles', mods: 'Mejoras · Personalizada', hacks: 'Quickhacks · Personalizado', other: 'Objeto'};
 
-// Munición: el total de balas no puede superar la capacidad del cargador.
+// Munición: sin límite; se carga de a una bala o de a un cargador completo.
 const AMMO = [['normal', 'Normal', ''], ['termica', 'Térmica', '50% del daño es térmico · Sangrado: daño térmico ×2T · −20 RD'],
   ['electrica', 'Eléctrica', '50% del daño es eléctrico · Sangrado: −PA · +50% de daño a electrónicos (bots, drones)'],
   ['quimica', 'Química', '50% del daño es químico · Sangrado: daño químico ×3T · −20 Fortaleza al objetivo por impacto']];
 const capOf = w => parseInt(w.cap) || 0;
 const ammoTotal = w => AMMO.reduce((n, [k]) => n + (+w.ammo?.[k] || 0), 0);
-const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow" style="font-size:9px">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)}/${capOf(w)}</span></div>
-  ${AMMO.map(([k, l, d]) => `<div class="ammo-row"><b>${l}</b><div class="actions"><button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="-1" aria-label="Restar bala ${l}" ${w.ammo?.[k] ? '' : 'disabled'}>−</button><span class="pill">${+w.ammo?.[k] || 0}</span><button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="1" aria-label="Sumar bala ${l}" ${ammoTotal(w) >= capOf(w) ? 'disabled' : ''}>+</button></div>${d ? `<div class="help">${d}</div>` : ''}</div>`).join('')}</div>`;
+const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow" style="font-size:9px">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)} balas · cargador ${capOf(w)}</span></div>
+  ${AMMO.map(([k, l, d]) => { const n = +w.ammo?.[k] || 0, cap = capOf(w), btn = (v, t) => `<button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="${v}" aria-label="${v > 0 ? 'Sumar' : 'Restar'} ${Math.abs(v)} ${l}" ${v < 0 && !n ? 'disabled' : ''}>${t}</button>`;
+    return `<div class="ammo-row"><b>${l}</b><div class="actions">${cap > 1 ? btn(-cap, `−${cap}`) : ''}${btn(-1, '−')}<span class="pill">${n}</span>${btn(1, '+')}${cap > 1 ? btn(cap, `+${cap}`) : ''}</div>${d ? `<div class="help">${d}</div>` : ''}</div>`; }).join('')}</div>`;
 
 // Mejoras montadas en un arma: una por tipo (mira, supresor, estabilizador). "+N Crítico" suma al crítico del arma.
 const modKind = m => (m.cat.split('·')[1] || m.name).trim().split(' ')[0].toLowerCase();
@@ -429,10 +438,10 @@ const ACTIONS = {
     ch().items.push(g === 'weapons' ? blankWeapon() : {kind: 'item', cat: CUSTOM_CAT[g], name: 'Objeto nuevo', qty: 1, quick: false, attrs: {}, notes: ''});
     ui.editItem = ch().items.length - 1;
   },
+  stat(el) { const c = ch(); c.stats[el.dataset.k] = Math.max(0, (+c.stats[el.dataset.k] || 0) + +el.dataset.v); },
   ammo(el) {
     const w = ch().items[+el.dataset.i], t = el.dataset.t, v = +el.dataset.v;
     w.ammo ||= {};
-    if (v > 0 && ammoTotal(w) >= capOf(w)) return false;
     w.ammo[t] = Math.max(0, (+w.ammo[t] || 0) + v);
   },
   // Montar: la mejora sale del inventario (una unidad) y queda en el arma; desmontar la devuelve.
