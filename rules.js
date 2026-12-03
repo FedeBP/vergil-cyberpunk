@@ -200,8 +200,7 @@ function activate(ch, i, force = false) {
   return true;
 }
 
-// Avanza un turno: baja cooldowns, termina efectos (que pasan a cooldown) y dispara "Se activa al terminar X".
-// Deshacer una activación accidental: solo en el mismo turno; vuelve todo como estaba (enfriamiento y carga si se forzó).
+// Deshacer una activación accidental: solo en el mismo turno; vuelve todo como estaba (enfriamiento y la carga que sumó).
 // En el juego no se puede cancelar un implante a voluntad.
 const canUndo = (ch, im) => im.on > 0 && im.undo?.round === ch.round;
 function undoActivate(ch, i) {
@@ -212,6 +211,7 @@ function undoActivate(ch, i) {
   return true;
 }
 
+// Avanza un turno: baja cooldowns, termina efectos (que pasan a cooldown) y dispara "Se activa al terminar X".
 function nextTurn(ch) {
   const sh = compute(ch), ended = [];
   ch.implants.forEach((im, i) => {

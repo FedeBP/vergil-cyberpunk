@@ -227,7 +227,7 @@ function renderCombat(c, sh) {
       <div class="resource-card"><h3>Resistencias</h3>${R.RD.map(([k, l]) => `<div class="readonly-stat"><strong>${l}</strong><b>${sh.rd[k].total}</b></div>`).join('')}</div></div>`;
 }
 
-// Tiers con texto (un chip solo tiene T1); un implante personalizado vacío muestra los 6.
+// Tiers con texto (un chip solo tiene T1); un implante personalizado vacío muestra los 3.
 const tierList = im => { const l = [1, 2, 3].filter(t => im.tiers[t - 1]); return l.length ? l : [1, 2, 3]; };
 const slotLabel = (c, slot) => R.SLOT_LIMITS[slot] === Infinity ? '' : ` (${R.slotUse(c, slot)}/${R.SLOT_LIMITS[slot]})`;
 // Instalados en el mismo orden que la lista del catálogo (por ranura); los personalizados al final de su ranura.
