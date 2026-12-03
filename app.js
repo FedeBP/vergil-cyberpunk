@@ -1,11 +1,13 @@
 'use strict';
+// Abreviaturas usadas en todo el archivo: c = personaje guardado, sh = ficha calculada (R.compute), im = implante, it = objeto,
+// i = índice en la lista guardada (los botones lo llevan en data-i). R = rules.js, C = catálogo generado del Excel.
 const R = Rules, {damage, groupOf, modCrit} = Rules, C = CATALOG, STORE = 'ficha-cyberpunk-v3', OLD = 'vergil-cyberpunk-v2';
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const sg = v => (v >= 0 ? '+' : '') + v;
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const clone = x => JSON.parse(JSON.stringify(x));
-const ui = {tab: 'combate', edit: -1, editItem: -1, open: {}, pick: {}, slotPick: null};
+const ui = {tab: 'combate', editImplant: -1, editItem: -1, open: {}, pick: {}, slotPick: null};
 let db;
 
 // ---------- Datos ----------
@@ -260,7 +262,7 @@ function meritPreview(c, sh) {
 }
 
 function implantCard(c, sh, im, i) {
-  const x = sh.imps[i], edit = ui.edit === i, chips = autoChips(im.tiers.slice(0, im.tier).filter(Boolean), c);
+  const x = sh.imps[i], edit = ui.editImplant === i, chips = autoChips(im.tiers.slice(0, im.tier).filter(Boolean), c);
   const price = im.prices?.[im.tier] || 0;
   return `<div class="implant"><div class="implant-top"><div><h3>${esc(im.name)}</h3>${im.desc ? `<div class="help">${esc(im.desc)}</div>` : ''}<small>Tier ${im.unique ? 'U (único)' : im.tier} · Humanidad ${im.costs[im.tier - 1]}${x.dur ? ` · D ${x.dur}T / CD ${x.cdEff}T` : ''}</small></div>
     <div class="actions"><button class="btn tiny" data-a="editImp" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delImp" data-i="${i}">Quitar</button></div></div>
@@ -279,16 +281,16 @@ function slotPicker(c, slot) {
     ${implantPreview(c)}<div class="actions" style="margin-top:8px"><button class="btn tiny ghost" data-a="pickSlot">Cancelar</button></div></div>`;
 }
 function implantsBody(c, sh) {
-  const byName = sortedImplants(c);
+  const sorted = sortedImplants(c);
   return `<p class="help">Los efectos “+N Algo” se aplican solos al +/- que corresponda. Lo condicional queda como texto.</p>` +
     `<div class="grid four">${plain('Carga / Humanidad', `${sh.load.used}/${sh.load.max}`, `implantes ${sh.load.implants}${sh.load.pct ? ` (−${sh.load.pct}%)` : ''} + situaciones ${sh.load.strain}`, sh.load.used > sh.load.max ? 'bad' : 'emph')}${plain('Enfriamiento', `−${sh.cdr}%`, 'cooldowns')}${tile('RAM', sh.sec.ram)}${tile('ICE', sh.sec.icewall)}</div>
     ${meterBar(sh.load.used, sh.load.max, 'thick')}` +
     R.SLOTS.map(slot => {
-      const mine = byName.filter(([im]) => im.slot === slot), lim = R.SLOT_LIMITS[slot];
-      const free = Math.max(0, (lim === Infinity ? mine.length + 1 : lim) - mine.length);
+      const installed = sorted.filter(([im]) => im.slot === slot), lim = R.SLOT_LIMITS[slot];
+      const free = Math.max(0, (lim === Infinity ? installed.length + 1 : lim) - installed.length);
       const ghosts = Array.from({length: free}, (_, k) => ui.slotPick === slot && k === 0 ? slotPicker(c, slot)
         : `<button class="slot-empty" data-a="pickSlot" data-slot="${esc(slot)}"><span class="sk-line"></span><span class="sk-line short"></span><span class="sk-label">+ Espacio libre</span></button>`).join('');
-      return `<div class="slot-group"><div class="slot-head"><span>${esc(slot)}</span><span class="muted">${lim === Infinity ? mine.length : `${mine.length}/${lim}`}</span></div>${mine.map(([im, i]) => implantCard(c, sh, im, i)).join('')}${ghosts}</div>`;
+      return `<div class="slot-group"><div class="slot-head"><span>${esc(slot)}</span><span class="muted">${lim === Infinity ? installed.length : `${installed.length}/${lim}`}</span></div>${installed.map(([im, i]) => implantCard(c, sh, im, i)).join('')}${ghosts}</div>`;
     }).join('');
 }
 
@@ -371,14 +373,14 @@ function itemCard(it, i, c, sh) {
 
 // ---------- Equipo: eurodólares, armas, consumibles, implantes y equipo ----------
 function renderEquipo(c, sh) {
-  const mine = g => c.items.map((it, i) => [it, i]).filter(([it]) => groupOf(it) === g);
+  const itemsIn = g => c.items.map((it, i) => [it, i]).filter(([it]) => groupOf(it) === g);
   const adder = g => { const id = 'add-' + g, cat = C.items.filter(x => groupOf(x) === g), cats = [...new Set(cat.map(x => x.cat))];
     return `<div class="card"><div class="select-roll"><select id="${id}" aria-label="Agregar del catálogo"><option value="">Agregar del catálogo…</option>${cats.map(k => `<optgroup label="${esc(k.replace(/^(Mejoras|Quickhacks) · /, ''))}">${cat.filter(x => x.cat === k).map(x => opt(id, C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select>
       <button class="btn primary" data-a="addItem" data-g="${g}">Agregar</button></div>${itemPreview(c, sh, id)}
       <div class="actions" style="margin-top:10px"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
   return heading('01', 'Equipo', 'Marcá “Acceso rápido” en lo que quieras tener a mano en Combate.') +
     `<div class="card eddies"><label for="eddies">Eurodólares (€$)</label>${inp('eddies', c.eddies, 'number', 'id="eddies" min="0"')}</div>` +
-    GROUPS.map(([g, title, none]) => fold(g, title, (mine(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(mine(g).length))).join('') +
+    GROUPS.map(([g, title, none]) => fold(g, title, (itemsIn(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(itemsIn(g).length))).join('') +
     fold('implants', 'Implantes', implantsBody(c, sh), `${sh.load.used}/${sh.load.max}`) +
     fold('gear', 'Equipo y notas', `<div class="card"><div class="field-grid">${R.RD.map(([k, l]) => field('RD equipo · ' + l, `armor.${k}`, c.armor[k], 'number')).join('')}${area(`Otros objetos y notas · carga máx. ${sh.sec.carga.total} kg`, 'inventory', c.inventory)}</div></div>`);
 }
@@ -501,13 +503,13 @@ const ACTIONS = {
     const why = R.cantInstall(ch(), im);
     if (why) { toast(why); return false; }
     ch().implants.push(im);
-    if (v === '*') ui.edit = ch().implants.length - 1;
+    if (v === '*') ui.editImplant = ch().implants.length - 1;
     ui.pick.addImplant = ''; ui.slotPick = null;
     toast(im.name + ' instalado');
   },
   pickSlot(el) { ui.slotPick = el.dataset.slot || null; ui.pick.addImplant = ''; },
-  delImp(el) { const im = ch().implants[+el.dataset.i]; if (!confirm(`¿Quitar ${im.name}?`)) return false; ch().implants.splice(+el.dataset.i, 1); ui.edit = -1; clampResources(); },
-  editImp(el) { ui.edit = ui.edit === +el.dataset.i ? -1 : +el.dataset.i; },
+  delImp(el) { const im = ch().implants[+el.dataset.i]; if (!confirm(`¿Quitar ${im.name}?`)) return false; ch().implants.splice(+el.dataset.i, 1); ui.editImplant = -1; clampResources(); },
+  editImp(el) { ui.editImplant = ui.editImplant === +el.dataset.i ? -1 : +el.dataset.i; },
   tier(el) { ch().implants[+el.dataset.i].tier = +el.dataset.v; clampResources(); },
   addMerit() {
     const v = $('addMerit').value;
@@ -550,7 +552,7 @@ document.addEventListener('change', async e => {
     return;
   }
   if (t.id === 'addImplant' || t.id === 'addMerit' || t.id?.startsWith('add-')) { ui.pick[t.id] = t.value; return render(); }
-  if (t.dataset.aChange === 'switch') { db.current = t.value; ui.edit = ui.editItem = -1; save(); return render(); }
+  if (t.dataset.aChange === 'switch') { db.current = t.value; ui.editImplant = ui.editItem = -1; save(); return render(); }
   if (t.dataset.f) { setPath(t.dataset.f, t); save(); renderAfterEdit(t); }
 });
 // Redibujar reemplaza los campos de la pestaña: si el jugador ya tocó otro campo, se lo borraríamos de abajo del dedo

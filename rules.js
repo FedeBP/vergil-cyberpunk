@@ -26,11 +26,12 @@ const SECONDARY = [
   ['suerte', 'Suerte', '50', () => 50],
   ['ph', 'PH × NV', 'INT/5+5', a => a.int / 5 + 5],
   ['carga', 'Carga máx. (kg)', '(FUE+CON)/2+20', a => (a.fue + a.con) / 2 + 20],
-  ['implantes', 'Humanidad', 'CON/2+DET+NV×2', (a, ch) => a.con / 2 + a.det + 2 * ch.level],
+  ['humanidad', 'Humanidad', 'CON/2+DET+NV×2', (a, ch) => a.con / 2 + a.det + 2 * ch.level],
   ['ram', 'RAM', 'Sistema operativo', () => 0],
   ['ramregen', 'RAM Regen', 'Implantes', () => 0],
   ['icewall', 'ICE', 'Implantes', () => 0]];
 const INITIAL_POINTS = 320, LEVEL_POINTS = 5; // características: al crear el personaje y por cada nivel subido
+// Las claves guardadas en las fichas no se renombran (termal, vitality, luck, strain…) para no romper fichas existentes.
 const RD = [['normal', 'Normal'], ['termal', 'Termal'], ['electrica', 'Eléctrica'], ['quimica', 'Química'], ['hack', 'vs Quickhacks']];
 // Ranura -> cantidad máxima de implantes (casilleros de la planilla v9.0; "Otros" es una lista libre).
 const SLOT_LIMITS = {'Sistema operativo': 1, 'Ojos': 1, 'Corteza frontal': 2, 'Sistema nervioso': 2, 'Sistema circulatorio': 2,
@@ -43,7 +44,7 @@ const TARGETS = {fuerza: 'fue', destreza: 'des', percepcion: 'per', inteligencia
   evasion: 'evasion', reflejos: 'reflejos', fortaleza: 'fortaleza', voluntad: 'voluntad',
   pa: 'pa', 'puntos de accion': 'pa', vitalidad: 'vitalidad', potencia: 'potencia', rango: 'rango', iniciativa: 'iniciativa',
   'velocidad de curacion': 'curacion', resolucion: 'resolucion', suerte: 'suerte', phxnv: 'ph',
-  'limite de implantes': 'implantes', humanidad: 'implantes', ram: 'ram', 'ram regen': 'ramregen', icewall: 'icewall', ice: 'icewall',
+  'limite de implantes': 'humanidad', humanidad: 'humanidad', ram: 'ram', 'ram regen': 'ramregen', icewall: 'icewall', ice: 'icewall',
   'rd general': 'rd.all', 'rd vs quickhacks': 'rd.hack', 'critico general': 'crit',
   rd: 'rd.normal', 'rd normal': 'rd.normal', 'rd termal': 'rd.termal', 'rd electrica': 'rd.electrica', 'rd quimica': 'rd.quimica', // "+N RD" sin tipo es RD normal
   'resultado de critico': 'crit', caracteristica: 'pts', 'turno de duracion': 'dur'};
@@ -141,7 +142,7 @@ function compute(ch) {
   const def = Object.fromEntries(DEFENSES.map(([k, , , fn]) => [k, part(fn, k)]));
   const sec = Object.fromEntries(SECONDARY.map(([k, , , fn]) => [k, part(fn, k)]));
   const rd = Object.fromEntries(RD.map(([k]) => [k, part(() => +ch.armor[k] || 0, 'rd.' + k, mods['rd.all'])]));
-  const pro = ch.merits.some(m => norm(m.name) === 'el profesional');
+  const professional = ch.merits.some(m => norm(m.name) === 'el profesional'); // duplica el crítico
   const skills = ch.skills.map(s => {
     const p = part(a => (a[s.a] + a[s.b]) / 5 + 10, 'skill:' + norm(s.name));
     const own = (F(+s.mod) || 0) * (s.spec ? 2 : 1);
@@ -149,7 +150,7 @@ function compute(ch) {
     if (own) p.src.push({v: own, src: s.spec ? 'Puntos ×2 (especialidad)' : 'Puntos asignados'});
     p.mod += own + (s.spec ? 20 : 0);
     p.total = p.base + p.mod;
-    p.crit = (F(p.total / 10) + sum(mods.crit) + sum(mods['crit:' + norm(s.name)])) * (pro ? 2 : 1);
+    p.crit = (F(p.total / 10) + sum(mods.crit) + sum(mods['crit:' + norm(s.name)])) * (professional ? 2 : 1);
     return p;
   });
   return {
@@ -166,7 +167,7 @@ function compute(ch) {
       // El mismo implante en ambos brazos, manos o piernas es un par: su costo cuenta una vez (el del tier más alto).
       const cost = Object.values(best).reduce((t, k) => t + (+ch.implants[k].costs?.[ch.implants[k].tier - 1] || 0), 0);
       const implants = F(cost * Math.max(0, 1 - loadPct / 100));
-      return {implants, strain: +ch.strain || 0, used: implants + (+ch.strain || 0), max: sec.implantes.total, pct: loadPct};
+      return {implants, strain: +ch.strain || 0, used: implants + (+ch.strain || 0), max: sec.humanidad.total, pct: loadPct};
     })(),
   };
 }

@@ -58,7 +58,7 @@ const s2 = R.compute(n2);
 assert.deepStrictEqual([s2.attrs.fue.total, s2.def.fortaleza.total, s2.rd.normal.total, s2.rd.quimica.total, s2.rd.termal.total], [70, 34, 20, 100, 5],
   'los negativos no se aplican solos; RD General suma a todas; Mamba Negra T3 = 15+30+50');
 const n3 = R.normalize(R.blankCharacter()); n3.implants = [cat('Editor De Dolor', 3)];
-assert.strictEqual(R.compute(n3).sec.implantes.total, R.compute(R.normalize(R.blankCharacter())).sec.implantes.total + 15, '+30 Constitución sube la humanidad en 15');
+assert.strictEqual(R.compute(n3).sec.humanidad.total, R.compute(R.normalize(R.blankCharacter())).sec.humanidad.total + 15, '+30 Constitución sube la humanidad en 15');
 assert.ok(R.slotFull(n2, 'Brazos') && !R.slotFull(n2, 'Otros'));
 const n4 = R.normalize(R.blankCharacter());
 n4.implants = [cat('Brazos Arasaka', 2), cat('Brazos Arasaka', 3), cat('Porter', 1)];
