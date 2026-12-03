@@ -284,7 +284,7 @@ const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['efecto', 'Efecto al golpear'], 
   ['cap', 'Capacidad'], ['modo', 'Modo'], ['tipo', 'Tipo'], ['calibre', 'Calibre'], ['rec', 'Rec.'], ['req', 'Req. FUE'], ['especial', 'Especial'],
   ['marca', 'Marca'], ['price', 'Precio']];
 const blankWeapon = () => ({kind: 'weapon', cat: 'Arma personalizada', name: 'Arma nueva', qty: 1, quick: false, skill: 'Pelea', base: '', dados: '', elem: [],
-  crit: 0, ...Object.fromEntries(WEAPON_FIELDS.map(([k]) => [k, ''])), notes: ''});
+  crit: 0, ammo: {normal: 0, termica: 0, electrica: 0, quimica: 0}, ...Object.fromEntries(WEAPON_FIELDS.map(([k]) => [k, ''])), notes: ''});
 // "18/30" + "3d6/d6" -> "18+3d6 / 30+d6" (un valor por modo de disparo), más los dados elementales.
 function damage(w) {
   const dice = String(w.dados || '').split('/');
@@ -314,7 +314,7 @@ const capOf = w => parseInt(w.cap) || 0;
 const ammoTotal = w => AMMO.reduce((n, [k]) => n + (+w.ammo?.[k] || 0), 0);
 const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow" style="font-size:9px">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)} balas · cargador ${capOf(w)}</span></div>
   ${AMMO.map(([k, l, d]) => { const n = +w.ammo?.[k] || 0, cap = capOf(w), btn = (v, t) => `<button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="${v}" aria-label="${v > 0 ? 'Sumar' : 'Restar'} ${Math.abs(v)} ${l}" ${v < 0 && !n ? 'disabled' : ''}>${t}</button>`;
-    return `<div class="ammo-row"><b>${l}</b><div class="actions">${cap > 1 ? btn(-cap, `−${cap}`) : ''}${btn(-1, '−')}<span class="pill">${n}</span>${btn(1, '+')}${cap > 1 ? btn(cap, `+${cap}`) : ''}</div>${d ? `<div class="help">${d}</div>` : ''}</div>`; }).join('')}</div>`;
+    return `<div class="ammo-row"><b>${l}</b><div class="actions">${cap > 1 ? btn(-cap, `−${cap}`) : ''}${btn(-1, '−')}${inp(`items.${i}.ammo.${k}`, n, 'number', `min="0" class="ammo-n" aria-label="Balas ${l}"`)}${btn(1, '+')}${cap > 1 ? btn(cap, `+${cap}`) : ''}</div>${d ? `<div class="help">${d}</div>` : ''}</div>`; }).join('')}</div>`;
 
 // Mejoras montadas en un arma: una por tipo (mira, supresor, estabilizador). "+N Crítico" suma al crítico del arma.
 const modKind = m => (m.cat.split('·')[1] || m.name).trim().split(' ')[0].toLowerCase();
@@ -387,7 +387,7 @@ function setPath(path, el) {
   for (const p of parts) { o = o?.[p]; if (o == null || typeof o !== 'object') return; }
   if (!(key in o)) return;
   if (parts[0] === 'implants') ch().implants[+parts[1]].custom = true;
-  o[key] = el.type === 'checkbox' ? el.checked : el.type === 'number' || typeof o[key] === 'number' ? Math.floor(Number(el.value)) || 0 : el.value;
+  o[key] = parts.at(-1) === 'ammo' ? Math.max(0, Math.floor(+el.value) || 0) : el.type === 'checkbox' ? el.checked : el.type === 'number' || typeof o[key] === 'number' ? Math.floor(Number(el.value)) || 0 : el.value;
   const c = ch();
   c.level = Math.max(1, c.level);
   for (const [k] of R.ATTRS) { c.attrs[k].ini = Math.max(0, c.attrs[k].ini); c.attrs[k].lvl = Math.max(0, c.attrs[k].lvl); }

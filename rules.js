@@ -248,7 +248,7 @@ function normalize(ch) {
   out.armor = {...b.armor, ...(ch.armor || {})};
   out.stats = {...b.stats, ...(ch.stats || {})};
   for (const k of ['skills', 'traits', 'merits', 'implants', 'items']) if (!Array.isArray(out[k])) out[k] = b[k];
-  out.items.forEach(it => { it.quick = !!it.quick; });
+  out.items.forEach(it => { it.quick = !!it.quick; if (it.kind === 'weapon') it.ammo = {normal: 0, termica: 0, electrica: 0, quimica: 0, ...it.ammo}; });
   // El "Acceso rápido" ahora se marca por objeto; el texto viejo pasa a las notas para no perderlo.
   if (out.quick) { out.inventory = [out.inventory, 'Acceso rápido (anterior): ' + out.quick].filter(Boolean).join('\n\n'); out.quick = ''; }
   // Fichas viejas: agrega las habilidades por defecto que falten (ej. Estilo) y convierte la versión personalizada en la estándar.
