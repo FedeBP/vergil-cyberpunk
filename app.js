@@ -5,7 +5,7 @@ const sg = v => (v >= 0 ? '+' : '') + v;
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const clone = x => JSON.parse(JSON.stringify(x));
-const ui = {tab: 'combate', edit: -1, editItem: -1, open: {}, pick: {}};
+const ui = {tab: 'combate', edit: -1, editItem: -1, open: {}, pick: {}, slotPick: null};
 let db;
 
 // ---------- Datos ----------
@@ -185,7 +185,7 @@ function renderCombat(c, sh) {
     `<div class="grid four"><div class="tile emph"><div class="topline">PA del turno</div><strong class="big mono">${pa - c.paUsed}<span class="muted small">/${pa}</span></strong><div class="below tile-buttons"><button class="btn tiny" data-a="pa" data-v="1" aria-label="Gastar 1 PA">−1</button><button class="btn tiny" data-a="pa" data-v="-1" aria-label="Devolver 1 PA">+1</button></div></div>${tile('Reflejos', sh.def.reflejos)}${tile('Evasión', sh.def.evasion)}<div class="tile emph"><div class="topline">Iniciativa</div><strong class="big mono">${sh.sec.iniciativa.total + (+c.initRoll || 0)}</strong><div class="below">${sh.sec.iniciativa.total} + d10 <select data-f="initRoll" aria-label="Resultado del d10 de iniciativa" style="width:auto;padding:4px 8px;display:inline-block">${['—', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((l, v) => `<option value="${v}" ${v === (+c.initRoll || 0) ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div></div>` +
     combatPreviews(c, sh) +
     heading('01', 'Implantes activables', sh.cdr ? `Reducción de cooldown: ${sh.cdr}%` : '') +
-    `<div class="card">${active.map(([im, x, i]) => `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div style="margin-top:7px">${im.on ? `<span class="pill on">ACTIVO · ${im.on}T</span>` : im.cdLeft ? `<span class="pill cool">CD · ${im.cdLeft}T</span>` : '<span class="pill ready">LISTO</span>'} <span class="pill">D ${x.dur}T / CD ${x.cdEff}T</span>${x.trigger ? ` <span class="pill">auto tras ${esc(x.trigger)}</span>` : ''}</div></div><div class="buttonish">${im.cdLeft && !im.on ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (+${R.FORCE_COST} carga)</button>` : im.on ? (R.canUndo(c, im) ? `<button class="btn tiny ghost" data-a="undoActivate" data-i="${i}">Deshacer</button>` : `<button class="btn tiny" disabled>Activo</button>`) : `<button class="btn tiny primary" data-a="activate" data-i="${i}">Activar</button>`}<button class="btn tiny" data-a="cd" data-i="${i}" data-v="-1" aria-label="Restar cooldown">−</button><button class="btn tiny" data-a="cd" data-i="${i}" data-v="1" aria-label="Sumar cooldown">+</button></div></div>`).join('') || '<p class="empty">Ningún implante tiene duración (D) y enfriamiento (CD).</p>'}</div>` +
+    `<div class="card">${active.map(([im, x, i]) => `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div style="margin-top:7px">${im.on ? `<span class="pill on">ACTIVO · ${im.on}T</span>` : im.cdLeft ? `<span class="pill cool">CD · ${im.cdLeft}T</span>` : '<span class="pill ready">LISTO</span>'} <span class="pill">D ${x.dur}T / CD ${x.cdEff}T</span>${x.trigger ? ` <span class="pill">auto tras ${esc(x.trigger)}</span>` : ''}${R.humCost(im) ? ` <span class="pill cool">−${R.humCost(im)} humanidad por uso</span>` : ''}</div></div><div class="buttonish">${im.cdLeft && !im.on ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (+${R.FORCE_COST + R.humCost(im)} carga)</button>` : im.on ? (R.canUndo(c, im) ? `<button class="btn tiny ghost" data-a="undoActivate" data-i="${i}">Deshacer</button>` : `<button class="btn tiny" disabled>Activo</button>`) : `<button class="btn tiny primary" data-a="activate" data-i="${i}">Activar</button>`}<button class="btn tiny" data-a="cd" data-i="${i}" data-v="-1" aria-label="Restar cooldown">−</button><button class="btn tiny" data-a="cd" data-i="${i}" data-v="1" aria-label="Sumar cooldown">+</button></div></div>`).join('') || '<p class="empty">Ningún implante tiene duración (D) y enfriamiento (CD).</p>'}</div>` +
     heading('02', 'Recursos') + `<div class="grid two">
       ${res('vitality', 'Vitalidad', sh.sec.vitalidad.total, [[-10], [-1], [1], [10]], `Curación ${sh.sec.curacion.total} por turno`)}
       ${res('luck', 'Suerte', sh.sec.suerte.total, [[-half('Tocado por la fortuna', 5), `Retirar fallo −${half('Tocado por la fortuna', 5)}`], [-half('Tocado por la fortuna', 10), `Retirar pifia −${half('Tocado por la fortuna', 10)}`], [1], [5]], 'Se regenera aceptando pifias')}
@@ -214,9 +214,9 @@ function implantPreview(c) {
     ${why ? `<div class="red small">${esc(why)}</div>` : ''}${when ? `<div class="help">Sus efectos solo valen con ${esc(when)} activo.</div>` : ''}
     <ul class="effect-list">${m.tiers.map((t, k) => t ? `<li><strong>T${k + 1}</strong> · Humanidad ${m.costs[k]}${m.prices[k] ? ` · ${m.prices[k].toLocaleString('es-AR')} €$` : ''}<br>${esc(t)}</li>` : '').join('')}</ul>`);
 }
-function itemPreview(c, sh) {
-  const x = C.items[ui.pick.addItem];
-  if (!x || ui.pick.addItem === '') return '';
+function itemPreview(c, sh, id) {
+  const x = C.items[ui.pick[id]];
+  if (!x || ui.pick[id] === '' || ui.pick[id] == null) return '';
   const body = x.kind === 'weapon' ? weaponKv({...blankWeapon(), skill: 'Puntería', ...x}, c, sh) : kv(Object.entries(x.attrs || {}));
   return preview(`<div class="eyebrow" style="color:var(--muted);font-size:9px">${esc(x.cat).toUpperCase()}</div><b>${esc(x.name)}</b>${body}${x.notes ? `<div class="help">${esc(x.notes)}</div>` : ''}`);
 }
@@ -228,22 +228,34 @@ function meritPreview(c, sh) {
     <div class="help">${esc(m.desc)}</div>${bad.length ? `<div class="red small">No cumple: ${esc(bad.join(', '))}</div>` : ''}`);
 }
 
-function implantsBody(c, sh) {
-  const groups = R.SLOTS.map(slot => [slot, C.implants.filter(i => i.slot === slot)]).filter(([, l]) => l.length);
-  return `<p class="help">Los efectos “+N Algo” se aplican solos al +/- que corresponda. Lo condicional queda como texto.</p>` +
-    `<div class="grid four">${plain('Carga / Humanidad', `${sh.load.used}/${sh.load.max}`, `implantes ${sh.load.implants}${sh.load.pct ? ` (−${sh.load.pct}%)` : ''} + situaciones ${sh.load.strain}`, sh.load.used > sh.load.max ? 'bad' : 'emph')}${plain('Enfriamiento', `−${sh.cdr}%`, 'cooldowns')}${tile('RAM', sh.sec.ram)}${tile('ICE', sh.sec.icewall)}</div>
-    <div class="mini-bar" style="height:8px;margin:13px 0"><div class="mini-fill" style="width:${Math.min(100, sh.load.used / Math.max(1, sh.load.max) * 100)}%;background:${sh.load.used > sh.load.max ? 'var(--red)' : 'var(--yellow)'}"></div></div>
-    <div class="card"><label>Instalar implante</label><div class="select-roll"><select id="addImplant"><option value="">Elegí del catálogo…</option>${groups.map(([slot, l]) => `<optgroup label="${esc(slot)}${slotLabel(c, slot)}">${l.map(i => opt('addImplant', C.implants.indexOf(i), i.name, R.cantInstall(c, i))).join('')}</optgroup>`).join('')}<option value="*">Personalizado…</option></select><button class="btn primary" data-a="addImplant">Instalar</button></div>${implantPreview(c)}</div>` +
-    sortedImplants(c).map(([im, i]) => {
-      const x = sh.imps[i], edit = ui.edit === i, chips = autoChips(im.tiers.slice(0, im.tier).filter(Boolean), c);
-      const price = im.prices?.[im.tier] || 0;
-      return `<div class="implant"><div class="implant-top"><div><div class="eyebrow" style="color:var(--muted);font-size:9px">${esc(im.slot).toUpperCase()}</div><h3>${esc(im.name)}</h3>${im.desc ? `<div class="help">${esc(im.desc)}</div>` : ''}<small>Tier ${im.unique ? 'U (único)' : im.tier} · Humanidad ${im.costs[im.tier - 1]}${x.dur ? ` · D ${x.dur}T / CD ${x.cdEff}T` : ''}</small></div><div class="actions"><button class="btn tiny" data-a="editImp" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delImp" data-i="${i}">Quitar</button></div></div>
+function implantCard(c, sh, im, i) {
+  const x = sh.imps[i], edit = ui.edit === i, chips = autoChips(im.tiers.slice(0, im.tier).filter(Boolean), c);
+  const price = im.prices?.[im.tier] || 0;
+  return `<div class="implant"><div class="implant-top"><div><h3>${esc(im.name)}</h3>${im.desc ? `<div class="help">${esc(im.desc)}</div>` : ''}<small>Tier ${im.unique ? 'U (único)' : im.tier} · Humanidad ${im.costs[im.tier - 1]}${x.dur ? ` · D ${x.dur}T / CD ${x.cdEff}T` : ''}</small></div><div class="actions"><button class="btn tiny" data-a="editImp" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delImp" data-i="${i}">Quitar</button></div></div>
         <div class="tier-wrap">${tierList(im).map(t => `<button class="tier-dot ${t === im.tier ? 'selected' : t < im.tier ? 'past' : ''}" data-a="tier" data-i="${i}" data-v="${t}" aria-label="Tier ${t}">${im.unique ? 'U' : t}</button>`).join('')}</div>
         ${chips.length ? `<div class="chips">${chips.map(t => `<span class="pill on">${esc(t)}</span>`).join('')}${x.dur ? '<span class="pill">solo activo</span>' : ''}${x.when ? `<span class="pill">solo con ${esc(x.when)} activo</span>` : ''}</div>` : ''}
         ${edit ? `<div class="field-grid" style="margin-top:12px">${field('Nombre', `implants.${i}.name`, im.name)}<div class="field"><label>Ranura</label><select data-f="implants.${i}.slot">${R.SLOTS.map(s => `<option ${s === im.slot ? 'selected' : R.slotFull(c, s) ? 'disabled' : ''}>${s}${slotLabel(c, s)}</option>`).join('')}</select></div>${im.costs.map((v, k) => field(`Humanidad T${k + 1}`, `implants.${i}.costs.${k}`, v, 'number')).join('')}
           ${im.tiers.map((t, k) => area(`Tier ${k + 1}`, `implants.${i}.tiers.${k}`, t || '', 'Ej: +10 Reflejos, D 2T, CD 6T')).join('')}</div>
           <p class="help">Se aplica solo lo escrito como “+N Objetivo” (Percepción, Reflejos, PA, RD, Pelea…). “D 2T, CD 6T” lo vuelve activable: sus bonos valen solo activo. “+N X al usar Kerenzikov” vale con ese implante activo. “RAM N+INT/10” fija la RAM base. Los efectos de cada tier se suman.</p>`
         : `<ul class="effect-list">${im.tiers.map((t, k) => k < im.tier && t ? `<li><strong>T${k + 1}:</strong> ${esc(t)}</li>` : '').join('')}</ul>${im.tier < 3 && im.tiers[im.tier] ? `<div class="next-tier"><b>Tier ${im.tier + 1}:</b> ${esc(im.tiers[im.tier])}${price ? ` · <span class="yellow">${price.toLocaleString('es-AR')} €$</span>` : ''}</div>` : ''}`}</div>`;
+}
+// Cada ubicación muestra sus casilleros: los ocupados con su implante y los libres vacíos (tocar uno abre la lista de esa ubicación).
+function slotPicker(c, slot) {
+  const l = C.implants.filter(i => i.slot === slot);
+  return `<div class="slot-pick"><div class="select-roll"><select id="addImplant"><option value="">Elegí implante de ${esc(slot)}…</option>${l.map(i => opt('addImplant', C.implants.indexOf(i), i.name, R.cantInstall(c, i))).join('')}<option value="*">Personalizado…</option></select><button class="btn primary" data-a="addImplant">Instalar</button></div>
+    ${implantPreview(c)}<div class="actions" style="margin-top:8px"><button class="btn tiny ghost" data-a="pickSlot">Cancelar</button></div></div>`;
+}
+function implantsBody(c, sh) {
+  const byName = sortedImplants(c);
+  return `<p class="help">Los efectos “+N Algo” se aplican solos al +/- que corresponda. Lo condicional queda como texto.</p>` +
+    `<div class="grid four">${plain('Carga / Humanidad', `${sh.load.used}/${sh.load.max}`, `implantes ${sh.load.implants}${sh.load.pct ? ` (−${sh.load.pct}%)` : ''} + situaciones ${sh.load.strain}`, sh.load.used > sh.load.max ? 'bad' : 'emph')}${plain('Enfriamiento', `−${sh.cdr}%`, 'cooldowns')}${tile('RAM', sh.sec.ram)}${tile('ICE', sh.sec.icewall)}</div>
+    <div class="mini-bar" style="height:8px;margin:13px 0"><div class="mini-fill" style="width:${Math.min(100, sh.load.used / Math.max(1, sh.load.max) * 100)}%;background:${sh.load.used > sh.load.max ? 'var(--red)' : 'var(--yellow)'}"></div></div>` +
+    R.SLOTS.map(slot => {
+      const mine = byName.filter(([im]) => im.slot === slot), lim = R.SLOT_LIMITS[slot];
+      const free = Math.max(0, (lim === Infinity ? mine.length + 1 : lim) - mine.length);
+      const ghosts = Array.from({length: free}, (_, k) => ui.slotPick === slot && k === 0 ? slotPicker(c, slot)
+        : `<button class="slot-empty" data-a="pickSlot" data-slot="${esc(slot)}"><span class="sk-line"></span><span class="sk-line short"></span><span class="sk-label">+ Espacio libre</span></button>`).join('');
+      return `<div class="slot-group"><div class="slot-head"><span>${esc(slot)}</span><span class="muted">${lim === Infinity ? mine.length : `${mine.length}/${lim}`}</span></div>${mine.map(([im, i]) => implantCard(c, sh, im, i)).join('')}${ghosts}</div>`;
     }).join('');
 }
 
@@ -273,12 +285,36 @@ function damage(w) {
 }
 function weaponCrit(w, c, sh) {
   const i = c.skills.findIndex(s => s.name === w.skill);
-  return i < 0 ? null : {skill: c.skills[i].name, total: sh.skills[i].total, crit: sh.skills[i].crit + (Math.floor(+w.crit) || 0)};
+  return i < 0 ? null : {skill: c.skills[i].name, total: sh.skills[i].total, crit: sh.skills[i].crit + (Math.floor(+w.crit) || 0) + modCrit(w)};
 }
 const kv = pairs => `<div class="kv">${pairs.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
 const weaponKv = (w, c, sh) => { const r = weaponCrit(w, c, sh);
-  return kv([['Daño', damage(w)], ...(r ? [[r.skill, r.total], ['Crítico', `${r.crit}${+w.crit ? ` (${sg(+w.crit)} arma)` : ''}`]] : []), ...WEAPON_FIELDS.map(([k, l]) => [l, w[k]])]); };
+  return kv([['Daño', damage(w)], ...(r ? [[r.skill, r.total], ['Crítico', `${r.crit}${+w.crit ? ` (${sg(+w.crit)} arma)` : ''}${modCrit(w) ? ` (${sg(modCrit(w))} mejoras)` : ''}`]] : []), ...WEAPON_FIELDS.map(([k, l]) => [l, w[k]])]); };
 const qtyBtns = (i, it) => `<button class="btn tiny" data-a="qty" data-i="${i}" data-v="-1" aria-label="Restar uno">−</button><span class="pill">×${it.qty}</span><button class="btn tiny" data-a="qty" data-i="${i}" data-v="1" aria-label="Sumar uno">+</button>`;
+
+// Grupos del inventario; cada uno con su propia lista del catálogo.
+const GROUPS = [['weapons', 'Armas', 'Sin armas.'], ['consum', 'Consumibles', 'Sin consumibles.'], ['mods', 'Accesorios (mejoras)', 'Sin accesorios.'],
+  ['hacks', 'Quickhacks', 'Sin quickhacks.'], ['other', 'Otros objetos', 'Sin objetos.']];
+const groupOf = it => it.kind === 'weapon' ? 'weapons' : /^consumible/i.test(it.cat) ? 'consum' : /^mejoras/i.test(it.cat) ? 'mods' : /^quickhack/i.test(it.cat) ? 'hacks' : 'other';
+const CUSTOM_CAT = {consum: 'Consumibles', mods: 'Mejoras · Personalizada', hacks: 'Quickhacks · Personalizado', other: 'Objeto'};
+
+// Munición: el total de balas no puede superar la capacidad del cargador.
+const AMMO = [['normal', 'Normal', ''], ['termica', 'Térmica', '50% del daño es térmico · Sangrado: daño térmico ×2T · −20 RD'],
+  ['electrica', 'Eléctrica', '50% del daño es eléctrico · Sangrado: −PA · +50% de daño a electrónicos (bots, drones)'],
+  ['quimica', 'Química', '50% del daño es químico · Sangrado: daño químico ×3T · −20 Fortaleza al objetivo por impacto']];
+const capOf = w => parseInt(w.cap) || 0;
+const ammoTotal = w => AMMO.reduce((n, [k]) => n + (+w.ammo?.[k] || 0), 0);
+const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"><span class="eyebrow" style="font-size:9px">MUNICIÓN</span><span class="mono small ${ammoTotal(w) ? '' : 'muted'}">${ammoTotal(w)}/${capOf(w)}</span></div>
+  ${AMMO.map(([k, l, d]) => `<div class="ammo-row"><b>${l}</b><div class="actions"><button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="-1" aria-label="Restar bala ${l}" ${w.ammo?.[k] ? '' : 'disabled'}>−</button><span class="pill">${+w.ammo?.[k] || 0}</span><button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="1" aria-label="Sumar bala ${l}" ${ammoTotal(w) >= capOf(w) ? 'disabled' : ''}>+</button></div>${d ? `<div class="help">${d}</div>` : ''}</div>`).join('')}</div>`;
+
+// Mejoras montadas en un arma: una por tipo (mira, supresor, estabilizador). "+N Crítico" suma al crítico del arma.
+const modKind = m => (m.cat.split('·')[1] || m.name).trim().split(' ')[0].toLowerCase();
+const modCrit = w => (w.mods || []).reduce((n, m) => n + (+String(m.attrs?.Efecto || m.notes || '').match(/\+(\d+)\s*cr[ií]tico(?!\s*auto)/i)?.[1] || 0), 0);
+function modsBlock(w, i, c) {
+  const free = c.items.map((it, k) => [it, k]).filter(([it]) => groupOf(it) === 'mods' && !(w.mods || []).some(m => modKind(m) === modKind(it)));
+  return `<div class="mods">${(w.mods || []).map((m, k) => `<div class="mini-item row"><span><b>${esc(m.name)}</b> <span class="muted small">${esc(m.attrs?.Efecto || m.notes || '')}</span></span><button class="btn tiny ghost" data-a="detachMod" data-i="${i}" data-k="${k}">Desmontar</button></div>`).join('')}
+    ${free.length ? `<div class="select-roll"><select id="mod-${i}" aria-label="Mejora a montar"><option value="">Montar mejora del inventario…</option>${free.map(([it, k]) => `<option value="${k}">${esc(it.name)} · ${esc(it.cat.replace(/^Mejoras · /, ''))}</option>`).join('')}</select><button class="btn" data-a="attachMod" data-i="${i}">Montar</button></div>` : ''}</div>`;
+}
 
 function itemCard(it, i, c, sh) {
   const edit = ui.editItem === i, w = it.kind === 'weapon';
@@ -286,7 +322,7 @@ function itemCard(it, i, c, sh) {
     <div class="actions">${qtyBtns(i, it)}<button class="btn tiny" data-a="editItem" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delItem" data-i="${i}">Quitar</button></div></div>
     <div class="row-tools"><label class="check-inline"><input type="checkbox" data-f="items.${i}.quick" ${it.quick ? 'checked' : ''}> Acceso rápido</label>
     ${it.variants?.length > 1 ? `<span class="muted small">Calidad</span><span class="tier-wrap" style="margin:0">${it.variants.map((_, k) => `<button class="tier-dot ${k + 1 === it.quality ? 'selected' : ''}" data-a="quality" data-i="${i}" data-v="${k + 1}" aria-label="Calidad ${k + 1}">${k + 1}</button>`).join('')}</span>` : ''}</div>`;
-  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) : kv(Object.entries(it.attrs || {}))}${it.notes ? `<div class="help" style="margin-top:8px">${esc(it.notes)}</div>` : ''}</div>`;
+  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) + ammoBlock(it, i) + modsBlock(it, i, c) : kv(Object.entries(it.attrs || {}))}${it.notes ? `<div class="help" style="margin-top:8px">${esc(it.notes)}</div>` : ''}</div>`;
   const f = (label, k, type = 'text', more = '') => field(label, `items.${i}.${k}`, it[k], type, more);
   const body = w ? `${f('Nombre', 'name')}<div class="field"><label>Habilidad</label><select data-f="items.${i}.skill">${c.skills.map(s => `<option ${s.name === it.skill ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
       ${f('Daño base', 'base', 'text', 'placeholder="Ej: 12 (o 18/30 si tiene dos modos)"')}${f('Dados de daño', 'dados', 'text', 'placeholder="Ej: 3d6"')}
@@ -299,15 +335,13 @@ function itemCard(it, i, c, sh) {
 
 // ---------- Equipo: eurodólares, armas, consumibles, implantes y equipo ----------
 function renderEquipo(c, sh) {
-  const cats = [...new Set(C.items.map(x => x.cat))];
-  const list = weapons => c.items.map((it, i) => [it, i]).filter(([it]) => (it.kind === 'weapon') === weapons);
-  const cards = weapons => list(weapons).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${weapons ? 'Sin armas.' : 'Sin objetos.'}</p>`;
+  const mine = g => c.items.map((it, i) => [it, i]).filter(([it]) => groupOf(it) === g);
+  const adder = g => { const id = 'add-' + g, cat = C.items.filter(x => groupOf(x) === g), cats = [...new Set(cat.map(x => x.cat))];
+    return `<div class="card"><div class="select-roll"><select id="${id}" aria-label="Agregar del catálogo"><option value="">Agregar del catálogo…</option>${cats.map(k => `<optgroup label="${esc(k.replace(/^(Mejoras|Quickhacks) · /, ''))}">${cat.filter(x => x.cat === k).map(x => opt(id, C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select><button class="btn primary" data-a="addItem" data-g="${g}">Agregar</button></div>${itemPreview(c, sh, id)}
+      <div class="actions" style="margin-top:10px"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
   return heading('01', 'Equipo', 'Marcá “Acceso rápido” en lo que quieras tener a mano en Combate.') +
     `<div class="card eddies"><label for="eddies">Eurodólares (€$)</label>${inp('eddies', c.eddies, 'number', 'id="eddies" min="0"')}</div>` +
-    `<div class="card"><label>Agregar del catálogo</label><div class="select-roll"><select id="addItem"><option value="">Elegí…</option>${cats.map(cat => `<optgroup label="${esc(cat)}">${C.items.filter(x => x.cat === cat).map(x => opt('addItem', C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select><button class="btn primary" data-a="addItem">Agregar</button></div>${itemPreview(c, sh)}
-      <div class="actions" style="margin-top:10px"><button class="btn" data-a="addCustom" data-kind="weapon">+ Arma personalizada</button><button class="btn" data-a="addCustom" data-kind="item">+ Objeto personalizado</button></div></div>` +
-    fold('weapons', 'Armas', cards(true), String(list(true).length)) +
-    fold('items', 'Consumibles y objetos', cards(false), String(list(false).length)) +
+    GROUPS.map(([g, title, none]) => fold(g, title, (mine(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(mine(g).length))).join('') +
     fold('implants', 'Implantes', implantsBody(c, sh), `${sh.load.used}/${sh.load.max}`) +
     fold('gear', 'Equipo y notas', `<div class="card"><div class="field-grid">${R.RD.map(([k, l]) => field('RD equipo · ' + l, `armor.${k}`, c.armor[k], 'number')).join('')}${area(`Otros objetos y notas · carga máx. ${sh.sec.carga.total} kg`, 'inventory', c.inventory)}</div></div>`);
 }
@@ -315,7 +349,7 @@ function renderEquipo(c, sh) {
 // Combate: solo lo marcado como acceso rápido, más un resumen de atributos y habilidades.
 function combatPreviews(c, sh) {
   const quick = c.items.map((it, i) => [it, i]).filter(([it]) => it.quick);
-  const inv = quick.map(([it, i]) => it.kind === 'weapon' ? `<div class="mini-item"><b>${esc(it.name)}</b>${weaponKv(it, c, sh)}</div>`
+  const inv = quick.map(([it, i]) => it.kind === 'weapon' ? `<div class="mini-item"><b>${esc(it.name)}</b>${weaponKv(it, c, sh)}${ammoBlock(it, i)}</div>`
     : `<div class="mini-item row"><span><b>${esc(it.name)}</b> <span class="muted small">${esc(it.attrs?.Efecto || it.notes || '')}</span></span><span class="actions">${qtyBtns(i, it)}</span></div>`).join('');
   const stats = kv(R.ATTRS.map(([k, l]) => [l, sh.attrs[k].total])) + '<hr>' +
     kv(c.skills.map((s, i) => [s.name + (s.spec ? ' ★' : ''), `${sh.skills[i].total} · crít. ${sh.skills[i].crit}`])) + '<hr>' +
@@ -378,21 +412,42 @@ const ACTIONS = {
   nextTurn() { R.nextTurn(ch()); },
   resetCombat() { if (!confirm('¿Reiniciar turno, efectos activos y cooldowns?')) return false; ch().round = 1; ch().paUsed = 0; ch().initRoll = 0; ch().implants.forEach(i => { i.on = 0; i.cdLeft = 0; }); },
   undoActivate(el) { if (R.undoActivate(ch(), +el.dataset.i)) toast('Activación deshecha'); },
-  activate(el) { if (R.activate(ch(), +el.dataset.i, !!el.dataset.force) && el.dataset.force) toast(`Forzado: +${R.FORCE_COST} de carga de humanidad`); },
+  activate(el) { const c = ch(), was = +c.strain || 0; if (R.activate(c, +el.dataset.i, !!el.dataset.force) && c.strain > was) toast(`+${c.strain - was} de carga de humanidad`); },
   cd(el) { const im = ch().implants[+el.dataset.i]; im.cdLeft = Math.max(0, im.cdLeft + +el.dataset.v); },
   pa(el) { const c = ch(); c.paUsed = +el.dataset.v ? Math.max(0, Math.min(R.compute(c).sec.pa.total, c.paUsed + +el.dataset.v)) : 0; },
   res(el) { ch()[el.dataset.id] += +el.dataset.v; clampResources(); },
-  addItem() {
-    const v = $('addItem').value;
+  addItem(el) {
+    const id = 'add-' + el.dataset.g, v = $(id).value;
     if (!v) return false;
     const x = clone(C.items[+v]);
     ch().items.push(x.kind === 'weapon' ? {...blankWeapon(), skill: 'Puntería', ...x} : {...x, qty: 1, quick: false, notes: ''});
-    ui.pick.addItem = '';
+    ui.pick[id] = '';
     toast(x.name + ' agregado');
   },
   addCustom(el) {
-    ch().items.push(el.dataset.kind === 'weapon' ? blankWeapon() : {kind: 'item', cat: 'Objeto', name: 'Objeto nuevo', qty: 1, quick: false, attrs: {}, notes: ''});
+    const g = el.dataset.g;
+    ch().items.push(g === 'weapons' ? blankWeapon() : {kind: 'item', cat: CUSTOM_CAT[g], name: 'Objeto nuevo', qty: 1, quick: false, attrs: {}, notes: ''});
     ui.editItem = ch().items.length - 1;
+  },
+  ammo(el) {
+    const w = ch().items[+el.dataset.i], t = el.dataset.t, v = +el.dataset.v;
+    w.ammo ||= {};
+    if (v > 0 && ammoTotal(w) >= capOf(w)) return false;
+    w.ammo[t] = Math.max(0, (+w.ammo[t] || 0) + v);
+  },
+  // Montar: la mejora sale del inventario (una unidad) y queda en el arma; desmontar la devuelve.
+  attachMod(el) {
+    const c = ch(), w = c.items[+el.dataset.i], k = $('mod-' + el.dataset.i).value;
+    if (k === '') return false;
+    const m = c.items[+k];
+    (w.mods ||= []).push({...clone(m), qty: 1, quick: false});
+    if (+m.qty > 1) m.qty--; else c.items.splice(+k, 1);
+    ui.editItem = -1;
+    toast(`${m.name} montada en ${w.name}`);
+  },
+  detachMod(el) {
+    const c = ch(), w = c.items[+el.dataset.i], [m] = w.mods.splice(+el.dataset.k, 1);
+    c.items.push(m);
   },
   delItem(el) { const it = ch().items[+el.dataset.i]; if (!confirm(`¿Quitar ${it.name}?`)) return false; ch().items.splice(+el.dataset.i, 1); ui.editItem = -1; },
   editItem(el) { ui.editItem = ui.editItem === +el.dataset.i ? -1 : +el.dataset.i; },
@@ -404,15 +459,16 @@ const ACTIONS = {
   addImplant() {
     const v = $('addImplant').value;
     if (!v) return false;
-    const im = v === '*' ? {v: 2, name: 'Implante personalizado', slot: R.SLOTS.find(s => !R.slotFull(ch(), s)), minTier: 1, tier: 1, costs: [0, 0, 0], prices: [null, null, null], desc: '', tiers: [null, null, null], on: 0, cdLeft: 0}
+    const im = v === '*' ? {v: 2, name: 'Implante personalizado', slot: ui.slotPick || R.SLOTS.find(s => !R.slotFull(ch(), s)), minTier: 1, tier: 1, costs: [0, 0, 0], prices: [null, null, null], desc: '', tiers: [null, null, null], on: 0, cdLeft: 0}
       : {...clone(C.implants[+v]), tier: C.implants[+v].minTier, on: 0, cdLeft: 0};
     const why = R.cantInstall(ch(), im);
     if (why) { toast(why); return false; }
     ch().implants.push(im);
     if (v === '*') ui.edit = ch().implants.length - 1;
-    ui.pick.addImplant = '';
+    ui.pick.addImplant = ''; ui.slotPick = null;
     toast(im.name + ' instalado');
   },
+  pickSlot(el) { ui.slotPick = el.dataset.slot || null; ui.pick.addImplant = ''; },
   delImp(el) { const im = ch().implants[+el.dataset.i]; if (!confirm(`¿Quitar ${im.name}?`)) return false; ch().implants.splice(+el.dataset.i, 1); ui.edit = -1; clampResources(); },
   editImp(el) { ui.edit = ui.edit === +el.dataset.i ? -1 : +el.dataset.i; },
   tier(el) { ch().implants[+el.dataset.i].tier = +el.dataset.v; clampResources(); },
@@ -456,7 +512,7 @@ document.addEventListener('change', async e => {
     t.value = '';
     return;
   }
-  if (['addImplant', 'addItem', 'addMerit'].includes(t.id)) { ui.pick[t.id] = t.value; return render(); }
+  if (t.id === 'addImplant' || t.id === 'addMerit' || t.id?.startsWith('add-')) { ui.pick[t.id] = t.value; return render(); }
   if (t.dataset.aChange === 'switch') { db.current = t.value; ui.edit = ui.editItem = -1; save(); return render(); }
   if (t.dataset.f) { setPath(t.dataset.f, t); save(); render(); }
 });

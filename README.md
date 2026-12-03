@@ -8,7 +8,9 @@ Cuatro pestañas:
 
 - **Combate** (inicio): turno, PA del turno (−1 / +1, se recuperan al pasar de turno), iniciativa + d10, acceso rápido (lo marcado en Equipo), resumen de atributos y habilidades, implantes activables (activar, forzar en enfriamiento por +5 de carga, deshacer en el mismo turno) y recursos: vitalidad, suerte, carga / humanidad y resolución (éxito automático −1, pifia → éxito −2).
 - **Personaje**: hexágono de características como en la planilla, reparto de puntos (320 iniciales + 5 por nivel), habilidades (INT/2+30 iniciales + PH × NV por nivel; especialidad +20 y puntos ×2), méritos, rasgos y defensas/secundarias, cada uno en un desplegable.
-- **Equipo**: eurodólares, armas (con calidad 1–4 para las del Excel), consumibles y objetos, implantes y equipo/notas. Cada objeto se puede marcar como "Acceso rápido".
+- **Equipo**: eurodólares; armas, consumibles, accesorios (mejoras), quickhacks y otros, cada grupo con su propia lista del catálogo; implantes por ubicación (los espacios libres se ven vacíos; tocá uno para instalar ahí) y equipo/notas. Cada objeto se puede marcar como "Acceso rápido".
+- Armas de fuego: munición normal, térmica, eléctrica y química hasta la capacidad del cargador. Mejoras montables (una por tipo: mira, supresor, estabilizador); su "+N Crítico" suma al crítico del arma.
+- Implantes experimentales con "-N Humanidad" (Arasaka Chimera) suman N de carga en cada activación.
 - **Perfil**: identidad, rol y manejo de fichas (nuevo, duplicar, exportar, importar, borrar).
 
 Reglas automáticas:

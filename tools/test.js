@@ -83,4 +83,8 @@ const ika = CATALOG.items.find(i => i.name === 'Ikazuchi');
 assert.deepStrictEqual([ika.base, ika.dados, ika.elem, ika.crit], ['POT', 'D6', [{dados: '2D6', tipo: 'Eléctrico'}], 5], 'cuerpo a cuerpo con daño eléctrico');
 assert.ok(!CATALOG.items.some(i => i.name === 'Sistema Operativo'), 'la tabla de Overclock no es un quickhack');
 assert.deepStrictEqual(R.normalize({...R.blankCharacter(), items: undefined}).items, [], 'fichas viejas reciben inventario vacío');
+const cc = R.blankCharacter(); cc.implants.push({...JSON.parse(JSON.stringify(chimera)), tier: 1, on: 0, cdLeft: 0});
+R.activate(cc, 0); assert.strictEqual(cc.strain, 3, 'Chimera: -3 humanidad por activación');
+R.undoActivate(cc, 0); assert.strictEqual(cc.strain, 0, 'deshacer devuelve la humanidad');
+cc.implants[0].cdLeft = 2; R.activate(cc, 0, true); assert.strictEqual(cc.strain, 8, 'forzado + experimental');
 console.log('OK');

@@ -187,11 +187,14 @@ function unmetReqs(req, ch, sh) {
 
 // Activar en enfriamiento ("forzar") se puede, a cambio de +5 de carga de humanidad.
 const FORCE_COST = 5;
+// Implantes experimentales (ej. Chimera, "-3 Humanidad") cuestan humanidad en cada activación.
+const humCost = im => +(String(im.desc || '').match(/-(\d+)\s*humanidad/i)?.[1] || 0);
 function activate(ch, i, force = false) {
   const im = ch.implants[i], x = compute(ch).imps[i];
   if (!x.dur || im.on > 0 || (im.cdLeft > 0 && !force)) return false;
-  im.undo = {round: ch.round, cdLeft: im.cdLeft}; // para deshacer una activación accidental en el mismo turno
-  if (im.cdLeft > 0) { ch.strain = (+ch.strain || 0) + FORCE_COST; im.cdLeft = 0; }
+  const cost = humCost(im) + (im.cdLeft > 0 ? FORCE_COST : 0);
+  im.undo = {round: ch.round, cdLeft: im.cdLeft, cost}; // para deshacer una activación accidental en el mismo turno
+  ch.strain = (+ch.strain || 0) + cost; im.cdLeft = 0;
   im.on = x.dur;
   return true;
 }
@@ -203,7 +206,7 @@ const canUndo = (ch, im) => im.on > 0 && im.undo?.round === ch.round;
 function undoActivate(ch, i) {
   const im = ch.implants[i];
   if (!canUndo(ch, im)) return false;
-  if (im.undo.cdLeft > 0) ch.strain = Math.max(0, (+ch.strain || 0) - FORCE_COST);
+  ch.strain = Math.max(0, (+ch.strain || 0) - (im.undo.cost ?? (im.undo.cdLeft > 0 ? FORCE_COST : 0)));
   im.on = 0; im.cdLeft = im.undo.cdLeft; im.undo = null;
   return true;
 }
@@ -263,5 +266,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {F, norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFAULT_SKILLS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, nextTurn, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, humCost, nextTurn, blankCharacter, normalize};
 })();

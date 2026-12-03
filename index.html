@@ -54,6 +54,29 @@
     .attr-row{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px 44px 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--stroke)}.attr-row:last-child{border:0}.attr-row.head{color:var(--muted);font-size:10px;font-weight:750}.attr-row input{padding:8px;text-align:center}.attr-row span,.attr-row b{text-align:right}
     .merit{padding:11px 0;border-bottom:1px solid var(--stroke)}.merit .help{margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.actions .pill{align-self:center}
     @media(max-width:520px){.trait-row{grid-template-columns:1fr auto}.trait-row select{grid-column:1/2}.field-grid{grid-template-columns:1fr}}
+    /* Forma cyberpunk: esquina inferior derecha cortada, con la línea del borde dibujada en el corte. */
+    .card,.tile,.fold,.resource-card,.implant,.preview,.combat-head,.hero,.next-tier,.toast,.bottom-nav,.version,.roll-result,.mini-item,.merit,.slot-empty,.ammo{--cut:12px}
+    .btn,input:not([type=checkbox]):not([type=radio]),select,textarea,.tier-dot,.hint-bubble{--cut:8px}
+    .card,.tile,.fold,.resource-card,.implant,.preview,.combat-head,.hero,.next-tier,.toast,.bottom-nav,.version,.roll-result,.slot-empty,.ammo,.btn,input:not([type=checkbox]):not([type=radio]),select,textarea,.tier-dot,.hint-bubble{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+    .card,.tile,.fold,.resource-card,.implant,.preview,.version,.roll-result,.slot-empty,.ammo,.btn,input:not([type=checkbox]):not([type=radio]),select,textarea,.tier-dot{background-image:linear-gradient(-45deg,transparent calc(var(--cut)*.7071 - .5px),var(--cl,var(--stroke)) 0 calc(var(--cut)*.7071 + 1px),transparent 0)}
+    .mini-bar,.mini-fill{border-radius:0}
+    .tile.emph{--cl:#8f8613;background-image:linear-gradient(-45deg,transparent calc(var(--cut)*.7071 - .5px),var(--cl) 0 calc(var(--cut)*.7071 + 1px),transparent 0),linear-gradient(150deg,#222410,#14181c)}
+    .tile.bad{--cl:#8c3640}
+    .combat-head{background:linear-gradient(-45deg,transparent calc(var(--cut)*.7071 - .5px),#77701e 0 calc(var(--cut)*.7071 + 1px),transparent 0),linear-gradient(110deg,#212219,#14181d)}
+    .slot-group{margin:16px 0 6px}
+    .slot-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--yellow);border-bottom:1px solid var(--stroke);padding-bottom:6px;margin-bottom:9px}
+    .slot-empty{display:grid;gap:8px;width:100%;text-align:left;border:1px dashed var(--stroke);background-color:#ffffff05;padding:15px;margin-bottom:10px;color:var(--muted);cursor:pointer}
+    .slot-empty .sk-line{height:11px;width:55%;background:linear-gradient(90deg,#262b33 0,#323843 40%,#262b33 80%);background-size:300% 100%;animation:sk 1.6s linear infinite}
+    .slot-empty .sk-line.short{width:32%;height:8px}
+    .slot-empty .sk-label{font-size:11px;font-weight:750;letter-spacing:.5px}
+    @keyframes sk{from{background-position:100% 0}to{background-position:-200% 0}}
+    @media (prefers-reduced-motion:reduce){.slot-empty .sk-line{animation:none}}
+    .slot-pick{border:1px solid #77700c;padding:12px;margin-bottom:10px;background:var(--surface2)}
+    .ammo{border:1px solid var(--stroke);background-color:var(--surface2);padding:10px 12px;margin-top:12px}
+    .ammo-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:7px 0;border-top:1px solid #ffffff0d}
+    .ammo-row .help{grid-column:1/-1;margin:0;font-size:11px}
+    .ammo-row .actions{flex-wrap:nowrap}
+    .mods{margin-top:10px;display:grid;gap:8px}
   </style>
 </head>
 <body>
