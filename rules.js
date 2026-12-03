@@ -232,6 +232,18 @@ const slotFull = (ch, slot) => slotUse(ch, slot) >= (SLOT_LIMITS[slot] ?? Infini
 const cantInstall = (ch, im) => slotFull(ch, im.slot) ? `${im.slot}: ya tenés el máximo (${SLOT_LIMITS[im.slot]})`
   : SINGLE.includes(norm(im.name)) && ch.implants.some(i => norm(i.name) === norm(im.name)) ? `${im.name} solo se puede tener en un miembro` : null;
 
+// ---------- Inventario ----------
+// Desplegable de Equipo al que va cada objeto (armas, consumibles, accesorios, quickhacks u otros).
+const groupOf = it => it.kind === 'weapon' ? 'weapons' : /^consumible/i.test(it.cat) ? 'consum' : /^mejoras/i.test(it.cat) ? 'mods' : /^quickhack/i.test(it.cat) ? 'hacks' : 'other';
+// "+N Crítico" de las mejoras montadas; el "Crítico Auto" de los estabilizadores es solo para fuego automático.
+const modCrit = w => (w.mods || []).reduce((n, m) => n + (+String(m.attrs?.Efecto || m.notes || '').match(/\+(\d+)\s*cr[ií]tico(?!\s*auto)/i)?.[1] || 0), 0);
+// "18/30" + "3d6/d6" -> "18+3d6 / 30+d6" (un valor por modo de disparo), más los dados elementales.
+function damage(w) {
+  const dice = String(w.dados || '').split('/');
+  const modes = String(w.base || '').split('/').map((b, i) => [b.trim(), (dice[i] || '').trim()].filter(Boolean).join('+')).filter(Boolean);
+  return [modes.join(' / ') || '—', ...(w.elem || []).filter(e => e.dados).map(e => `${e.dados} ${e.tipo.toLowerCase()}`)].join(' + ');
+}
+
 function blankCharacter() {
   return {v: 3, name: 'Nuevo personaje', player: '', role: '', roleDesc: '', level: 1, exp: 0,
     age: '', height: '', weight: '', profession: '', appearance: '', look: '',
@@ -273,5 +285,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {F, norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFAULT_SKILLS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, humCost, nextTurn, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, humCost, nextTurn, groupOf, modCrit, damage, blankCharacter, normalize};
 })();

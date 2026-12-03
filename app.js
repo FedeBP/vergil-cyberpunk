@@ -1,5 +1,5 @@
 'use strict';
-const R = Rules, C = CATALOG, STORE = 'ficha-cyberpunk-v3', OLD = 'vergil-cyberpunk-v2';
+const R = Rules, {damage, groupOf, modCrit} = Rules, C = CATALOG, STORE = 'ficha-cyberpunk-v3', OLD = 'vergil-cyberpunk-v2';
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const sg = v => (v >= 0 ? '+' : '') + v;
 const $ = id => document.getElementById(id);
@@ -285,12 +285,6 @@ const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['efecto', 'Efecto al golpear'], 
   ['marca', 'Marca'], ['price', 'Precio']];
 const blankWeapon = () => ({kind: 'weapon', cat: 'Arma personalizada', name: 'Arma nueva', qty: 1, quick: false, skill: 'Pelea', base: '', dados: '', elem: [],
   crit: 0, ammo: {normal: 0, termica: 0, electrica: 0, quimica: 0}, ...Object.fromEntries(WEAPON_FIELDS.map(([k]) => [k, ''])), notes: ''});
-// "18/30" + "3d6/d6" -> "18+3d6 / 30+d6" (un valor por modo de disparo), más los dados elementales.
-function damage(w) {
-  const dice = String(w.dados || '').split('/');
-  const modes = String(w.base || '').split('/').map((b, i) => [b.trim(), (dice[i] || '').trim()].filter(Boolean).join('+')).filter(Boolean);
-  return [modes.join(' / ') || '—', ...(w.elem || []).filter(e => e.dados).map(e => `${e.dados} ${e.tipo.toLowerCase()}`)].join(' + ');
-}
 function weaponCrit(w, c, sh) {
   const i = c.skills.findIndex(s => s.name === w.skill);
   return i < 0 ? null : {skill: c.skills[i].name, total: sh.skills[i].total, crit: sh.skills[i].crit + (Math.floor(+w.crit) || 0) + modCrit(w)};
@@ -303,7 +297,6 @@ const qtyBtns = (i, it) => `<button class="btn tiny" data-a="qty" data-i="${i}" 
 // Grupos del inventario; cada uno con su propia lista del catálogo.
 const GROUPS = [['weapons', 'Armas', 'Sin armas.'], ['consum', 'Consumibles', 'Sin consumibles.'], ['mods', 'Accesorios (mejoras)', 'Sin accesorios.'],
   ['hacks', 'Quickhacks', 'Sin quickhacks.'], ['other', 'Otros objetos', 'Sin objetos.']];
-const groupOf = it => it.kind === 'weapon' ? 'weapons' : /^consumible/i.test(it.cat) ? 'consum' : /^mejoras/i.test(it.cat) ? 'mods' : /^quickhack/i.test(it.cat) ? 'hacks' : 'other';
 const CUSTOM_CAT = {consum: 'Consumibles', mods: 'Mejoras · Personalizada', hacks: 'Quickhacks · Personalizado', other: 'Objeto'};
 
 // Munición: sin límite; se carga de a una bala o de a un cargador completo.
@@ -316,9 +309,8 @@ const ammoBlock = (w, i) => !capOf(w) ? '' : `<div class="ammo"><div class="row"
   ${AMMO.map(([k, l, d]) => { const n = +w.ammo?.[k] || 0, cap = capOf(w), btn = (v, t) => `<button class="btn tiny" data-a="ammo" data-i="${i}" data-t="${k}" data-v="${v}" aria-label="${v > 0 ? 'Sumar' : 'Restar'} ${Math.abs(v)} ${l}" ${v < 0 && !n ? 'disabled' : ''}>${t}</button>`;
     return `<div class="ammo-row"><b>${l}</b><div class="actions">${cap > 1 ? btn(-cap, `−${cap}`) : ''}${btn(-1, '−')}${inp(`items.${i}.ammo.${k}`, n, 'number', `min="0" class="ammo-n" aria-label="Balas ${l}"`)}${btn(1, '+')}${cap > 1 ? btn(cap, `+${cap}`) : ''}</div>${d ? `<div class="help">${d}</div>` : ''}</div>`; }).join('')}</div>`;
 
-// Mejoras montadas en un arma: una por tipo (mira, supresor, estabilizador). "+N Crítico" suma al crítico del arma.
+// Mejoras montadas en un arma: una por tipo (mira, supresor, estabilizador). Su "+N Crítico" lo suma R.modCrit.
 const modKind = m => (m.cat.split('·')[1] || m.name).trim().split(' ')[0].toLowerCase();
-const modCrit = w => (w.mods || []).reduce((n, m) => n + (+String(m.attrs?.Efecto || m.notes || '').match(/\+(\d+)\s*cr[ií]tico(?!\s*auto)/i)?.[1] || 0), 0);
 function modsBlock(w, i, c) {
   const free = c.items.map((it, k) => [it, k]).filter(([it]) => groupOf(it) === 'mods' && !(w.mods || []).some(m => modKind(m) === modKind(it)));
   return `<div class="mods">${(w.mods || []).map((m, k) => `<div class="mini-item row"><span><b>${esc(m.name)}</b> <span class="muted small">${esc(m.attrs?.Efecto || m.notes || '')}</span></span><button class="btn tiny ghost" data-a="detachMod" data-i="${i}" data-k="${k}">Desmontar</button></div>`).join('')}

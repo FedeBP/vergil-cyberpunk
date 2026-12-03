@@ -89,4 +89,12 @@ R.undoActivate(cc, 0); assert.strictEqual(cc.strain, 0, 'deshacer devuelve la hu
 cc.implants[0].cdLeft = 2; R.activate(cc, 0, true); assert.strictEqual(cc.strain, 8, 'forzado + experimental');
 const evil = R.normalize({...R.blankCharacter(), exp: '<img src=x onerror=alert(1)>', level: '3<b>', merits: [{name: 'x', lvl: '<i>', ranks: 2, max: 3, custom: true}], items: [{kind: 'item', name: 'y', qty: '"><svg>'}]});
 assert.deepStrictEqual([evil.exp, evil.level, evil.merits[0].lvl, evil.items[0].qty], [0, 1, 1, 0], 'números importados se fuerzan a número');
+const item = n => CATALOG.items.find(i => i.name === n);
+assert.deepStrictEqual(['RT-46 Burya', 'Bounce Back I', 'Kanetsugu', 'Ping I'].map(n => R.groupOf(item(n))).concat(R.groupOf({cat: 'Objeto'})),
+  ['weapons', 'consum', 'mods', 'hacks', 'other'], 'cada objeto va a su desplegable');
+assert.deepStrictEqual(['Kanetsugu', 'RC-7 Babaroga', 'RC-7 Strigoi', 'TSX Tocororo', 'Add-Vantage'].map(n => R.modCrit({mods: [item(n)]})), [5, 0, 0, 5, 0],
+  'crítico de mejoras: suma "+N Crítico", ignora "Crítico Auto"');
+assert.strictEqual(R.modCrit({mods: [item('Kanetsugu'), item('XC-10 Cetus')]}), 10, 'las mejoras se suman');
+assert.strictEqual(R.damage({base: '18/30', dados: '3d6/d6', elem: [{dados: '2d6', tipo: 'Eléctrico'}]}), '18+3d6 / 30+d6 + 2d6 eléctrico', 'daño por modo + elemental');
+assert.strictEqual(R.damage({base: '', dados: ''}), '—');
 console.log('OK');
