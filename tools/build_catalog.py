@@ -121,7 +121,7 @@ def items(wb):
         w['base'], w['dados'] = split_damage(w.pop('dano'))
         out.append({'kind': 'weapon', 'cat': cat, 'name': str(row[1]).strip(), 'tipo': typ, **w, **variant,
                     'quality': 1, 'variants': [variant]})
-    # Cuerpo a cuerpo: categoría (solo en la primera fila del grupo), nombre, DES, daño, efecto, PA y precio;
+    # Cuerpo a cuerpo: categoría (solo en la primera fila del grupo), nombre, DES (PA para desenfundar), daño, efecto, PA y precio;
     # 3 filas seguidas por arma (calidades) que cambian daño, efecto, PA y precio.
     ws, cat = wb['Armas Cuerpo a Cuerpo'], None
     for r in range(2, ws.max_row + 1):
@@ -134,7 +134,7 @@ def items(wb):
             out[-1]['variants'].append(variant)
             continue
         out.append({'kind': 'weapon', 'cat': cat, 'name': title(name), 'skill': 'Pelea', 'tipo': cat.split(' · ')[1],
-                    'notes': f'DES {des}.' if des else '', **variant, 'quality': 1, 'variants': [variant]})
+                    'desenfundar': des, **variant, 'quality': 1, 'variants': [variant]})
     ws = wb['Consumibles']
     for r in range(2, ws.max_row + 1):
         price, name, app, dur, desc, side = (ws.cell(r, c).value for c in range(1, 7))
