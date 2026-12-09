@@ -17,7 +17,7 @@ const s = k => sh.sec[k].total;
 assert.deepStrictEqual([s('pa'), s('vitalidad'), s('potencia'), s('rango'), s('iniciativa'), s('curacion'), s('resolucion'), s('ph')],
   [11, 70, 5, 20, 13, 2, 7, 15]);
 assert.deepStrictEqual([sh.points.ini.spent, sh.points.ini.avail, sh.points.attr.avail, sh.points.skill.avail, sh.points.skill.spent], [325, 320, 15, 100, 100]);
-assert.deepStrictEqual([sh.load.used, sh.load.max], [0, 108], 'humanidad = CON/2 + DET + NV×2');
+assert.deepStrictEqual([sh.load.implants, sh.humanity.max, sh.humanity.current], [0, 108, 108], 'humanidad = CON/2 + DET + NV×2');
 
 // Implantes del Excel v9: 3 tiers, costo de humanidad total al tier, los efectos de cada tier se suman.
 require('../catalog.js');
@@ -26,7 +26,11 @@ ch.implants = [cat('Kiroshi Clarividente', 3), cat('Kerenzikov', 3), cat('Newton
 ch.strain = 5;
 sh = R.compute(ch);
 assert.strictEqual(sh.def.evasion.total, 60, 'Clarividente T3: +10 y +30 Evasión se suman');
-assert.deepStrictEqual([sh.load.implants, sh.load.strain, sh.load.used], [21, 5, 26], '(12+6+12+6+6) −50% Chrome Compressor + situaciones');
+assert.deepStrictEqual([sh.load.implants, sh.humanity.current, sh.humanity.psychosis], [21, 103, 0], '(12+6+12+6+6) −50% Chrome Compressor; perder humanidad no cambia la carga');
+// Cyberpsicosis: la carga de implantes supera la humanidad actual por 1–10 (nivel 1), 11–20 (2), 21+ (3, máximo).
+const psy = lost => { const c2 = {...ch, strain: lost}; return R.compute(c2).humanity; };
+assert.deepStrictEqual([87, 88, 97, 98, 108, 200].map(l => psy(l).psychosis), [0, 1, 1, 2, 3, 3], 'niveles de cyberpsicosis');
+assert.deepStrictEqual([psy(88).over, psy(200).current], [1, 0], 'la humanidad no baja de 0');
 assert.deepStrictEqual([s('ram'), s('ramregen')], [10, 1], 'RAM 5+INT/10');
 const ker = ch.implants.findIndex(i => i.name === 'Kerenzikov');
 assert.deepStrictEqual([sh.imps[ker].dur, sh.imps[ker].cdEff, sh.cdr], [1, 3, 50], 'Newton T3 −10−15−25 = −50%: CD 6 → 3');
@@ -41,9 +45,9 @@ assert.deepStrictEqual([ch.implants[ker].on, ch.implants[ker].cdLeft, ch.paUsed]
 assert.ok(!R.activate(ch, ker), 'en enfriamiento no se activa sin forzar');
 const strain0 = ch.strain;
 assert.ok(R.activate(ch, ker, true));
-assert.deepStrictEqual([ch.implants[ker].on, ch.implants[ker].cdLeft, ch.strain - strain0], [1, 0, 5], 'forzar: se activa y suma 5 de carga');
+assert.deepStrictEqual([ch.implants[ker].on, ch.implants[ker].cdLeft, ch.strain - strain0], [1, 0, 5], 'forzar: se activa y pierde 5 de humanidad');
 assert.ok(R.undoActivate(ch, ker), 'deshacer en el mismo turno');
-assert.deepStrictEqual([ch.implants[ker].on, ch.implants[ker].cdLeft, ch.strain - strain0], [0, 3, 0], 'deshacer un forzado devuelve el enfriamiento y la carga');
+assert.deepStrictEqual([ch.implants[ker].on, ch.implants[ker].cdLeft, ch.strain - strain0], [0, 3, 0], 'deshacer un forzado devuelve el enfriamiento y la humanidad');
 ch.implants[ker].cdLeft = 0; R.activate(ch, ker); R.nextTurn(ch); ch.implants[ker].on = 1;
 assert.ok(!R.undoActivate(ch, ker), 'en otro turno no se puede deshacer');
 ch.implants[ker].on = 0; ch.implants[ker].cdLeft = 0; ch.strain = strain0;

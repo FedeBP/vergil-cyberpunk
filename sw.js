@@ -1,6 +1,6 @@
 // Modo offline: primero la red (así siempre llega lo último) y, sin conexión, la copia guardada.
 // Cambiar CACHE en cada versión borra las copias viejas.
-const CACHE = 'ficha-cyberpunk-v5.1';
+const CACHE = 'ficha-cyberpunk-v5.2';
 const FILES = ['./', './index.html', './app.js', './rules.js', './catalog.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => event.waitUntil(

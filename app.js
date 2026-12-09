@@ -88,7 +88,8 @@ function warnings(c, sh) {
   if (sh.points.skill.spent > sh.points.skill.avail) warn.push(`Habilidades: ${sh.points.skill.spent} PH asignados de ${sh.points.skill.avail}.`);
   if (sh.merits.count > sh.merits.max) warn.push(`Méritos: ${sh.merits.count} de ${sh.merits.max} permitidos.`);
   for (const slot of R.SLOTS) if (R.slotUse(c, slot) > R.SLOT_LIMITS[slot]) warn.push(`${slot}: ${R.slotUse(c, slot)} implantes, el máximo es ${R.SLOT_LIMITS[slot]}.`);
-  if (sh.load.used > sh.load.max) warn.push(`Carga ${sh.load.used} supera la humanidad (${sh.load.max}): riesgo de cyberpsicosis.`);
+  const hum = sh.humanity;
+  if (hum.psychosis) warn.push(`Cyberpsicosis nivel ${hum.psychosis}: la carga de implantes (${sh.load.implants}) supera la humanidad (${hum.current}) por ${hum.over}.`);
   return warn.map(w => `<div class="hint-bubble warn">${esc(w)}</div>`).join('');
 }
 // Defensas, RD y secundarias.
@@ -167,11 +168,11 @@ function renderPersonaje(c, sh) {
 }
 
 // ---------- Combate ----------
-// Barra de recurso: se pone roja cuando se pasa del máximo (carga de humanidad).
-const meterBar = (value, max, cls = '') => `<div class="mini-bar ${cls}"><div class="mini-fill ${value > max ? 'over' : ''}" style="width:${Math.max(0, Math.min(100, value / Math.max(1, max) * 100))}%"></div></div>`;
+// Barra de recurso; en rojo cuando hay alerta (la carga de implantes supera la humanidad).
+const meterBar = (value, max, cls = '', alert = value > max) => `<div class="mini-bar ${cls}"><div class="mini-fill ${alert ? 'over' : ''}" style="width:${Math.max(0, Math.min(100, value / Math.max(1, max) * 100))}%"></div></div>`;
 const resButton = (id, v, label, disabled) => `<button class="btn tiny" data-a="res" data-id="${id}" data-v="${v}" ${disabled ? 'disabled' : ''}>${label || sg(v)}</button>`;
-const resourceCard = (label, value, max, foot, buttons) => `<div class="resource-card"><h3>${label}</h3><div class="number ${value > max ? 'red' : ''}">${value} <span class="muted small">/ ${max}</span></div>
-  ${meterBar(value, max)}<div class="stat-footer">${foot}</div><div class="resource-buttons">${buttons}</div></div>`;
+const resourceCard = (label, value, max, foot, buttons, alert = value > max) => `<div class="resource-card"><h3>${label}</h3><div class="number ${alert ? 'red' : ''}">${value} <span class="muted small">/ ${max}</span></div>
+  ${meterBar(value, max, '', alert)}<div class="stat-footer">${foot}</div><div class="resource-buttons">${buttons}</div></div>`;
 // Recurso guardado en la ficha (vitalidad, suerte, resolución): los botones que restan más de lo que queda se desactivan.
 const counterCard = (c, id, label, max, btns, foot) => resourceCard(label, c[id], max, foot, btns.map(([v, l]) => resButton(id, v, l, v < 0 && c[id] < -v)).join(''));
 
@@ -186,7 +187,7 @@ function combatImplantRow(c, im, x, i) {
   const pills = [status, `<span class="pill">D ${x.dur}T / CD ${x.cdEff}T</span>`, x.trigger && `<span class="pill">auto tras ${esc(x.trigger)}</span>`,
     R.humCost(im) && `<span class="pill cool">−${R.humCost(im)} humanidad por uso</span>`].filter(Boolean).join(' ');
   const button = im.on ? (R.canUndo(c, im) ? `<button class="btn tiny ghost" data-a="undoActivate" data-i="${i}">Deshacer</button>` : '<button class="btn tiny" disabled>Activo</button>')
-    : im.cdLeft ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (+${R.FORCE_COST + R.humCost(im)} carga)</button>`
+    : im.cdLeft ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (−${R.FORCE_COST + R.humCost(im)} humanidad)</button>`
     : `<button class="btn tiny primary" data-a="activate" data-i="${i}">Activar</button>`;
   return `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div class="pills">${pills}</div></div><div class="buttonish">${button}</div></div>`;
 }
@@ -194,7 +195,7 @@ function combatImplantRow(c, im, x, i) {
 function renderCombat(c, sh) {
   const active = sortedImplants(c).map(([im, i]) => [im, sh.imps[i], i]).filter(([, x]) => x.dur);
   const luckCost = v => hasMerit('Tocado por la fortuna') ? Math.ceil(v / 2) : v; // el mérito reduce a la mitad lo que cuesta la suerte
-  const fail = luckCost(5), fumble = luckCost(10), load = sh.load;
+  const fail = luckCost(5), fumble = luckCost(10), hum = sh.humanity;
   return warnings(c, sh) +
     `<div class="combat-head"><div class="row wrap"><div><div class="eyebrow">ENCUENTRO ACTUAL</div><div class="round-number">TURNO <span class="yellow">${c.round}</span></div></div>
       <div class="actions"><button class="btn primary" data-a="nextTurn">Siguiente turno →</button><button class="btn ghost" data-a="resetCombat">Reiniciar</button></div></div></div>` +
@@ -205,8 +206,9 @@ function renderCombat(c, sh) {
     heading('02', 'Recursos') + `<div class="grid two">
       ${counterCard(c, 'vitality', 'Vitalidad', sh.sec.vitalidad.total, [[-10], [-1], [1], [10]], `Curación ${sh.sec.curacion.total} por turno`)}
       ${counterCard(c, 'luck', 'Suerte', sh.sec.suerte.total, [[-fail, `Retirar fallo −${fail}`], [-fumble, `Retirar pifia −${fumble}`], [1], [5]], 'Se regenera aceptando pifias')}
-      ${resourceCard('Carga / Humanidad', load.used, load.max, `Implantes ${load.implants} + situaciones ${load.strain} · nunca baja de la carga de implantes`,
-        resButton('strain', -1, '−1', !load.strain) + resButton('strain', 1) + resButton('strain', 5))}
+      ${resourceCard('Humanidad', hum.current, hum.max, `Carga de implantes ${sh.load.implants}${hum.psychosis ? ` · <b class="red">Cyberpsicosis nivel ${hum.psychosis}</b> (+${hum.over})` : ''}`,
+        // strain = humanidad perdida: "−5" pierde, "+5" recupera.
+        resButton('strain', 5, '−5', !hum.current) + resButton('strain', 1, '−1', !hum.current) + resButton('strain', -1, '+1', !hum.lost) + resButton('strain', -5, '+5', !hum.lost), hum.psychosis > 0)}
       ${counterCard(c, 'resolution', 'Resolución', sh.sec.resolucion.total, [[-1, 'Éxito automático −1'], [-2, 'Pifia → éxito −2'], [1]], 'Se recupera cumpliendo el rol del personaje')}
       <div class="resource-card"><h3>Resistencias</h3>${R.RD.map(([k, l]) => `<div class="readonly-stat"><strong>${l}</strong><b>${sh.rd[k].total}</b></div>`).join('')}</div></div>`;
 }
@@ -267,8 +269,8 @@ function slotPicker(c, slot) {
 function implantsBody(c, sh) {
   const sorted = sortedImplants(c);
   return `<p class="help">Los efectos “+N Algo” se aplican solos al +/- que corresponda. Lo condicional queda como texto.</p>` +
-    `<div class="grid four">${plain('Carga / Humanidad', `${sh.load.used}/${sh.load.max}`, `implantes ${sh.load.implants}${sh.load.pct ? ` (−${sh.load.pct}%)` : ''} + situaciones ${sh.load.strain}`, sh.load.used > sh.load.max ? 'bad' : 'emph')}${plain('Enfriamiento', `−${sh.cdr}%`, 'cooldowns')}${tile('RAM', sh.sec.ram)}${tile('ICE', sh.sec.icewall)}</div>
-    ${meterBar(sh.load.used, sh.load.max, 'thick')}` +
+    `<div class="grid four">${plain('Carga / Humanidad', `${sh.load.implants}/${sh.humanity.current}`, `${sh.load.pct ? `reducción ${sh.load.pct}% · ` : ''}${sh.humanity.psychosis ? `cyberpsicosis nivel ${sh.humanity.psychosis}` : 'sin cyberpsicosis'}`, sh.humanity.psychosis ? 'bad' : 'emph')}${plain('Enfriamiento', `−${sh.cdr}%`, 'cooldowns')}${tile('RAM', sh.sec.ram)}${tile('ICE', sh.sec.icewall)}</div>
+    ${meterBar(sh.load.implants, sh.humanity.current, 'thick')}` +
     R.SLOTS.map(slot => {
       const installed = sorted.filter(([im]) => im.slot === slot), lim = R.SLOT_LIMITS[slot];
       const free = Math.max(0, (lim === Infinity ? installed.length + 1 : lim) - installed.length);
@@ -365,7 +367,7 @@ function renderEquipo(c, sh) {
   return heading('01', 'Equipo', 'Marcá “Acceso rápido” en lo que quieras tener a mano en Combate.') +
     `<div class="card eddies"><label for="eddies">Eurodólares (€$)</label>${inp('eddies', c.eddies, 'number', 'id="eddies" min="0"')}</div>` +
     GROUPS.map(([g, title, none]) => fold(g, title, (itemsIn(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(itemsIn(g).length))).join('') +
-    fold('implants', 'Implantes', implantsBody(c, sh), `${sh.load.used}/${sh.load.max}`) +
+    fold('implants', 'Implantes', implantsBody(c, sh), `${sh.load.implants}/${sh.humanity.current}`) +
     fold('gear', 'Equipo y notas', `<div class="card"><div class="field-grid">${R.RD.map(([k, l]) => field('RD equipo · ' + l, `armor.${k}`, c.armor[k], 'number')).join('')}${area(`Otros objetos y notas · carga máx. ${sh.sec.carga.total} kg`, 'inventory', c.inventory)}</div></div>`);
 }
 
@@ -411,7 +413,7 @@ function setPath(path, el) {
 function clampResources(c = ch()) {
   const sh = R.compute(c), lim = (v, max, min = 0) => Math.max(min, Math.min(max, Math.floor(+v) || 0));
   c.vitality = lim(c.vitality, sh.sec.vitalidad.total);
-  c.strain = lim(c.strain, Infinity);
+  c.strain = lim(c.strain, sh.humanity.max); // humanidad perdida: entre 0 y la máxima
   c.luck = lim(c.luck, sh.sec.suerte.total, hasMerit('Trébol de 4 hojas', c) ? Math.min(5, sh.sec.suerte.total) : 0);
   c.resolution = lim(c.resolution, sh.sec.resolucion.total, hasMerit('Rendirse, jamás', c) ? Math.min(5, sh.sec.resolucion.total) : 0);
 }
@@ -436,7 +438,7 @@ const ACTIONS = {
   nextTurn() { R.nextTurn(ch()); },
   resetCombat() { if (!confirm('¿Reiniciar turno, efectos activos y cooldowns?')) return false; ch().round = 1; ch().paUsed = 0; ch().initRoll = 0; ch().implants.forEach(i => { i.on = 0; i.cdLeft = 0; }); },
   undoActivate(el) { if (R.undoActivate(ch(), +el.dataset.i)) toast('Activación deshecha'); },
-  activate(el) { const c = ch(), was = +c.strain || 0; if (R.activate(c, +el.dataset.i, !!el.dataset.force) && c.strain > was) toast(`+${c.strain - was} de carga de humanidad`); },
+  activate(el) { const c = ch(), was = +c.strain || 0; if (R.activate(c, +el.dataset.i, !!el.dataset.force) && c.strain > was) toast(`−${c.strain - was} de humanidad`); },
   pa(el) { const c = ch(); c.paUsed = +el.dataset.v ? Math.max(0, Math.min(R.compute(c).sec.pa.total, c.paUsed + +el.dataset.v)) : 0; },
   res(el) { ch()[el.dataset.id] += +el.dataset.v; clampResources(); },
   addItem(el) {

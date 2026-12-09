@@ -6,17 +6,19 @@ Ficha de personaje editable y offline (PWA) para la campaña de Cyberpunk. Cualq
 
 Cuatro pestañas:
 
-- **Combate** (inicio): turno, PA del turno (−1 / +1, se recuperan al pasar de turno), iniciativa + d10, acceso rápido (lo marcado en Equipo), resumen de atributos y habilidades, implantes activables (activar, forzar en enfriamiento por +5 de carga, deshacer en el mismo turno) y recursos: vitalidad, suerte, carga / humanidad y resolución (éxito automático −1, pifia → éxito −2).
+- **Combate** (inicio): turno, PA del turno (−1 / +1, se recuperan al pasar de turno), iniciativa + d10, acceso rápido (lo marcado en Equipo), resumen de atributos y habilidades, implantes activables (activar, forzar en enfriamiento por −5 de humanidad, deshacer en el mismo turno) y recursos: vitalidad, suerte, humanidad (con aviso de cyberpsicosis) y resolución (éxito automático −1, pifia → éxito −2).
 - **Personaje**: hexágono de características como en la planilla, reparto de puntos (320 iniciales + 5 por nivel), habilidades (INT/2+30 iniciales + PH × NV por nivel; especialidad +20 y puntos ×2), méritos, rasgos y defensas/secundarias, cada uno en un desplegable.
 - **Equipo**: eurodólares; armas, consumibles, accesorios (mejoras), quickhacks y otros, cada grupo con su propia lista del catálogo; implantes por ubicación (los espacios libres se ven vacíos; tocá uno para instalar ahí) y equipo/notas. Cada objeto se puede marcar como "Acceso rápido".
 - Armas de fuego: munición normal, térmica, eléctrica y química, sin límite; se carga de a una bala o de a un cargador. Mejoras montables (una por tipo: mira, supresor, estabilizador); su "+N Crítico" suma al crítico del arma.
-- Implantes experimentales con "-N Humanidad" (Arasaka Chimera) suman N de carga en cada activación.
+- Implantes experimentales con "-N Humanidad" (Arasaka Chimera) quitan N de humanidad en cada activación.
 - **Perfil**: stats (10 puntos entre Vehículo, Equipamiento, Economía, Cyberware y Contactos), identidad, rol y manejo de fichas (nuevo, duplicar, exportar, importar, borrar).
 
 Reglas automáticas:
 
 - Los efectos escritos como `+N Objetivo` (implantes y méritos) se aplican solos al +/- correspondiente; "+20 Pelea, Puntería" vale para cada uno. Los negativos de implantes quedan como texto (algunos son para el enemigo). Los activables (`D 2T, CD 4T`) solo suman activos.
-- Humanidad: CON/2 + DET + NV×2. La carga es el costo de los implantes al tier instalado más la carga por situaciones. Implantes iguales en ambos brazos/manos/piernas cuentan una vez.
+- Humanidad: CON/2 + DET + NV×2 + méritos. Se pierde al forzar implantes, con implantes experimentales o situaciones extremas, y se recupera (−5/−1/+1/+5 en Combate).
+- Carga de implantes: el costo de los implantes al tier instalado (no depende de la humanidad). Implantes iguales en ambos brazos/manos/piernas cuentan una vez.
+- Cyberpsicosis cuando la carga supera la humanidad actual: por 1–10 nivel 1, 11–20 nivel 2, 21 o más nivel 3.
 - Los méritos e implantes del catálogo se actualizan solos cuando cambia el Excel, salvo los editados a mano.
 - Redondeo hacia abajo en todo, salvo cooldowns (hacia arriba). Todo se guarda en el dispositivo; exportá el JSON como respaldo.
 

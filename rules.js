@@ -32,6 +32,7 @@ const SECONDARY = [
   ['icewall', 'ICE', 'Implantes', () => 0]];
 const INITIAL_POINTS = 320, LEVEL_POINTS = 5; // características: al crear el personaje y por cada nivel subido
 // Las claves guardadas en las fichas no se renombran (termal, vitality, luck, strain…) para no romper fichas existentes.
+// strain = humanidad perdida (forzar implantes, implantes experimentales, situaciones extremas).
 const RD = [['normal', 'Normal'], ['termal', 'Termal'], ['electrica', 'Eléctrica'], ['quimica', 'Química'], ['hack', 'vs Quickhacks']];
 // Ranura -> cantidad máxima de implantes (casilleros de la planilla v9.0; "Otros" es una lista libre).
 const SLOT_LIMITS = {'Sistema operativo': 1, 'Ojos': 1, 'Corteza frontal': 2, 'Sistema nervioso': 2, 'Sistema circulatorio': 2,
@@ -153,6 +154,11 @@ function compute(ch) {
     p.crit = (F(p.total / 10) + sum(mods.crit) + sum(mods['crit:' + norm(s.name)])) * (professional ? 2 : 1);
     return p;
   });
+  // Carga de implantes = su costo al tier instalado, con reducciones tipo Chrome Compressor. No depende de la humanidad.
+  // El mismo implante en ambos brazos, manos o piernas es un par: su costo cuenta una vez (el del tier más alto).
+  const cost = Object.values(best).reduce((t, k) => t + (+ch.implants[k].costs?.[ch.implants[k].tier - 1] || 0), 0);
+  const load = {implants: F(cost * Math.max(0, 1 - loadPct / 100)), pct: loadPct};
+  const lost = +ch.strain || 0, current = Math.max(0, sec.humanidad.total - lost), over = load.implants - current;
   return {
     raw, attrs, def, sec, rd, skills, imps, cdr,
     points: {
@@ -162,13 +168,9 @@ function compute(ch) {
       skill: {avail: F(raw.int / 2 + 30) + sec.ph.total * (ch.level - 1), spent: ch.skills.reduce((t, s) => t + (F(+s.mod) || 0), 0)},
     },
     merits: {count: ch.merits.reduce((t, m) => t + (m.ranks || 1), 0), max: Math.min(ch.level, 10)},
-    // Carga = costo de humanidad de los implantes (al tier instalado, con reducciones tipo Chrome Compressor) + carga por situaciones.
-    load: (() => {
-      // El mismo implante en ambos brazos, manos o piernas es un par: su costo cuenta una vez (el del tier más alto).
-      const cost = Object.values(best).reduce((t, k) => t + (+ch.implants[k].costs?.[ch.implants[k].tier - 1] || 0), 0);
-      const implants = F(cost * Math.max(0, 1 - loadPct / 100));
-      return {implants, strain: +ch.strain || 0, used: implants + (+ch.strain || 0), max: sec.humanidad.total, pct: loadPct};
-    })(),
+    load,
+    // Humanidad actual = máxima − perdida. Si la carga de implantes la supera: cyberpsicosis nivel 1 (1–10), 2 (11–20), 3 (21 o más).
+    humanity: {max: sec.humanidad.total, lost, current, over: Math.max(0, over), psychosis: over > 0 ? Math.min(3, Math.ceil(over / 10)) : 0},
   };
 }
 
@@ -186,7 +188,7 @@ function unmetReqs(req, ch, sh) {
   }).map(s => s.trim());
 }
 
-// Activar en enfriamiento ("forzar") se puede, a cambio de +5 de carga de humanidad.
+// Activar en enfriamiento ("forzar") se puede, a cambio de perder 5 de humanidad.
 const FORCE_COST = 5;
 // Implantes experimentales (ej. Chimera, "-3 Humanidad") cuestan humanidad en cada activación.
 const humCost = im => +(String(im.desc || '').match(/-(\d+)\s*humanidad/i)?.[1] || 0);
