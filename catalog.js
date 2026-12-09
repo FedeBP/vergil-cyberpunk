@@ -2186,14 +2186,14 @@ null
 {
 "lvl": 1,
 "name": "Ambidiestro",
-"req": "DES 60",
+"req": "DES 50",
 "max": 1,
-"desc": "Reduce a la mitad los penalizadores por usar la mano torpe"
+"desc": "-10 Penalizador con la mano torpe"
 },
 {
 "lvl": 1,
 "name": "Regenerador",
-"req": "CON 60",
+"req": "CON 50",
 "max": 1,
 "desc": "+2 Velocidad de curación"
 },
@@ -2201,20 +2201,20 @@ null
 "lvl": 1,
 "name": "Entrenado",
 "req": "-",
-"max": 6,
-"desc": "+5 Característica"
+"max": 4,
+"desc": "+10 Característica"
 },
 {
 "lvl": 1,
 "name": "Experto",
-"req": "Hab. 50",
+"req": "Hab. 40",
 "max": 6,
-"desc": "+20 a una habilidad especializada que no sea de combate (Ej: Investigar: Rastrear, Pericia: Medicina, Social: Comerciar)"
+"desc": "+20 a una habilidad especializada (Ej: Investigar: Rastrear, Pericia: Medicina, Social: Comerciar)"
 },
 {
 "lvl": 1,
 "name": "Habilidoso con las armas",
-"req": "DES 60",
+"req": "DES 40",
 "max": 1,
 "desc": "+30 Fuerza para cumplir los requisitos mínimos de armas"
 },
@@ -2227,38 +2227,38 @@ null
 },
 {
 "lvl": 1,
-"name": "Manos de acero",
-"req": "Atletismo 40",
-"max": 1,
-"desc": "No sufre penalizadores por escalar sin equipamiento"
-},
-{
-"lvl": 1,
 "name": "Parchar",
 "req": "Pericia 40",
 "max": 1,
-"desc": "Reduce un 50% mas el sangrado al realizar primeros auxilios"
+"desc": "Reduce un 100% mas el sangrado al realizar primeros auxilios."
 },
 {
 "lvl": 1,
 "name": "Primera sangre",
 "req": "-",
 "max": 1,
-"desc": "+3 Iniciativa"
+"desc": "+3 iniciativa"
 },
 {
 "lvl": 1,
-"name": "Uno con la naturaleza",
-"req": "-",
+"name": "Viviendo al límite",
+"req": "Estilo 40",
 "max": 1,
-"desc": "Mitad de tiempo para cazar, encontrar agua y montar campamento"
+"desc": "+20 margen de Estilo"
+},
+{
+"lvl": 1,
+"name": "Zero Cool",
+"req": "Tecnología 40",
+"max": 2,
+"desc": "+2 ICE"
 },
 {
 "lvl": 2,
 "name": "Agarre experto",
 "req": "Pelea: Agarres 40",
 "max": 1,
-"desc": "+20 a fuerza o destreza al mantener una presa"
+"desc": "+20 a fuerza o destreza al mantener una presa."
 },
 {
 "lvl": 2,
@@ -2266,20 +2266,6 @@ null
 "req": "-",
 "max": 1,
 "desc": "+10 Voluntad"
-},
-{
-"lvl": 2,
-"name": "El Alma de la Fiesta",
-"req": "-",
-"max": 1,
-"desc": "+20 sociales bajo la influencia del alcohol"
-},
-{
-"lvl": 2,
-"name": "Escapista",
-"req": "-",
-"max": 1,
-"desc": "+20 a destreza o agilidad para intentar soltarse de ataduras o agarres"
 },
 {
 "lvl": 2,
@@ -2297,22 +2283,8 @@ null
 },
 {
 "lvl": 2,
-"name": "Incansable",
-"req": "-",
-"max": 1,
-"desc": "+30 a fortaleza para resistir el cansancio"
-},
-{
-"lvl": 2,
-"name": "Sanador",
-"req": "Pericia: Medicina 50",
-"max": 1,
-"desc": "Aumenta los puntos de vida curados con Pericia: Medicina en 50%"
-},
-{
-"lvl": 2,
 "name": "Siempre listo",
-"req": "DES 60",
+"req": "DES 50",
 "max": 1,
 "desc": "-2 PA para desenfundar/desenvainar un arma o tomar un objeto de acceso rápido"
 },
@@ -2321,7 +2293,7 @@ null
 "name": "Sin tiempo para sangrar",
 "req": "-",
 "max": 1,
-"desc": "Daño por desangre solo cada 2 turnos"
+"desc": "-1 a cada instancia de desangre"
 },
 {
 "lvl": 2,
@@ -2332,24 +2304,24 @@ null
 },
 {
 "lvl": 2,
-"name": "Viviendo al límite",
-"req": "Estilo 40",
-"max": 1,
-"desc": "+20 margen de Estilo"
+"name": "Hecho diferente",
+"req": "-",
+"max": 2,
+"desc": "+20 Humanidad"
 },
 {
-"lvl": 2,
-"name": "Zero Cool",
-"req": "Tecnología 40",
-"max": 3,
-"desc": "+10 Defensa contra hacks"
+"lvl": 3,
+"name": "Hasta el infinito y mas allá!",
+"req": "-",
+"max": 1,
+"desc": "Dobla los efectos base de los medicamentos y drogas"
 },
 {
 "lvl": 3,
 "name": "Brazo de hierro",
 "req": "FUE 50",
 "max": 1,
-"desc": "Duplica la potencia para arrojar"
+"desc": "+5 Potencia para arrojar"
 },
 {
 "lvl": 3,
@@ -2360,24 +2332,17 @@ null
 },
 {
 "lvl": 3,
-"name": "Caer y rodar",
-"req": "Atletismo 60",
-"max": 1,
-"desc": "Mitad de daño por caídas"
-},
-{
-"lvl": 3,
 "name": "Duro de matar",
 "req": "DET 50",
 "max": 1,
-"desc": "+20 Vitalidad"
+"desc": "+20 vitalidad"
 },
 {
 "lvl": 3,
 "name": "Lider",
 "req": "Social 70",
 "max": 1,
-"desc": "+2 PA, +5 evasión y +10 a todas las habilidades a los miembros del grupo en un rango de 10m"
+"desc": "+1 PA, +10 evasión y +10 a todas las habilidades a los miembros del grupo en un rango de 10m"
 },
 {
 "lvl": 3,
@@ -2398,41 +2363,20 @@ null
 "name": "Médico de combate",
 "req": "Pericia: Medicina 60",
 "max": 1,
-"desc": "Mitad de PA para curar en combate"
-},
-{
-"lvl": 3,
-"name": "Hasta el infinito y mas allá!",
-"req": "-",
-"max": 1,
-"desc": "Dobla los efectos base de los medicamentos y drogas"
-},
-{
-"lvl": 3,
-"name": "Crash Override",
-"req": "Tecnología 60",
-"max": 1,
-"desc": "Doble duración de hacks"
-},
-{
-"lvl": 3,
-"name": "Edgerunner",
-"req": "Estilo 60",
-"max": 1,
-"desc": "+1 turno de duración de bono de estilo (no se apila con nuevos efectos)"
+"desc": "Mitad de PA para curar en combate."
 },
 {
 "lvl": 4,
 "name": "Descarga de Adrenalina",
 "req": "DET 60",
 "max": 1,
-"desc": "+20 Fuerza, +1 a los PA, +5 RD y reduce a la mitad los penalizadores cuando tus PGs bajen del 50%"
+"desc": "+20 Fuerza, +1 a los PA, +10 RD General cuando tus PGs bajen del 50%"
 },
 {
 "lvl": 4,
 "name": "Afilado",
 "req": "-",
-"max": 2,
+"max": 1,
 "desc": "+5 crítico en combate"
 },
 {
@@ -2441,13 +2385,6 @@ null
 "req": "Puntería 50, Pelea 50",
 "max": 1,
 "desc": "Elimina el penalizador por disparar a corto rango"
-},
-{
-"lvl": 4,
-"name": "Escurridizo II",
-"req": "DES 70",
-"max": 1,
-"desc": "+1 evasión por cada metro recorrido"
 },
 {
 "lvl": 4,
@@ -2472,31 +2409,10 @@ null
 },
 {
 "lvl": 4,
-"name": "Evasivo",
-"req": "-",
-"max": 2,
-"desc": "+10 Evasión"
-},
-{
-"lvl": 4,
-"name": "Ultramega OK",
-"req": "-",
+"name": "Edgerunner",
+"req": "Estilo 60",
 "max": 1,
-"desc": "Agrega un nuevo efecto a los medicamentos y drogas (ver tabla de medicamentos y drogas)"
-},
-{
-"lvl": 4,
-"name": "Acid Burn",
-"req": "Tecnología 70",
-"max": 1,
-"desc": "-20 Defensa a hacks enemiga"
-},
-{
-"lvl": 5,
-"name": "99.1% puro",
-"req": "INT 60, CON 40",
-"max": 1,
-"desc": "Aumenta los efectos positivos de sustancias consumidas en un 50%"
+"desc": "+1 turno de duración de bono de estilo (no se apila con nuevos efectos)"
 },
 {
 "lvl": 5,
@@ -2509,22 +2425,22 @@ null
 "lvl": 5,
 "name": "Dureza",
 "req": "CON 60, DET 60",
-"max": 2,
-"desc": "+5% RD y +10 Fortaleza"
+"max": 1,
+"desc": "+10% RD y +10 Fortaleza"
 },
 {
 "lvl": 5,
 "name": "Ejecutor",
 "req": "-",
-"max": 2,
+"max": 1,
 "desc": "+1 resultado de crítico"
 },
 {
 "lvl": 5,
 "name": "Listo para la acción",
 "req": "-",
-"max": 2,
-"desc": "+2 acción en el primer turno de combate, +1 en el resto"
+"max": 1,
+"desc": "+2 PA en el primer turno de combate, +1 en el resto."
 },
 {
 "lvl": 5,
@@ -2535,38 +2451,24 @@ null
 },
 {
 "lvl": 5,
-"name": "The Plague",
-"req": "Tecnología 70",
+"name": "Ultramega OK",
+"req": "-",
 "max": 1,
-"desc": "Replica el efecto de un hack en un objetivo hasta 10m"
-},
-{
-"lvl": 5,
-"name": "Como lágrimas en la lluvia",
-"req": "DET 80",
-"max": 1,
-"desc": "Ignora el coste de Resolución para continuar activo luego de inconsciente (-10 DET cada turno)"
-},
-{
-"lvl": 5,
-"name": "El mundo es mío",
-"req": "Estilo 80",
-"max": 1,
-"desc": "Duplica el bono de estilo"
+"desc": "Agrega un nuevo efecto a los medicamentos y drogas (ver tabla de medicamentos y drogas)"
 },
 {
 "lvl": 6,
 "name": "Cuidadoso",
 "req": "-",
 "max": 1,
-"desc": "Reduce la probabilidad de pifia en 3%"
+"desc": "Reduce la probabilidad de pifia en 2%"
 },
 {
 "lvl": 6,
 "name": "Gatillo rápido",
 "req": "DES 70",
 "max": 1,
-"desc": "-1 PA para con armas de distancia"
+"desc": "-1 PA en Puntería"
 },
 {
 "lvl": 6,
@@ -2580,42 +2482,35 @@ null
 "name": "Manos rápidas",
 "req": "DES 70",
 "max": 1,
-"desc": "-1 PA para combate cuerpo a cuerpo"
-},
-{
-"lvl": 6,
-"name": "Experto en combate",
-"req": "Hab. 50",
-"max": 3,
-"desc": "+20 a una habilidad especializada de combate (Ej: Pelea: Judo, Puntería: Rifles)"
+"desc": "-1 PA en Pelea"
 },
 {
 "lvl": 6,
 "name": "Puños de acero",
 "req": "Pelea 60",
 "max": 1,
-"desc": "Reduce la RD enemiga a la mitad al atacar con las manos desnudas"
+"desc": "Duplica los dados de daño, +1 Impacto y -30 RD enemiga al atacar con las manos desnudas"
+},
+{
+"lvl": 6,
+"name": "Acid Burn",
+"req": "Tecnología 70",
+"max": 1,
+"desc": "-2 ICE enemigo"
 },
 {
 "lvl": 6,
 "name": "Cereal Killer",
-"req": "Tecnología 80",
+"req": "INT 70",
 "max": 1,
-"desc": "-1 PA de hacks"
-},
-{
-"lvl": 6,
-"name": "Hecho diferente",
-"req": "-",
-"max": 1,
-"desc": "+50 límite de implantes"
+"desc": "-1 PA en Tecnología"
 },
 {
 "lvl": 7,
 "name": "Fundirse en las sombras",
 "req": "Sigilo 70",
 "max": 1,
-"desc": "+5 al crítico para ocultarse en las sombras, +15 en la oscuridad completa. No hay pifia de sigilo"
+"desc": "+5 al crítico de Sigilo, +15 en la oscuridad completa. No hay pífia de sigilo"
 },
 {
 "lvl": 7,
@@ -2623,13 +2518,6 @@ null
 "req": "Reflejos 40",
 "max": 1,
 "desc": "Permite usar reflejos para esquivar ataques a distancia sin penalizador"
-},
-{
-"lvl": 7,
-"name": "Francotirador",
-"req": "Puntería 70, PER 60",
-"max": 1,
-"desc": "Reduce en 20 el penalizador por apuntar"
 },
 {
 "lvl": 7,
@@ -2641,63 +2529,84 @@ null
 {
 "lvl": 7,
 "name": "Sentido del Peligro",
-"req": "PER 75",
+"req": "PER 70",
 "max": 1,
-"desc": "Siempre que vayas a entrar en una situación peligrosa (lo sepas o no), se te erizará el pelo de la nuca y sentirás que algo malo va a suceder"
+"desc": "Siempre que vayas en entrar en una situación peligrosa (lo sepas o no), se te erizará el pelo de la nuca y sentirás que algo malo va a suceder"
 },
 {
 "lvl": 7,
 "name": "Experto en Demolición",
 "req": "Pericia: Explosivos 70",
 "max": 1,
-"desc": "+50% de daños de explosivos y siempre explotarán en el momento correcto"
+"desc": "+50% de daños de explosivos y siempre explotarán en el momento correcto."
+},
+{
+"lvl": 7,
+"name": "Crash Override",
+"req": "Tecnología 60",
+"max": 1,
+"desc": "Doble duración de hacks"
 },
 {
 "lvl": 7,
 "name": "Where is my mind?",
-"req": "-",
+"req": "DET 60",
 "max": 1,
 "desc": "Ignora los efectos de leves de cyberpsicosis"
 },
 {
 "lvl": 8,
 "name": "Paso silencioso",
-"req": "Sigilo 65, Atletismo 65",
+"req": "Sigilo 60, Atletismo 60",
 "max": 1,
 "desc": "Puede mantener el sigilo sin penalizador a paso rápido"
 },
 {
 "lvl": 8,
 "name": "Peligro a dos manos",
-"req": "DES 65",
+"req": "DES 60",
 "max": 1,
-"desc": "Permite realizar dos ataques portando un arma de igual tamaño en cada mano por un 20% menos de PA"
+"desc": "Permite realizar dos ataques portando un arma de igual tamaño en cada mano por un 50% menos de PA"
 },
 {
 "lvl": 8,
 "name": "Tocado por la fortuna",
 "req": "-",
 "max": 1,
-"desc": "Los usos de suerte cuestan la mitad"
+"desc": "Los usos de suerte cuestan la mitad redondeado hacia arriba"
 },
 {
 "lvl": 8,
 "name": "Fuerza de voluntad",
-"req": "DET 80",
+"req": "DET 60",
 "max": 1,
-"desc": "Los usos de resolución cuestan la mitad"
+"desc": "Duplica la Resolución máxima"
 },
 {
 "lvl": 8,
 "name": "Manos mágicas",
 "req": "Pericia: Medicina 80",
 "max": 1,
-"desc": "La curación de Pericia: Medicina siempre es el máximo posible"
+"desc": "Los medicamentos siempre curan el máximo posible"
 },
 {
 "lvl": 8,
-"name": "War machine",
-"req": "-",
+"name": "The Plague",
+"req": "Tecnología 70",
+"max": 1,
+"desc": "Replica el efecto de un hack hasta en dos objetivos a 20m o menos"
+},
+{
+"lvl": 8,
+"name": "El mundo es mío",
+"req": "Estilo 80",
+"max": 1,
+"desc": "Duplica el bono de estilo"
+},
+{
+"lvl": 8,
+"name": "Blade Runner",
+"req": "DET 70",
 "max": 1,
 "desc": "Ignora los efectos de moderados de cyberpsicosis (req. Where is my mind?)"
 },
@@ -2713,7 +2622,7 @@ null
 "name": "Gun kata",
 "req": "Pelea 70, Puntería 70, DES 70",
 "max": 1,
-"desc": "Luego de una tirada exitosa de reflejos permite realizar un disparo apuntado por la mitad de PA"
+"desc": "Luego de una tirada exitosa de reflejos permite realizar un disparo por la mitad de PA"
 },
 {
 "lvl": 9,
@@ -2737,13 +2646,6 @@ null
 "desc": "La suerte no puede bajar de 5"
 },
 {
-"lvl": 9,
-"name": "Blade Runner",
-"req": "-",
-"max": 1,
-"desc": "Ignora los efectos de la cyberpsicosis (req. War Machine)"
-},
-{
 "lvl": 10,
 "name": "El profesional",
 "req": "-",
@@ -2752,24 +2654,10 @@ null
 },
 {
 "lvl": 10,
-"name": "Carrera de la Parca",
+"name": "Baño de sangre",
 "req": "-",
 "max": 1,
-"desc": "Cada vez que elimines a un oponente recuperas automáticamente 3 Puntos de acción (no se puede exceder del máximo de PA por turno)"
-},
-{
-"lvl": 10,
-"name": "El destructor",
-"req": "-",
-"max": 1,
-"desc": "Cada golpe CaC que realices es crítico con una tirada de (FUE+DES)/2"
-},
-{
-"lvl": 10,
-"name": "Una bala, una muerte",
-"req": "-",
-"max": 1,
-"desc": "Cada ataque a distancia que realices es crítico con una tirada de (DES+PER)/2"
+"desc": "Cada vez que elimines a un oponente recuperas automáticamente 2 Puntos de acción (no se puede exceder del máximo de PA por turno)"
 },
 {
 "lvl": 10,
@@ -2787,7 +2675,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".57 MP",
 "rec": "3",
-"precision": "-15",
 "efecto": "-4PA,-20RD",
 "cap": "8",
 "marca": "Techtronika",
@@ -2796,29 +2683,28 @@ null
 "base": "12",
 "dados": "3d8",
 "rango": "30",
+"precision": "-20",
 "pa": "S7",
 "price": "565",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "-20",
 "pa": "S7",
 "price": "565"
 },
 {
 "rango": "40",
+"precision": "-15",
 "pa": "S6",
 "price": "2825"
 },
 {
-"rango": "40",
-"pa": "S6",
+"rango": "50",
+"precision": "-10",
+"pa": "S5",
 "price": "11300"
-},
-{
-"rango": "40",
-"pa": "S6",
-"price": "33900"
 }
 ]
 },
@@ -2829,7 +2715,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".42",
 "rec": "4",
-"precision": "0",
 "efecto": "-3PA,-10RD",
 "cap": "6",
 "marca": "Darra Polytechnic",
@@ -2838,29 +2723,28 @@ null
 "base": "8",
 "dados": "3d6",
 "rango": "50",
+"precision": "-5",
 "pa": "S6",
 "price": "784",
 "quality": 1,
 "variants": [
 {
 "rango": "50",
+"precision": "-5",
 "pa": "S6",
 "price": "784"
 },
 {
 "rango": "60",
+"precision": "0",
 "pa": "S5",
 "price": "3920"
 },
 {
-"rango": "60",
-"pa": "S5",
+"rango": "70",
+"precision": "5",
+"pa": "S4",
 "price": "15680"
-},
-{
-"rango": "60",
-"pa": "S5",
-"price": "47040"
 }
 ]
 },
@@ -2871,7 +2755,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".42",
 "rec": "4",
-"precision": "5",
 "efecto": "-3PA,-10RD",
 "cap": "6",
 "marca": "Malorian",
@@ -2880,29 +2763,28 @@ null
 "base": "10",
 "dados": "3d6",
 "rango": "70",
+"precision": "0",
 "pa": "S6",
 "price": "954",
 "quality": 1,
 "variants": [
 {
 "rango": "70",
+"precision": "0",
 "pa": "S6",
 "price": "954"
 },
 {
 "rango": "80",
+"precision": "5",
 "pa": "S5",
 "price": "4770"
 },
 {
-"rango": "80",
-"pa": "S5",
+"rango": "90",
+"precision": "10",
+"pa": "S4",
 "price": "19080"
-},
-{
-"rango": "80",
-"pa": "S5",
-"price": "57240"
 }
 ]
 },
@@ -2913,7 +2795,6 @@ null
 "tipo": "TECH",
 "calibre": "8×30mm TSh",
 "rec": "5",
-"precision": "0/-20",
 "efecto": "-1PA",
 "cap": "16",
 "marca": "Darra Polytechnic",
@@ -2922,29 +2803,28 @@ null
 "base": "2",
 "dados": "3d6",
 "rango": "30",
+"precision": "0/-25",
 "pa": "S6/C2-A4",
 "price": "720",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "0/-25",
 "pa": "S6/C2-A4",
 "price": "720"
 },
 {
 "rango": "40",
+"precision": "0/-20",
 "pa": "S5/C2-A3",
 "price": "3600"
 },
 {
-"rango": "40",
-"pa": "S5/C2-A3",
+"rango": "50",
+"precision": "5/-15",
+"pa": "S4/C2-A3",
 "price": "14400"
-},
-{
-"rango": "40",
-"pa": "S5/C2-A3",
-"price": "43200"
 }
 ]
 },
@@ -2955,7 +2835,6 @@ null
 "tipo": "TECH",
 "calibre": "14×40mm TS",
 "rec": "5",
-"precision": "0",
 "efecto": "-3PA,-30RD/-6PA,-60RD",
 "cap": "4",
 "marca": "Techtronika",
@@ -2964,29 +2843,28 @@ null
 "base": "12/28",
 "dados": "3d8/d8",
 "rango": "70",
-"pa": "S4/C3-6",
+"precision": "-5",
+"pa": "S4/C3-S6",
 "price": "914",
 "quality": 1,
 "variants": [
 {
 "rango": "70",
-"pa": "S4/C3-6",
+"precision": "-5",
+"pa": "S4/C3-S6",
 "price": "914"
 },
 {
 "rango": "80",
-"pa": "S5/C3-5",
+"precision": "0",
+"pa": "S5/C3-S5",
 "price": "4570"
 },
 {
-"rango": "80",
-"pa": "S5/C3-5",
+"rango": "90",
+"precision": "5",
+"pa": "S4/C3-S4",
 "price": "18280"
-},
-{
-"rango": "80",
-"pa": "S5/C3-5",
-"price": "54840"
 }
 ]
 },
@@ -2997,7 +2875,6 @@ null
 "tipo": "NORMAL",
 "calibre": "9mm",
 "rec": "",
-"precision": "-30",
 "efecto": "-1PA",
 "cap": "12",
 "marca": "Budget Arms",
@@ -3006,12 +2883,14 @@ null
 "base": "6",
 "dados": "2d6",
 "rango": "35",
+"precision": "-30",
 "pa": "A4",
 "price": "100",
 "quality": 1,
 "variants": [
 {
 "rango": "35",
+"precision": "-30",
 "pa": "A4",
 "price": "100"
 }
@@ -3024,7 +2903,6 @@ null
 "tipo": "NORMAL",
 "calibre": "9mm",
 "rec": "3",
-"precision": "-15",
 "efecto": "-1PA",
 "cap": "20",
 "marca": "Militech",
@@ -3033,29 +2911,28 @@ null
 "base": "8",
 "dados": "2d6",
 "rango": "40",
+"precision": "-20",
 "pa": "A5",
 "price": "314",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
+"precision": "-20",
 "pa": "A5",
 "price": "314"
 },
 {
 "rango": "50",
+"precision": "-15",
 "pa": "A4",
 "price": "1570"
 },
 {
-"rango": "50",
-"pa": "A4",
+"rango": "60",
+"precision": "-10",
+"pa": "A3",
 "price": "6280"
-},
-{
-"rango": "50",
-"pa": "A4",
-"price": "18840"
 }
 ]
 },
@@ -3066,7 +2943,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".45",
 "rec": "3",
-"precision": "0",
 "efecto": "-2PA",
 "cap": "12",
 "marca": "Constitutional Arms",
@@ -3075,29 +2951,28 @@ null
 "base": "8",
 "dados": "2d8",
 "rango": "40",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "420",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "420"
 },
 {
 "rango": "50",
+"precision": "0",
 "pa": "S5",
 "price": "2100"
 },
 {
-"rango": "50",
-"pa": "S5",
+"rango": "60",
+"precision": "5",
+"pa": "S4",
 "price": "8400"
-},
-{
-"rango": "50",
-"pa": "S5",
-"price": "25200"
 }
 ]
 },
@@ -3108,7 +2983,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".45",
 "rec": "3",
-"precision": "5",
 "efecto": "-2PA",
 "cap": "14",
 "marca": "Constitutional Arms",
@@ -3117,29 +2991,28 @@ null
 "base": "8",
 "dados": "2d8",
 "rango": "40",
-"pa": "S4",
+"precision": "0",
+"pa": "S6",
 "price": "562",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
-"pa": "S4",
+"precision": "0",
+"pa": "S6",
 "price": "562"
 },
 {
 "rango": "50",
+"precision": "5",
 "pa": "S5",
 "price": "2810"
 },
 {
-"rango": "50",
-"pa": "S5",
+"rango": "60",
+"precision": "10",
+"pa": "S4",
 "price": "11240"
-},
-{
-"rango": "50",
-"pa": "S5",
-"price": "33720"
 }
 ]
 },
@@ -3150,7 +3023,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".45 WM",
 "rec": "3",
-"precision": "0",
 "efecto": "-2PA,-10RD",
 "cap": "10",
 "marca": "Tsunami",
@@ -3159,29 +3031,28 @@ null
 "base": "10",
 "dados": "3d6",
 "rango": "60",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "728",
 "quality": 1,
 "variants": [
 {
 "rango": "60",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "728"
 },
 {
 "rango": "70",
+"precision": "0",
 "pa": "S5",
 "price": "3640"
 },
 {
-"rango": "70",
-"pa": "S5",
+"rango": "80",
+"precision": "5",
+"pa": "S4",
 "price": "14560"
-},
-{
-"rango": "70",
-"pa": "S5",
-"price": "43680"
 }
 ]
 },
@@ -3192,7 +3063,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".50 AE",
 "rec": "3",
-"precision": "0",
 "efecto": "-2PA,-10RD",
 "cap": "8",
 "marca": "Arasaka",
@@ -3201,29 +3071,28 @@ null
 "base": "12",
 "dados": "3d6",
 "rango": "60",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "886",
 "quality": 1,
 "variants": [
 {
 "rango": "60",
-"pa": "S4",
+"precision": "-5",
+"pa": "S6",
 "price": "886"
 },
 {
 "rango": "70",
+"precision": "0",
 "pa": "S5",
 "price": "4430"
 },
 {
-"rango": "70",
-"pa": "S5",
+"rango": "80",
+"precision": "5",
+"pa": "S4",
 "price": "17720"
-},
-{
-"rango": "70",
-"pa": "S5",
-"price": "53160"
 }
 ]
 },
@@ -3234,7 +3103,6 @@ null
 "tipo": "NORMAL",
 "calibre": "14mm",
 "rec": "4",
-"precision": "10",
 "efecto": "-2PA,-30RD",
 "cap": "10",
 "marca": "Malorian Arms",
@@ -3243,29 +3111,28 @@ null
 "base": "12",
 "dados": "3d8",
 "rango": "70",
-"pa": "S4",
+"precision": "5",
+"pa": "S6",
 "price": "2500",
 "quality": 1,
 "variants": [
 {
 "rango": "70",
-"pa": "S4",
+"precision": "5",
+"pa": "S6",
 "price": "2500"
 },
 {
 "rango": "80",
+"precision": "10",
 "pa": "S5",
 "price": "12500"
 },
 {
-"rango": "80",
-"pa": "S5",
+"rango": "90",
+"precision": "15",
+"pa": "S4",
 "price": "50000"
-},
-{
-"rango": "80",
-"pa": "S5",
-"price": "150000"
 }
 ]
 },
@@ -3276,7 +3143,6 @@ null
 "tipo": "TECH",
 "calibre": "5.7×28mm TF",
 "rec": "4",
-"precision": "-20/0",
 "efecto": "-20RD/-40RD",
 "cap": "21",
 "marca": "Militech",
@@ -3285,29 +3151,28 @@ null
 "base": "6",
 "dados": "2d6",
 "rango": "70",
+"precision": "-25/0",
 "pa": "R7x3/C4-S6",
 "price": "565",
 "quality": 1,
 "variants": [
 {
 "rango": "70",
+"precision": "-25/0",
 "pa": "R7x3/C4-S6",
 "price": "565"
 },
 {
 "rango": "80",
+"precision": "-20/0",
 "pa": "R6x3/C3-S5",
 "price": "2825"
 },
 {
-"rango": "80",
-"pa": "R6x3/C3-S5",
+"rango": "90",
+"precision": "-15/0",
+"pa": "R5x3/C3-S4",
 "price": "11300"
-},
-{
-"rango": "80",
-"pa": "R6x3/C3-S5",
-"price": "33900"
 }
 ]
 },
@@ -3318,7 +3183,6 @@ null
 "tipo": "TECH",
 "calibre": "10x20mm TF",
 "rec": "4",
-"precision": "0/-20",
 "efecto": "-1PA, -20RD / -2PA, -40RD",
 "cap": "12",
 "marca": "Militech",
@@ -3327,29 +3191,28 @@ null
 "base": "6",
 "dados": "2d8",
 "rango": "50",
+"precision": "0/-25",
 "pa": "S6/C4-R9x4",
 "price": "680",
 "quality": 1,
 "variants": [
 {
 "rango": "50",
+"precision": "0/-25",
 "pa": "S6/C4-R9x4",
 "price": "680"
 },
 {
 "rango": "60",
+"precision": "0/-20",
 "pa": "S5/C3-R8x4",
 "price": "3400"
 },
 {
-"rango": "60",
-"pa": "S5/C3-R8x4",
+"rango": "70",
+"precision": "0/-15",
+"pa": "S4/C3-R7x4",
 "price": "13600"
-},
-{
-"rango": "60",
-"pa": "S5/C3-R8x4",
-"price": "40800"
 }
 ]
 },
@@ -3360,7 +3223,6 @@ null
 "tipo": "TECH",
 "calibre": "10x20mm TF",
 "rec": "4",
-"precision": "0",
 "efecto": "-1PA, -20RD / -2PA, -40RD",
 "cap": "20",
 "marca": "Arasaka",
@@ -3369,29 +3231,28 @@ null
 "base": "6",
 "dados": "2d8",
 "rango": "50",
+"precision": "-5",
 "pa": "R6x2/C4-R6x2",
 "price": "798",
 "quality": 1,
 "variants": [
 {
 "rango": "50",
+"precision": "-5",
 "pa": "R6x2/C4-R6x2",
 "price": "798"
 },
 {
 "rango": "60",
+"precision": "0",
 "pa": "R5x2/C3-R5x2",
 "price": "3990"
 },
 {
-"rango": "60",
-"pa": "R5x2/C3-R5x2",
+"rango": "70",
+"precision": "5",
+"pa": "R4x2/C3-R4x2",
 "price": "15960"
-},
-{
-"rango": "60",
-"pa": "R5x2/C3-R5x2",
-"price": "47880"
 }
 ]
 },
@@ -3402,7 +3263,6 @@ null
 "tipo": "SMART",
 "calibre": "6.5×25mm Micro",
 "rec": "5",
-"precision": "-10/20",
 "efecto": "-10RD",
 "cap": "21",
 "marca": "Kang Tao",
@@ -3411,29 +3271,28 @@ null
 "base": "5",
 "dados": "d10",
 "rango": "30",
+"precision": "-15/15",
 "pa": "R7x3/R7x3 (L4x2T)",
 "price": "671",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "-15/15",
 "pa": "R7x3/R7x3 (L4x2T)",
 "price": "671"
 },
 {
 "rango": "40",
+"precision": "-10/20",
 "pa": "R6x3/R6x3 (L3x2T)",
 "price": "3355"
 },
 {
-"rango": "40",
-"pa": "R6x3/R6x3 (L3x2T)",
+"rango": "50",
+"precision": "-5/25",
+"pa": "R5x3/R5x3 (L3x2T)",
 "price": "13420"
-},
-{
-"rango": "40",
-"pa": "R6x3/R6x3 (L3x2T)",
-"price": "40260"
 }
 ]
 },
@@ -3444,7 +3303,6 @@ null
 "tipo": "SMART",
 "calibre": "6.5×25mm Micro",
 "rec": "5",
-"precision": "0/30",
 "efecto": "-10RD",
 "cap": "30",
 "marca": "Arasaka",
@@ -3453,29 +3311,28 @@ null
 "base": "5",
 "dados": "d10",
 "rango": "30",
+"precision": "-5/25",
 "pa": "A5/R7x3 (L4x2T)",
 "price": "785",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "-5/25",
 "pa": "A5/R7x3 (L4x2T)",
 "price": "785"
 },
 {
 "rango": "40",
+"precision": "0/30",
 "pa": "A4/R6x3 (L3x2T)",
 "price": "3925"
 },
 {
-"rango": "40",
-"pa": "A4/R6x3 (L3x2T)",
+"rango": "50",
+"precision": "5/35",
+"pa": "A3/R5x3 (L3x2T)",
 "price": "15700"
-},
-{
-"rango": "40",
-"pa": "A4/R6x3 (L3x2T)",
-"price": "47100"
 }
 ]
 },
@@ -3486,7 +3343,6 @@ null
 "tipo": "NORMAL",
 "calibre": "9x19mm",
 "rec": "4",
-"precision": "-40",
 "efecto": "-1PA",
 "cap": "45",
 "marca": "Budget Arms",
@@ -3495,29 +3351,28 @@ null
 "base": "9",
 "dados": "2d6",
 "rango": "80",
+"precision": "-45",
 "pa": "A4",
 "price": "721",
 "quality": 1,
 "variants": [
 {
 "rango": "80",
+"precision": "-45",
 "pa": "A4",
 "price": "721"
 },
 {
 "rango": "90",
+"precision": "-40",
 "pa": "A3",
 "price": "3605"
 },
 {
-"rango": "90",
+"rango": "100",
+"precision": "-20",
 "pa": "A3",
 "price": "14420"
-},
-{
-"rango": "90",
-"pa": "A3",
-"price": "43260"
 }
 ]
 },
@@ -3528,7 +3383,6 @@ null
 "tipo": "NORMAL",
 "calibre": "10 Auto",
 "rec": "4",
-"precision": "-20",
 "efecto": "-1PA, -10RD",
 "cap": "40",
 "marca": "Militech",
@@ -3537,29 +3391,28 @@ null
 "base": "10",
 "dados": "2d8",
 "rango": "80",
+"precision": "-25",
 "pa": "A4",
 "price": "1024",
 "quality": 1,
 "variants": [
 {
 "rango": "80",
+"precision": "-25",
 "pa": "A4",
 "price": "1024"
 },
 {
 "rango": "90",
+"precision": "-20",
 "pa": "A3",
 "price": "5120"
 },
 {
-"rango": "90",
+"rango": "100",
+"precision": "-15",
 "pa": "A3",
 "price": "20480"
-},
-{
-"rango": "90",
-"pa": "A3",
-"price": "61440"
 }
 ]
 },
@@ -3570,7 +3423,6 @@ null
 "tipo": "NORMAL",
 "calibre": "10 Auto",
 "rec": "4",
-"precision": "-20",
 "efecto": "-1PA, -10RD",
 "cap": "50",
 "marca": "Arasaka",
@@ -3579,29 +3431,28 @@ null
 "base": "10",
 "dados": "2d8",
 "rango": "80",
+"precision": "-20",
 "pa": "A4",
 "price": "1123",
 "quality": 1,
 "variants": [
 {
 "rango": "80",
+"precision": "-20",
 "pa": "A4",
 "price": "1123"
 },
 {
 "rango": "90",
+"precision": "-15",
 "pa": "A3",
 "price": "5615"
 },
 {
-"rango": "90",
+"rango": "100",
+"precision": "-10",
 "pa": "A3",
 "price": "22460"
-},
-{
-"rango": "90",
-"pa": "A3",
-"price": "67380"
 }
 ]
 },
@@ -3612,7 +3463,6 @@ null
 "tipo": "NORMAL",
 "calibre": "7.62×39mm",
 "rec": "4",
-"precision": "-30",
 "efecto": "-1PA, -35RD",
 "cap": "40",
 "marca": "Darra Polytechnic",
@@ -3621,29 +3471,28 @@ null
 "base": "12",
 "dados": "2d10",
 "rango": "120",
+"precision": "-35",
 "pa": "A4",
 "price": "911",
 "quality": 1,
 "variants": [
 {
 "rango": "120",
+"precision": "-35",
 "pa": "A4",
 "price": "911"
 },
 {
 "rango": "150",
+"precision": "-30",
 "pa": "A3",
 "price": "4555"
 },
 {
-"rango": "150",
+"rango": "170",
+"precision": "-15",
 "pa": "A3",
 "price": "18220"
-},
-{
-"rango": "150",
-"pa": "A3",
-"price": "54660"
 }
 ]
 },
@@ -3654,7 +3503,6 @@ null
 "tipo": "SMART",
 "calibre": "8×30mm TF",
 "rec": "5",
-"precision": "-5/25",
 "efecto": "-15RD",
 "cap": "30",
 "marca": "Arasaka",
@@ -3663,29 +3511,28 @@ null
 "base": "7",
 "dados": "d10",
 "rango": "50",
+"precision": "-10/20",
 "pa": "R7x3/A4 (L4x2T)",
 "price": "753",
 "quality": 1,
 "variants": [
 {
 "rango": "50",
+"precision": "-10/20",
 "pa": "R7x3/A4 (L4x2T)",
 "price": "753"
 },
 {
 "rango": "60",
+"precision": "-5/25",
 "pa": "R6x3/A3 (L3x2T)",
 "price": "3765"
 },
 {
-"rango": "60",
-"pa": "R6x3/A3 (L3x2T)",
+"rango": "70",
+"precision": "0/30",
+"pa": "R5x3/A3 (L3x2T)",
 "price": "15060"
-},
-{
-"rango": "60",
-"pa": "R6x3/A3 (L3x2T)",
-"price": "45180"
 }
 ]
 },
@@ -3696,7 +3543,6 @@ null
 "tipo": "SMART",
 "calibre": "9.5×35mm Micro",
 "rec": "6",
-"precision": "0/30",
 "efecto": "-15RD",
 "cap": "45",
 "marca": "Kang Tao",
@@ -3705,29 +3551,28 @@ null
 "base": "7",
 "dados": "d12",
 "rango": "60",
+"precision": "-10/20",
 "pa": "A4/A4(L4x2T)",
 "price": "814",
 "quality": 1,
 "variants": [
 {
 "rango": "60",
+"precision": "-10/20",
 "pa": "A4/A4(L4x2T)",
 "price": "814"
 },
 {
 "rango": "70",
+"precision": "0/30",
 "pa": "A3/A3(L3x2T)",
 "price": "4070"
 },
 {
-"rango": "70",
+"rango": "90",
+"precision": "10/40",
 "pa": "A3/A3(L3x2T)",
 "price": "16280"
-},
-{
-"rango": "70",
-"pa": "A3/A3(L3x2T)",
-"price": "48840"
 }
 ]
 },
@@ -3738,7 +3583,6 @@ null
 "tipo": "SMART",
 "calibre": "9.5×35mm Micro",
 "rec": "6",
-"precision": "0/40",
 "efecto": "-15RD",
 "cap": "30",
 "marca": "Arasaka",
@@ -3747,29 +3591,28 @@ null
 "base": "7",
 "dados": "d12",
 "rango": "60",
+"precision": "-5/30",
 "pa": "A5/R7x3 (L4x2T)",
 "price": "781",
 "quality": 1,
 "variants": [
 {
 "rango": "60",
+"precision": "-5/30",
 "pa": "A5/R7x3 (L4x2T)",
 "price": "781"
 },
 {
 "rango": "70",
+"precision": "0/40",
 "pa": "A4/R6x3 (L3x2T)",
 "price": "3905"
 },
 {
-"rango": "70",
-"pa": "A4/R6x3 (L3x2T)",
+"rango": "80",
+"precision": "5/50",
+"pa": "A3/R5x3 (L3x2T)",
 "price": "15620"
-},
-{
-"rango": "70",
-"pa": "A4/R6x3 (L3x2T)",
-"price": "46860"
 }
 ]
 },
@@ -3780,7 +3623,6 @@ null
 "tipo": "NORMAL",
 "calibre": "5.45x39mm",
 "rec": "4",
-"precision": "0/-30",
 "efecto": "-1PA, -20RD",
 "cap": "40",
 "marca": "Darra Polytechnic",
@@ -3789,29 +3631,28 @@ null
 "base": "12",
 "dados": "2d8",
 "rango": "300",
+"precision": "-5/-35",
 "pa": "S6/A4",
 "price": "824",
 "quality": 1,
 "variants": [
 {
 "rango": "300",
+"precision": "-5/-35",
 "pa": "S6/A4",
 "price": "824"
 },
 {
 "rango": "400",
+"precision": "0/-30",
 "pa": "S5/A3",
 "price": "4120"
 },
 {
-"rango": "400",
-"pa": "S5/A3",
+"rango": "500",
+"precision": "+5/-20",
+"pa": "S4/A3",
 "price": "16480"
-},
-{
-"rango": "400",
-"pa": "S5/A3",
-"price": "49440"
 }
 ]
 },
@@ -3822,7 +3663,6 @@ null
 "tipo": "NORMAL",
 "calibre": "5.56x45mm",
 "rec": "4",
-"precision": "0/-20",
 "efecto": "-1PA, -20RD",
 "cap": "30",
 "marca": "Nokota",
@@ -3831,29 +3671,28 @@ null
 "base": "12",
 "dados": "2d8",
 "rango": "300",
+"precision": "0/-20",
 "pa": "S6/A4",
 "price": "1354",
 "quality": 1,
 "variants": [
 {
 "rango": "300",
+"precision": "0/-20",
 "pa": "S6/A4",
 "price": "1354"
 },
 {
 "rango": "400",
+"precision": "0/-20",
 "pa": "S5/A3",
 "price": "6770"
 },
 {
-"rango": "400",
-"pa": "S5/A3",
+"rango": "500",
+"precision": "0/-10",
+"pa": "S4/A3",
 "price": "27080"
-},
-{
-"rango": "400",
-"pa": "S5/A3",
-"price": "81240"
 }
 ]
 },
@@ -3864,7 +3703,6 @@ null
 "tipo": "NORMAL",
 "calibre": "6.5mm Arasaka",
 "rec": "4",
-"precision": "-20",
 "efecto": "-1PA, -30RD",
 "cap": "21",
 "marca": "Arasaka",
@@ -3873,29 +3711,28 @@ null
 "base": "10",
 "dados": "2d10",
 "rango": "400",
+"precision": "-25",
 "pa": "R9x3",
 "price": "1504",
 "quality": 1,
 "variants": [
 {
 "rango": "400",
+"precision": "-25",
 "pa": "R9x3",
 "price": "1504"
 },
 {
 "rango": "500",
+"precision": "-20",
 "pa": "R8x3",
 "price": "7520"
 },
 {
-"rango": "500",
-"pa": "R8x3",
+"rango": "600",
+"precision": "-15",
+"pa": "R7x3",
 "price": "30080"
-},
-{
-"rango": "500",
-"pa": "R8x3",
-"price": "90240"
 }
 ]
 },
@@ -3906,7 +3743,6 @@ null
 "tipo": "NORMAL",
 "calibre": "6.5mm Arasaka",
 "rec": "5",
-"precision": "-15",
 "efecto": "-1PA, -30RD",
 "cap": "24",
 "marca": "Arasaka",
@@ -3915,29 +3751,28 @@ null
 "base": "10",
 "dados": "2d10",
 "rango": "400",
+"precision": "-20",
 "pa": "R9x3",
 "price": "1798",
 "quality": 1,
 "variants": [
 {
 "rango": "400",
+"precision": "-20",
 "pa": "R9x3",
 "price": "1798"
 },
 {
 "rango": "500",
+"precision": "-15",
 "pa": "R8x3",
 "price": "8990"
 },
 {
-"rango": "500",
-"pa": "R8x3",
+"rango": "600",
+"precision": "-10",
+"pa": "R7x3",
 "price": "35960"
-},
-{
-"rango": "500",
-"pa": "R8x3",
-"price": "107880"
 }
 ]
 },
@@ -3948,7 +3783,6 @@ null
 "tipo": "NORMAL",
 "calibre": "7.62×39mm",
 "rec": "4",
-"precision": "0/-30",
 "efecto": "-1PA, -10RD",
 "cap": "30",
 "marca": "Militech",
@@ -3957,29 +3791,28 @@ null
 "base": "14",
 "dados": "2d10",
 "rango": "300",
+"precision": "0/-35",
 "pa": "S6/A5",
 "price": "1578",
 "quality": 1,
 "variants": [
 {
 "rango": "300",
+"precision": "0/-35",
 "pa": "S6/A5",
 "price": "1578"
 },
 {
 "rango": "400",
+"precision": "0/-30",
 "pa": "S5/A4",
 "price": "7890"
 },
 {
-"rango": "400",
-"pa": "S5/A4",
+"rango": "500",
+"precision": "0/-15",
+"pa": "S4/A4",
 "price": "31560"
-},
-{
-"rango": "400",
-"pa": "S5/A4",
-"price": "94680"
 }
 ]
 },
@@ -3990,7 +3823,6 @@ null
 "tipo": "SMART",
 "calibre": "10×40mm Micro",
 "rec": "5",
-"precision": "0/30",
 "efecto": "-20RD",
 "cap": "30",
 "marca": "Nokota",
@@ -3999,29 +3831,28 @@ null
 "base": "9",
 "dados": "d12",
 "rango": "80",
+"precision": "-5/25",
 "pa": "A5/A5 (L4x2T)",
 "price": "1321",
 "quality": 1,
 "variants": [
 {
 "rango": "80",
+"precision": "-5/25",
 "pa": "A5/A5 (L4x2T)",
 "price": "1321"
 },
 {
 "rango": "90",
+"precision": "0/30",
 "pa": "A4/A4 (L3x2T)",
 "price": "6605"
 },
 {
-"rango": "90",
-"pa": "A4/A4 (L3x2T)",
+"rango": "100",
+"precision": "10/40",
+"pa": "A3/A4 (L3x2T)",
 "price": "26420"
-},
-{
-"rango": "90",
-"pa": "A4/A4 (L3x2T)",
-"price": "79260"
 }
 ]
 },
@@ -4032,7 +3863,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".308",
 "rec": "4",
-"precision": "0",
 "efecto": "-2PA,-50RD",
 "cap": "20",
 "marca": "Tsunami",
@@ -4040,30 +3870,29 @@ null
 "especial": "",
 "base": "14",
 "dados": "2d12",
-"rango": "230",
+"rango": "250",
+"precision": "0",
 "pa": "S6",
 "price": "2148",
 "quality": 1,
 "variants": [
 {
-"rango": "230",
+"rango": "250",
+"precision": "0",
 "pa": "S6",
 "price": "2148"
 },
 {
-"rango": "300",
+"rango": "350",
+"precision": "5",
 "pa": "S5",
 "price": "10740"
 },
 {
-"rango": "300",
-"pa": "S5",
+"rango": "500",
+"precision": "10",
+"pa": "S4",
 "price": "42960"
-},
-{
-"rango": "300",
-"pa": "S5",
-"price": "128880"
 }
 ]
 },
@@ -4074,7 +3903,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".50BMG",
 "rec": "5",
-"precision": "5",
 "efecto": "-2PA,-70RD",
 "cap": "10",
 "marca": "Midnight Arms",
@@ -4083,29 +3911,28 @@ null
 "base": "18",
 "dados": "2d12",
 "rango": "800",
+"precision": "0",
 "pa": "S7",
 "price": "3482",
 "quality": 1,
 "variants": [
 {
 "rango": "800",
+"precision": "0",
 "pa": "S7",
 "price": "3482"
 },
 {
 "rango": "1000",
+"precision": "5",
 "pa": "S6",
 "price": "17410"
 },
 {
-"rango": "1000",
-"pa": "S6",
+"rango": "1200",
+"precision": "10",
+"pa": "S5",
 "price": "69640"
-},
-{
-"rango": "1000",
-"pa": "S6",
-"price": "208920"
 }
 ]
 },
@@ -4116,7 +3943,6 @@ null
 "tipo": "NORMAL",
 "calibre": "22×126mm",
 "rec": "5",
-"precision": "0",
 "efecto": "-5PA,-50RD",
 "cap": "6",
 "marca": "Rostović",
@@ -4125,29 +3951,28 @@ null
 "base": "15",
 "dados": "3d10",
 "rango": "900",
+"precision": "-10",
 "pa": "S7",
 "price": "4898",
 "quality": 1,
 "variants": [
 {
 "rango": "900",
+"precision": "-10",
 "pa": "S7",
 "price": "4898"
 },
 {
 "rango": "1200",
+"precision": "0",
 "pa": "S6",
 "price": "24490"
 },
 {
-"rango": "1200",
-"pa": "S6",
+"rango": "1500",
+"precision": "5",
+"pa": "S5",
 "price": "97960"
-},
-{
-"rango": "1200",
-"pa": "S6",
-"price": "293880"
 }
 ]
 },
@@ -4158,7 +3983,6 @@ null
 "tipo": "TECH",
 "calibre": "4,7x33mm TF",
 "rec": "5",
-"precision": "0",
 "efecto": "-2PA,-40RD/-4PA,-80RD",
 "cap": "9",
 "marca": "Techtronika",
@@ -4167,29 +3991,28 @@ null
 "base": "14/30",
 "dados": "3d8/d8",
 "rango": "80",
+"precision": "-10",
 "pa": "S6/C5-S6",
 "price": "6782",
 "quality": 1,
 "variants": [
 {
 "rango": "80",
+"precision": "-10",
 "pa": "S6/C5-S6",
 "price": "6782"
 },
 {
 "rango": "90",
+"precision": "0",
 "pa": "S5/C4-S5",
 "price": "33910"
 },
 {
-"rango": "90",
-"pa": "S5/C4-S5",
+"rango": "100",
+"precision": "5",
+"pa": "S4/C4-S4",
 "price": "135640"
-},
-{
-"rango": "90",
-"pa": "S5/C4-S5",
-"price": "406920"
 }
 ]
 },
@@ -4200,7 +4023,6 @@ null
 "tipo": "NORMAL",
 "calibre": "23×152mm",
 "rec": "5",
-"precision": "10",
 "efecto": "-5PA,-80RD",
 "cap": "4",
 "marca": "Techtronika",
@@ -4208,30 +4030,29 @@ null
 "especial": "",
 "base": "24",
 "dados": "3d12",
-"rango": "1700",
+"rango": "1500",
+"precision": "5",
 "pa": "S8",
 "price": "8418",
 "quality": 1,
 "variants": [
 {
-"rango": "1700",
+"rango": "1500",
+"precision": "5",
 "pa": "S8",
 "price": "8418"
 },
 {
-"rango": "2000",
+"rango": "1800",
+"precision": "10",
 "pa": "S7",
 "price": "42090"
 },
 {
 "rango": "2000",
-"pa": "S7",
+"precision": "15",
+"pa": "S6",
 "price": "168360"
-},
-{
-"rango": "2000",
-"pa": "S7",
-"price": "505080"
 }
 ]
 },
@@ -4242,7 +4063,6 @@ null
 "tipo": "TECH",
 "calibre": "15×80mm TS",
 "rec": "5",
-"precision": "10/-20",
 "efecto": "-3PA,-50RD/-6PA,-100RD",
 "cap": "4",
 "marca": "Tsunami",
@@ -4251,29 +4071,28 @@ null
 "base": "20/40",
 "dados": "3d10/d10",
 "rango": "800",
+"precision": "5/-25",
 "pa": "S7/C5-S7",
 "price": "10872",
 "quality": 1,
 "variants": [
 {
 "rango": "800",
+"precision": "5/-25",
 "pa": "S7/C5-S7",
 "price": "10872"
 },
 {
 "rango": "1000",
+"precision": "10/-20",
 "pa": "S6/C4-S6",
 "price": "54360"
 },
 {
-"rango": "1000",
-"pa": "S6/C4-S6",
+"rango": "1200",
+"precision": "15/-15",
+"pa": "S5/C4-S5",
 "price": "217440"
-},
-{
-"rango": "1000",
-"pa": "S6/C4-S6",
-"price": "652320"
 }
 ]
 },
@@ -4284,7 +4103,6 @@ null
 "tipo": "SMART",
 "calibre": "12.7×70mm Micro",
 "rec": "5",
-"precision": "0/50",
 "efecto": "-2PA,-60RD",
 "cap": "1",
 "marca": "Tsunami",
@@ -4293,29 +4111,28 @@ null
 "base": "25",
 "dados": "d20",
 "rango": "200",
+"precision": "-10/40",
 "pa": "S6 (L4x4T)",
 "price": "11847",
 "quality": 1,
 "variants": [
 {
 "rango": "200",
+"precision": "-10/40",
 "pa": "S6 (L4x4T)",
 "price": "11847"
 },
 {
 "rango": "300",
+"precision": "0/50",
 "pa": "S5 (L3x3T)",
 "price": "59235"
 },
 {
-"rango": "300",
+"rango": "400",
+"precision": "10/70",
 "pa": "S5 (L3x3T)",
 "price": "236940"
-},
-{
-"rango": "300",
-"pa": "S5 (L3x3T)",
-"price": "710820"
 }
 ]
 },
@@ -4326,7 +4143,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 10",
 "rec": "4",
-"precision": "0",
 "efecto": "-4PA",
 "cap": "2",
 "marca": "Rostović",
@@ -4335,29 +4151,28 @@ null
 "base": "8",
 "dados": "8d8",
 "rango": "20",
+"precision": "-20",
 "pa": "S6",
 "price": "674",
 "quality": 1,
 "variants": [
 {
 "rango": "20",
+"precision": "-20",
 "pa": "S6",
 "price": "674"
 },
 {
 "rango": "30",
+"precision": "-10",
 "pa": "S5",
 "price": "3370"
 },
 {
-"rango": "30",
-"pa": "S5",
+"rango": "40",
+"precision": "0",
+"pa": "S4",
 "price": "13480"
-},
-{
-"rango": "30",
-"pa": "S5",
-"price": "40440"
 }
 ]
 },
@@ -4368,7 +4183,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 10",
 "rec": "2x1",
-"precision": "0",
 "efecto": "-4PA",
 "cap": "2",
 "marca": "Rostović",
@@ -4377,29 +4191,28 @@ null
 "base": "12",
 "dados": "4d8",
 "rango": "40",
+"precision": "-10",
 "pa": "S6",
 "price": "720",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
+"precision": "-10",
 "pa": "S6",
 "price": "720"
 },
 {
 "rango": "50",
+"precision": "0",
 "pa": "S5",
 "price": "3600"
 },
 {
-"rango": "50",
-"pa": "S5",
+"rango": "60",
+"precision": "10",
+"pa": "S4",
 "price": "14400"
-},
-{
-"rango": "50",
-"pa": "S5",
-"price": "43200"
 }
 ]
 },
@@ -4410,7 +4223,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 4",
 "rec": "2x1",
-"precision": "0",
 "efecto": "-5PA",
 "cap": "4",
 "marca": "Budget Arms",
@@ -4419,29 +4231,28 @@ null
 "base": "16",
 "dados": "4d10",
 "rango": "70",
+"precision": "-20",
 "pa": "S7",
 "price": "936",
 "quality": 1,
 "variants": [
 {
 "rango": "70",
+"precision": "-20",
 "pa": "S7",
 "price": "936"
 },
 {
 "rango": "80",
+"precision": "-10",
 "pa": "S6",
 "price": "4680"
 },
 {
-"rango": "80",
-"pa": "S6",
+"rango": "90",
+"precision": "0",
+"pa": "S5",
 "price": "18720"
-},
-{
-"rango": "80",
-"pa": "S6",
-"price": "56160"
 }
 ]
 },
@@ -4452,7 +4263,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 12",
 "rec": "2x1",
-"precision": "10",
 "efecto": "-3PA",
 "cap": "10",
 "marca": "Constitutional Arms",
@@ -4461,29 +4271,28 @@ null
 "base": "14",
 "dados": "4d6",
 "rango": "60",
+"precision": "0",
 "pa": "S7",
 "price": "814",
 "quality": 1,
 "variants": [
 {
 "rango": "60",
+"precision": "0",
 "pa": "S7",
 "price": "814"
 },
 {
 "rango": "70",
+"precision": "5",
 "pa": "S6",
 "price": "4070"
 },
 {
-"rango": "70",
-"pa": "S6",
+"rango": "80",
+"precision": "10",
+"pa": "S5",
 "price": "16280"
-},
-{
-"rango": "70",
-"pa": "S6",
-"price": "48840"
 }
 ]
 },
@@ -4494,7 +4303,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 12",
 "rec": "5",
-"precision": "0",
 "efecto": "-3PA",
 "cap": "12",
 "marca": "Militech",
@@ -4503,29 +4311,28 @@ null
 "base": "10",
 "dados": "4d6",
 "rango": "40",
+"precision": "-10",
 "pa": "S6",
 "price": "928",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
+"precision": "-10",
 "pa": "S6",
 "price": "928"
 },
 {
 "rango": "50",
+"precision": "-5",
 "pa": "S5",
 "price": "4640"
 },
 {
-"rango": "50",
-"pa": "S5",
+"rango": "60",
+"precision": "0",
+"pa": "S4",
 "price": "18560"
-},
-{
-"rango": "50",
-"pa": "S5",
-"price": "55680"
 }
 ]
 },
@@ -4536,7 +4343,6 @@ null
 "tipo": "NORMAL",
 "calibre": "Cal. 12",
 "rec": "5",
-"precision": "-20",
 "efecto": "-3PA",
 "cap": "12",
 "marca": "Techtronika",
@@ -4545,29 +4351,28 @@ null
 "base": "10",
 "dados": "4d6",
 "rango": "40",
+"precision": "-20",
 "pa": "A5",
 "price": "1047",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
+"precision": "-20",
 "pa": "A5",
 "price": "1047"
 },
 {
 "rango": "50",
+"precision": "-10",
 "pa": "A4",
 "price": "5235"
 },
 {
-"rango": "50",
+"rango": "70",
+"precision": "0",
 "pa": "A4",
 "price": "20940"
-},
-{
-"rango": "50",
-"pa": "A4",
-"price": "62820"
 }
 ]
 },
@@ -4578,7 +4383,6 @@ null
 "tipo": "TECH",
 "calibre": "Cal. 10 F",
 "rec": "2x1",
-"precision": "0/-20",
 "efecto": "-2PA,-20RD/-4PA,-40RD",
 "cap": "2",
 "marca": "Rostović",
@@ -4587,29 +4391,28 @@ null
 "base": "12/28",
 "dados": "4d8/2d8",
 "rango": "40",
+"precision": "-5/-25",
 "pa": "S6/C4-S6",
 "price": "1604",
 "quality": 1,
 "variants": [
 {
 "rango": "40",
+"precision": "-5/-25",
 "pa": "S6/C4-S6",
 "price": "1604"
 },
 {
 "rango": "50",
+"precision": "0/-20",
 "pa": "S5/C3-S5",
 "price": "8020"
 },
 {
-"rango": "50",
-"pa": "S5/C3-S5",
+"rango": "60",
+"precision": "5/-15",
+"pa": "S4/C3-S4",
 "price": "32080"
-},
-{
-"rango": "50",
-"pa": "S5/C3-S5",
-"price": "96240"
 }
 ]
 },
@@ -4620,7 +4423,6 @@ null
 "tipo": "SMART",
 "calibre": "15×55mm Micro",
 "rec": "2x1",
-"precision": "25",
 "efecto": "-2PA,-15RD",
 "cap": "2",
 "marca": "Rostović",
@@ -4629,29 +4431,28 @@ null
 "base": "4",
 "dados": "5d8",
 "rango": "30",
+"precision": "-10/10",
 "pa": "6 (L4x2T)",
 "price": "1847",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "-10/10",
 "pa": "6 (L4x2T)",
 "price": "1847"
 },
 {
 "rango": "40",
+"precision": "0/20",
 "pa": "5 (L3x2T)",
 "price": "9235"
 },
 {
-"rango": "40",
-"pa": "5 (L3x2T)",
+"rango": "50",
+"precision": "10/30",
+"pa": "4 (L3x2T)",
 "price": "36940"
-},
-{
-"rango": "40",
-"pa": "5 (L3x2T)",
-"price": "110820"
 }
 ]
 },
@@ -4662,7 +4463,6 @@ null
 "tipo": "SMART",
 "calibre": "18×70mm Micro",
 "rec": "5",
-"precision": "30",
 "efecto": "-2PA,-20RD",
 "cap": "4",
 "marca": "Kang Tao",
@@ -4671,29 +4471,28 @@ null
 "base": "8",
 "dados": "4d10",
 "rango": "30",
+"precision": "-10/20",
 "pa": "6 (L3x3T)",
 "price": "2423",
 "quality": 1,
 "variants": [
 {
 "rango": "30",
+"precision": "-10/20",
 "pa": "6 (L3x3T)",
 "price": "2423"
 },
 {
 "rango": "40",
+"precision": "0/30",
 "pa": "5 (L2x3T)",
 "price": "12115"
 },
 {
-"rango": "40",
-"pa": "5 (L2x3T)",
+"rango": "50",
+"precision": "10/40",
+"pa": "4 (L2x3T)",
 "price": "48460"
-},
-{
-"rango": "40",
-"pa": "5 (L2x3T)",
-"price": "145380"
 }
 ]
 },
@@ -4704,7 +4503,6 @@ null
 "tipo": "NORMAL",
 "calibre": "5.56x45mm",
 "rec": "8",
-"precision": "-20",
 "efecto": "-1PA, -30RD",
 "cap": "80",
 "marca": "Constitutional Arms",
@@ -4713,29 +4511,28 @@ null
 "base": "12",
 "dados": "2d8",
 "rango": "400",
+"precision": "-30",
 "pa": "A4",
 "price": "8156",
 "quality": 1,
 "variants": [
 {
 "rango": "400",
+"precision": "-30",
 "pa": "A4",
 "price": "8156"
 },
 {
 "rango": "500",
+"precision": "-20",
 "pa": "A3",
 "price": "40780"
 },
 {
-"rango": "500",
+"rango": "700",
+"precision": "-10",
 "pa": "A3",
 "price": "163120"
-},
-{
-"rango": "500",
-"pa": "A3",
-"price": "489360"
 }
 ]
 },
@@ -4746,7 +4543,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".308",
 "rec": "8",
-"precision": "-40",
 "efecto": "-2PA,-50RD",
 "cap": "60",
 "marca": "Midnight Arms",
@@ -4754,30 +4550,29 @@ null
 "especial": "",
 "base": "12",
 "dados": "2d12",
-"rango": "180",
+"rango": "150",
+"precision": "-40",
 "pa": "A5",
 "price": "12147",
 "quality": 1,
 "variants": [
 {
-"rango": "180",
+"rango": "150",
+"precision": "-40",
 "pa": "A5",
 "price": "12147"
 },
 {
 "rango": "250",
+"precision": "-30",
 "pa": "A4",
 "price": "60735"
 },
 {
-"rango": "250",
+"rango": "350",
+"precision": "-20",
 "pa": "A4",
 "price": "242940"
-},
-{
-"rango": "250",
-"pa": "A4",
-"price": "728820"
 }
 ]
 },
@@ -4788,7 +4583,6 @@ null
 "tipo": "NORMAL",
 "calibre": ".50 BMG",
 "rec": "15",
-"precision": "-50",
 "efecto": "-2PA,-70RD",
 "cap": "200",
 "marca": "Militech",
@@ -4797,29 +4591,28 @@ null
 "base": "16",
 "dados": "2d12",
 "rango": "300",
+"precision": "-50",
 "pa": "A5",
 "price": "15785",
 "quality": 1,
 "variants": [
 {
 "rango": "300",
+"precision": "-50",
 "pa": "A5",
 "price": "15785"
 },
 {
 "rango": "400",
+"precision": "-40",
 "pa": "A4",
 "price": "78925"
 },
 {
-"rango": "400",
+"rango": "500",
+"precision": "-30",
 "pa": "A4",
 "price": "315700"
-},
-{
-"rango": "400",
-"pa": "A4",
-"price": "947100"
 }
 ]
 },
@@ -4829,8 +4622,8 @@ null
 "name": "Navaja",
 "skill": "Pelea",
 "tipo": "COR/PER",
-"base": "POT(8)",
-"dados": "D6",
+"base": "POT",
+"dados": "D4",
 "elem": [],
 "crit": 5,
 "efecto": "+5 crítico, -5 RD",
@@ -4843,8 +4636,8 @@ null
 "name": "Cuchillo",
 "skill": "Pelea",
 "tipo": "COR/PER",
-"base": "POT(10)",
-"dados": "D6",
+"base": "POT",
+"dados": "D8",
 "elem": [],
 "crit": 5,
 "efecto": "+5 crítico, -5 RD",
@@ -4854,44 +4647,16 @@ null
 {
 "kind": "weapon",
 "cat": "Cuerpo a cuerpo",
-"name": "Blade",
+"name": "Cuchillo De Combate",
 "skill": "Pelea",
 "tipo": "COR/PER",
-"base": "POT(12)",
-"dados": "D6",
+"base": "POT+2",
+"dados": "D10",
 "elem": [],
 "crit": 5,
 "efecto": "+5 crítico, -10 RD",
 "pa": "4",
 "notes": "DES 1. Cuchillo con guarda protectora, contrafilo acerrado, filo y durabilidad excepcional."
-},
-{
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Saw Blade",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT(12)",
-"dados": "D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -10(20) RD",
-"pa": "4",
-"notes": "DES 1. Cuchillo con guarda protectora rotatoria, filo y durabilidad excepcional. Su contrafilo posee una sierra giratoria activada desde un botón del mango, lo cual permite cortar materiales muy resistentes."
-},
-{
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Ballistic Blade",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT(12)",
-"dados": "D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -10(20) RD",
-"pa": "4",
-"notes": "DES 1. Cuchillo con filo y durabilidad excepcional. Dispone de un mecanísmo que dispara la hoja a altas velocidades."
 },
 {
 "kind": "weapon",
@@ -5484,7 +5249,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "Add-Vantage",
 "attrs": {
-"Efecto": "+5 Precisión, +10 Rango de tiro",
+"Efecto": "+5 Puntería, +10 Rango de tiro",
 "Precio": "300",
 "Marca": "Budget Arms"
 }
@@ -5494,7 +5259,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "OS-1 GimletEye",
 "attrs": {
-"Efecto": "+10 Precisión, +5 Rango de tiro",
+"Efecto": "+10 Puntería, +5 Rango de tiro",
 "Precio": "500",
 "Marca": "Kiroshi"
 }
@@ -5504,7 +5269,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "Hyakume",
 "attrs": {
-"Efecto": "+10 Precisión, +10 Rango de tiro",
+"Efecto": "+10 Puntería, +10 Rango de tiro",
 "Precio": "800",
 "Marca": "Tsunami"
 }
@@ -5514,7 +5279,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "CQO Kanone MINI Mk.72",
 "attrs": {
-"Efecto": "+10 Precisión, +15 Rango de tiro, -1 PA apuntado",
+"Efecto": "+10 Puntería, +15 Rango de tiro, -1 PA apuntado",
 "Precio": "500",
 "Marca": "Militech"
 }
@@ -5524,7 +5289,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "Type 2067",
 "attrs": {
-"Efecto": "+5 Precisión, +5 Rango de tiro, -10 Penalizador por fuego automático",
+"Efecto": "+5 Puntería, +5 Rango de tiro, -10 Penalizador por fuego automático",
 "Precio": "800",
 "Marca": "Kang Tao"
 }
@@ -5534,7 +5299,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "Handyman",
 "attrs": {
-"Efecto": "+10 Precisión, +10 Rango de tiro, -10 Penalizador al apuntar",
+"Efecto": "+10 Puntería, +10 Rango de tiro, -10 Penalizador al apuntar",
 "Precio": "500",
 "Marca": "SoftSys"
 }
@@ -5544,7 +5309,7 @@ null
 "cat": "Mejoras · Mira corta",
 "name": "Kanetsugu",
 "attrs": {
-"Efecto": "+5 Precisión, +5 Rango de tiro, +5 Crítico",
+"Efecto": "+5 Puntería, +5 Rango de tiro, +5 Crítico",
 "Precio": "800",
 "Marca": "Arasaka"
 }
@@ -5554,7 +5319,7 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "Kairo SA-1",
 "attrs": {
-"Efecto": "+15 Precisión, x3 Rango de tiro",
+"Efecto": "+15 Puntería, x3 Rango de tiro",
 "Precio": "800"
 }
 },
@@ -5563,7 +5328,7 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "ClearVue Mk.8",
 "attrs": {
-"Efecto": "+15 Precisión, x3 Rango de tiro, -1 PA apuntado",
+"Efecto": "+15 Puntería, x3 Rango de tiro, -1 PA apuntado",
 "Precio": "500",
 "Marca": "Militech"
 }
@@ -5573,7 +5338,7 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "Mk.2x Grandstand",
 "attrs": {
-"Efecto": "+20 Precisión, x4 Rango de tiro, -1 PA apuntado",
+"Efecto": "+20 Puntería, x4 Rango de tiro, -1 PA apuntado",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5583,7 +5348,7 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "E255 Percipient",
 "attrs": {
-"Efecto": "+25 Precisión, x5 Rango de tiro, -1 PA apuntado",
+"Efecto": "+25 Puntería, x5 Rango de tiro, -1 PA apuntado",
 "Precio": "500",
 "Marca": "Nokota"
 }
@@ -5593,7 +5358,7 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "Jue",
 "attrs": {
-"Efecto": "+35 Precisión, x10 Rango de tiro, +2 PA apuntado, +1 Letalidad",
+"Efecto": "+35 Puntería, x10 Rango de tiro, +2 PA apuntado, +1 Letalidad",
 "Precio": "800",
 "Marca": "Kang Tao"
 }
@@ -5603,37 +5368,37 @@ null
 "cat": "Mejoras · Mira larga",
 "name": "SO-21 Saika",
 "attrs": {
-"Efecto": "+15 Precisión, x3 Rango de tiro, -1 PA apuntado, +5 crítico",
+"Efecto": "+15 Puntería, x3 Rango de tiro, -1 PA apuntado, +5 crítico",
 "Precio": "500",
 "Marca": "Arasaka"
 }
 },
 {
 "kind": "item",
-"cat": "Mejoras · Mira precisión",
+"cat": "Mejoras · Mira puntería",
 "name": "E305 Prospecta",
 "attrs": {
-"Efecto": "+30 Precisión, x15 Rango de tiro, +3 PA apuntado, +2 Letalidad",
+"Efecto": "+30 Puntería, x15 Rango de tiro, +3 PA apuntado, +2 Letalidad",
 "Precio": "800",
 "Marca": "Nokota"
 }
 },
 {
 "kind": "item",
-"cat": "Mejoras · Mira precisión",
+"cat": "Mejoras · Mira puntería",
 "name": "Gaki",
 "attrs": {
-"Efecto": "+40 Precisión, x20 Rango de tiro, +4 PA apuntado, +2 Letalidad",
+"Efecto": "+40 Puntería, x20 Rango de tiro, +4 PA apuntado, +2 Letalidad",
 "Precio": "500",
 "Marca": "Tsunami"
 }
 },
 {
 "kind": "item",
-"cat": "Mejoras · Mira precisión",
+"cat": "Mejoras · Mira puntería",
 "name": "HPO Kanone MAX Mk.77",
 "attrs": {
-"Efecto": "+30 Precisión, x30 Rango de tiro, +4 PA apuntado, +2 Letalidad",
+"Efecto": "+30 Puntería, x30 Rango de tiro, +4 PA apuntado, +2 Letalidad",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5663,7 +5428,7 @@ null
 "cat": "Mejoras · Supresores",
 "name": "TSX Tocororo",
 "attrs": {
-"Efecto": "+5 Crítico, Reducción de sonido 75%",
+"Efecto": "+3 Crítico, Reducción de sonido 75%",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5673,7 +5438,7 @@ null
 "cat": "Mejoras · Supresores",
 "name": "XC-10 Cetus",
 "attrs": {
-"Efecto": "+5 Crítico, +1 Letalidad, Reducción de sonido 75%",
+"Efecto": "+5 Crítico, Reducción de sonido 75%",
 "Precio": "500",
 "Marca": "Militech"
 }
@@ -5683,7 +5448,7 @@ null
 "cat": "Mejoras · Estabilizador pequeño",
 "name": "RC-7 Yokai",
 "attrs": {
-"Efecto": "+5 Precisión, -5 Penalizador por fuego automático",
+"Efecto": "+5 Puntería, -5 Penalizador por fuego automático",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5703,7 +5468,7 @@ null
 "cat": "Mejoras · Estabilizador pequeño",
 "name": "RC-7 Liger",
 "attrs": {
-"Efecto": "+5 Precisión, -1 PA",
+"Efecto": "+5 Puntería, -1 PA",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5713,7 +5478,7 @@ null
 "cat": "Mejoras · Estabilizador pequeño",
 "name": "RC-7 Dybbuk",
 "attrs": {
-"Efecto": "+5 Precisión, -1 PA, +5 Crítico",
+"Efecto": "+5 Puntería, -1 PA, +5 Crítico",
 "Precio": "500",
 "Marca": "Militech"
 }
@@ -5733,7 +5498,7 @@ null
 "cat": "Mejoras · Estabilizador grande",
 "name": "RC-7 Zaar",
 "attrs": {
-"Efecto": "+5 Precisión, -10 Penalizador por fuego automático",
+"Efecto": "+5 Puntería, -10 Penalizador por fuego automático",
 "Precio": "800",
 "Marca": "Militech"
 }
@@ -5763,7 +5528,7 @@ null
 "cat": "Mejoras · Estabilizador grande",
 "name": "RC-7 Varkolak",
 "attrs": {
-"Efecto": "+10 Precisión, -1 PA, +5 Crítico",
+"Efecto": "+10 Puntería, -1 PA, +5 Crítico",
 "Precio": "500",
 "Marca": "Militech"
 }
@@ -5783,11 +5548,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping I",
 "attrs": {
-"Precio": "2000",
+"Precio": "2500",
 "RAM": "2",
 "PA": "5",
 "Duración": "3T",
-"Efecto": "Revela los dispositivos cercanos conectados en una red local. 30m radio"
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. 30m radio. No rastreable"
 }
 },
 {
@@ -5795,11 +5560,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping II",
 "attrs": {
-"Precio": "10000",
+"Precio": "12500",
 "RAM": "3",
 "PA": "5",
 "Duración": "3T",
-"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. 30m radio"
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. 30m radio. No rastreable"
 }
 },
 {
@@ -5807,11 +5572,11 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Ping III",
 "attrs": {
-"Precio": "100000",
+"Precio": "62500",
 "RAM": "3",
 "PA": "5",
 "Duración": "3T",
-"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. +10 Defensas vs enemigos afectados. 30m radio"
+"Efecto": "Revela los dispositivos cercanos conectados en una red local. -1 ICE enemigo. +10 Defensas vs enemigos afectados. 30m radio. No rastreable"
 }
 },
 {
@@ -5823,7 +5588,7 @@ null
 "RAM": "3",
 "PA": "3",
 "Duración": "30T",
-"Efecto": "Deshabilita las comunicaciones del objetivo"
+"Efecto": "Deshabilita las comunicaciones del objetivo. No rastreable"
 }
 },
 {
@@ -5835,7 +5600,7 @@ null
 "RAM": "5",
 "PA": "3",
 "Duración": "30T",
-"Efecto": "Deshabilita las comunicaciones del objetivo. Genera un loop de respuesta por parte del objetivo mientras se encuentre con vida"
+"Efecto": "Deshabilita las comunicaciones del objetivo. Genera un loop de respuesta mientras el objetivo se encuentre con vida. No rastreable"
 }
 },
 {
@@ -5847,7 +5612,7 @@ null
 "RAM": "5",
 "PA": "4",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo. -4PA"
+"Efecto": "Causa confusión en el enemigo. -4PA. No rastreable"
 }
 },
 {
@@ -5859,7 +5624,7 @@ null
 "RAM": "6",
 "PA": "6",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo. -8PA"
+"Efecto": "Causa confusión en el enemigo. -8PA. No rastreable"
 }
 },
 {
@@ -5867,17 +5632,53 @@ null
 "cat": "Quickhacks · Subterfugio",
 "name": "Borrado De Memoria III",
 "attrs": {
-"Precio": "250000",
+"Precio": "125000",
 "RAM": "6",
 "PA": "6",
 "Duración": "INSTAN.",
-"Efecto": "Causa confusión en el enemigo. -12PA"
+"Efecto": "Causa confusión en el enemigo. -12PA. No rastreable"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Subterfugio",
+"name": "Fantasma I",
+"attrs": {
+"Precio": "6000",
+"RAM": "7",
+"PA": "4",
+"Duración": "3T",
+"Efecto": "Bloquea los receptores del objetivo. -50% Percepción vs el usuario o su grupo. No rastreable"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Subterfugio",
+"name": "Fantasma II",
+"attrs": {
+"Precio": "30000",
+"RAM": "9",
+"PA": "6",
+"Duración": "3T",
+"Efecto": "Bloquea los receptores del objetivo. -75% Percepción vs el usuario o su grupo. No rastreable"
+}
+},
+{
+"kind": "item",
+"cat": "Quickhacks · Subterfugio",
+"name": "Fantasma III",
+"attrs": {
+"Precio": "150000",
+"RAM": "11",
+"PA": "6",
+"Duración": "3T",
+"Efecto": "Bloquea los receptores del objetivo. -100% Percepción vs el usuario o su grupo. No rastreable"
 }
 },
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Falla",
+"name": "Falla I",
 "attrs": {
 "Precio": "700",
 "RAM": "4",
@@ -5889,7 +5690,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Sobrecarga",
+"name": "Sobrecarga III",
 "attrs": {
 "Precio": "90000",
 "RAM": "5",
@@ -5901,7 +5702,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Desactivar",
+"name": "Desactivar I",
 "attrs": {
 "Precio": "500",
 "RAM": "4",
@@ -5913,7 +5714,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Cambiar Objetivo",
+"name": "Cambiar Objetivo II",
 "attrs": {
 "Precio": "25000",
 "RAM": "6",
@@ -5925,7 +5726,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Control",
+"name": "Control III",
 "attrs": {
 "Precio": "150000",
 "RAM": "6",
@@ -5937,7 +5738,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Acelerar",
+"name": "Acelerar II",
 "attrs": {
 "Precio": "12000",
 "RAM": "6",
@@ -5949,7 +5750,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Frenado De Emergencia",
+"name": "Frenado De Emergencia III",
 "attrs": {
 "Precio": "120000",
 "RAM": "8",
@@ -5961,9 +5762,9 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Dispositivos",
-"name": "Autodestrucción",
+"name": "Autodestrucción III",
 "attrs": {
-"Precio": "200000",
+"Precio": "150000",
 "RAM": "10",
 "PA": "10",
 "Duración": "1T",
@@ -5999,7 +5800,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Reiniciar Opticas III",
 "attrs": {
-"Precio": "150000",
+"Precio": "75000",
 "RAM": "8",
 "PA": "6",
 "Duración": "2T",
@@ -6035,7 +5836,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Error De Cyberware III",
 "attrs": {
-"Precio": "200000",
+"Precio": "100000",
 "RAM": "8",
 "PA": "6",
 "Duración": "2T",
@@ -6071,7 +5872,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Impedir Movimiento III",
 "attrs": {
-"Precio": "150000",
+"Precio": "75000",
 "RAM": "8",
 "PA": "6",
 "Duración": "2T",
@@ -6107,7 +5908,7 @@ null
 "cat": "Quickhacks · Control",
 "name": "Glitch III",
 "attrs": {
-"Precio": "100000",
+"Precio": "50000",
 "RAM": "6",
 "PA": "4",
 "Duración": "2T",
@@ -6117,7 +5918,7 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Control",
-"name": "Cyberpsicosis",
+"name": "Cyberpsicosis III",
 "attrs": {
 "Precio": "500000",
 "RAM": "10",
@@ -6155,7 +5956,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Icepick III",
 "attrs": {
-"Precio": "100000",
+"Precio": "50000",
 "RAM": "6",
 "PA": "5",
 "Duración": "2T",
@@ -6167,7 +5968,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Turbocharge I",
 "attrs": {
-"Precio": "4000",
+"Precio": "6000",
 "RAM": "6",
 "PA": "5",
 "Duración": "2T",
@@ -6179,7 +5980,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Turbocharge II",
 "attrs": {
-"Precio": "20000",
+"Precio": "30000",
 "RAM": "8",
 "PA": "5",
 "Duración": "2T",
@@ -6191,7 +5992,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Turbocharge III",
 "attrs": {
-"Precio": "200000",
+"Precio": "150000",
 "RAM": "10",
 "PA": "5",
 "Duración": "2T",
@@ -6201,9 +6002,9 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Soporte",
-"name": "Impulso",
+"name": "Impulso I",
 "attrs": {
-"Precio": "3000",
+"Precio": "5000",
 "RAM": "5",
 "PA": "5",
 "Duración": "2T",
@@ -6213,9 +6014,9 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Soporte",
-"name": "Impulso",
+"name": "Impulso II",
 "attrs": {
-"Precio": "15000",
+"Precio": "25000",
 "RAM": "6",
 "PA": "5",
 "Duración": "2T",
@@ -6225,9 +6026,9 @@ null
 {
 "kind": "item",
 "cat": "Quickhacks · Soporte",
-"name": "Impulso",
+"name": "Impulso III",
 "attrs": {
-"Precio": "150000",
+"Precio": "125000",
 "RAM": "7",
 "PA": "5",
 "Duración": "2T",
@@ -6239,7 +6040,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Icewall I",
 "attrs": {
-"Precio": "3000",
+"Precio": "5000",
 "RAM": "1",
 "PA": "4",
 "Duración": "5T",
@@ -6251,7 +6052,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Icewall II",
 "attrs": {
-"Precio": "15000",
+"Precio": "25000",
 "RAM": "3",
 "PA": "4",
 "Duración": "5T",
@@ -6263,7 +6064,7 @@ null
 "cat": "Quickhacks · Soporte",
 "name": "Icewall III",
 "attrs": {
-"Precio": "150000",
+"Precio": "125000",
 "RAM": "5",
 "PA": "4",
 "Duración": "5T",
@@ -6279,7 +6080,7 @@ null
 "RAM": "6",
 "PA": "10",
 "Duración": "3T",
-"Efecto": "D6 de daño. Afecta a objetivos (máx. 3) a 15mts de distancia.-10 Defensas (no-letal)"
+"Efecto": "D6 de daño Químico. Afecta a objetivos (máx. 5) a 15mts de distancia.-10 Fortaleza (no-letal)"
 }
 },
 {
@@ -6291,7 +6092,7 @@ null
 "RAM": "8",
 "PA": "10",
 "Duración": "3T",
-"Efecto": "2d6 de daño. Afecta a objetivos (máx. 4) a 15mts de distancia. -15 Defensas (no-letal)"
+"Efecto": "2d6 de daño Químico. Afecta a objetivos (máx. 5) a 15mts de distancia. -15 Fortaleza (no-letal)"
 }
 },
 {
@@ -6303,7 +6104,7 @@ null
 "RAM": "10",
 "PA": "10",
 "Duración": "3T",
-"Efecto": "2d6  de daño. Afecta a objetivos (máx. 5) a 15mts de distancia. -20 Defensas (no-letal)"
+"Efecto": "2d6  de daño Químico. Afecta a objetivos (máx. 5) a 15mts de distancia. -20 Fortaleza (no-letal)"
 }
 },
 {

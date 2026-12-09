@@ -302,7 +302,7 @@ function renderPerfil(c, sh) {
 
 // ---------- Inventario ----------
 const ELEMENTS = ['Eléctrico', 'Térmico', 'Químico'];
-const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['efecto', 'Efecto al golpear'], ['precision', 'Precisión'], ['rango', 'Rango'],
+const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['efecto', 'Efecto al golpear'], ['precision', 'Mod. puntería'], ['rango', 'Rango'],
   ['cap', 'Capacidad'], ['modo', 'Modo'], ['tipo', 'Tipo'], ['calibre', 'Calibre'], ['rec', 'Rec.'], ['req', 'Req. FUE'], ['especial', 'Especial'],
   ['marca', 'Marca'], ['price', 'Precio']];
 const blankWeapon = () => ({kind: 'weapon', cat: 'Arma personalizada', name: 'Arma nueva', qty: 1, quick: false, skill: 'Pelea', base: '', dados: '', elem: [],

@@ -50,7 +50,7 @@ python tools/build_catalog.py ruta/Cyberpunk.xlsx > catalog.js
 node tools/test.js
 ```
 
-Los méritos generales (la tabla de la foto) están dentro de `tools/build_catalog.py`.
+Todos los méritos salen de la hoja Méritos; cada tier de un quickhack es un objeto aparte ("Ping II").
 
 ## Instalar en el celular
 
