@@ -13,7 +13,7 @@ let db;
 // ---------- Datos ----------
 const catMerit = name => C.merits.find(m => R.norm(m.name) === R.norm(name));
 const ch = () => db.chars[db.current];
-const hasMerit = (name, c = ch()) => c.merits.some(m => R.norm(m.name) === R.norm(name));
+const hasMerit = (name, c = ch()) => R.hasMerit(c, name);
 
 function fillResources(c) {
   const sh = R.compute(c);
@@ -30,7 +30,18 @@ function refreshImplants(c) {
   });
   return c;
 }
-const refresh = c => refreshImplants(refreshMerits(c));
+// Objetos y armas del catálogo (y las mejoras montadas): datos del Excel vigente, conservando lo del jugador.
+const ITEM_STATE = ['qty', 'quality', 'quick', 'ammo', 'mods'];
+const fromCatalog = x => x.kind === 'weapon' ? {...blankWeapon(), skill: 'Puntería', ...clone(x)} : {...clone(x), qty: 1, quick: false, notes: ''};
+function refreshItem(it) {
+  const cat = !it.custom && C.items.find(x => x.name === it.name && groupOf(x) === groupOf(it));
+  if (!cat) return it;
+  const fresh = Object.assign(fromCatalog(cat), {qty: it.qty, quick: it.quick});
+  if (cat.variants) { fresh.quality = Math.min(it.quality || 1, cat.variants.length); Object.assign(fresh, cat.variants[fresh.quality - 1]); }
+  if (fresh.kind === 'weapon') Object.assign(fresh, {ammo: it.ammo || fresh.ammo, mods: (it.mods || []).map(refreshItem)});
+  return fresh;
+}
+const refresh = c => { c.items = c.items.map(refreshItem); return refreshImplants(refreshMerits(c)); };
 function addChar(c) { const id = uid(); db.chars[id] = refresh(R.normalize(c)); db.current = id; }
 
 function load() {
@@ -47,7 +58,7 @@ function toast(msg, ms = 2600) { const el = $('toast'); el.textContent = msg; el
 
 // ---------- Helpers de vista ----------
 const LABELS = Object.fromEntries([...R.ATTRS.map(a => [a[0], a[1]]), ...R.DEFENSES.map(d => [d[0], d[1]]),
-  ...R.SECONDARY.map(s => [s[0], s[1]]), ...R.RD.map(r => ['rd.' + r[0], 'RD ' + r[1]]), ['rd.all', 'RD general'], ['crit', 'Crítico'], ['pts', 'Puntos de característica']]);
+  ...R.SECONDARY.map(s => [s[0], s[1]]), ...R.RD.map(r => ['rd.' + r[0], 'RD ' + r[1]]), ['rd.all', 'RD general'], ['crit', 'Crítico'], ['pts', 'Puntos de característica'], ['estilo', 'al usar Estilo']]);
 const heading = (num, title, sub = '') => `<div class="heading"><div><div class="section-number">${num} // NIGHT CITY</div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const why = p => esc(p.src.map(s => `${s.src} ${sg(s.v)}`).join('\n'));
 const tile = (label, p, extra = '') => `<div class="tile ${p.mod ? 'emph' : ''}" data-a="why" data-why="${why(p)}" title="${why(p)}"><div class="topline">${label}</div><strong class="big mono">${p.total}</strong><div class="below">base ${p.base} · ${sg(p.mod)}${extra}</div></div>`;
@@ -88,6 +99,7 @@ function warnings(c, sh) {
   if (sh.points.skill.spent > sh.points.skill.avail) warn.push(`Habilidades: ${sh.points.skill.spent} PH asignados de ${sh.points.skill.avail}.`);
   if (sh.merits.count > sh.merits.max) warn.push(`Méritos: ${sh.merits.count} de ${sh.merits.max} permitidos.`);
   for (const slot of R.SLOTS) if (R.slotUse(c, slot) > R.SLOT_LIMITS[slot]) warn.push(`${slot}: ${R.slotUse(c, slot)} implantes, el máximo es ${R.SLOT_LIMITS[slot]}.`);
+  for (const m of c.merits) if (!m.custom && !catMerit(m.name)) warn.push(`${m.name} ya no está en el catálogo de méritos: quitalo o pedile al DM cómo queda.`);
   const hum = sh.humanity;
   if (hum.psychosis) warn.push(`Cyberpsicosis nivel ${hum.psychosis}: la carga de implantes (${sh.load.implants}) supera la humanidad (${hum.current}) por ${hum.over}.`);
   return warn.map(w => `<div class="hint-bubble warn">${esc(w)}</div>`).join('');
@@ -187,7 +199,7 @@ function combatImplantRow(c, im, x, i) {
   const pills = [status, `<span class="pill">D ${x.dur}T / CD ${x.cdEff}T</span>`, x.trigger && `<span class="pill">auto tras ${esc(x.trigger)}</span>`,
     R.humCost(im) && `<span class="pill cool">−${R.humCost(im)} humanidad por uso</span>`].filter(Boolean).join(' ');
   const button = im.on ? (R.canUndo(c, im) ? `<button class="btn tiny ghost" data-a="undoActivate" data-i="${i}">Deshacer</button>` : '<button class="btn tiny" disabled>Activo</button>')
-    : im.cdLeft ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (−${R.FORCE_COST + R.humCost(im)} humanidad)</button>`
+    : im.cdLeft ? `<button class="btn tiny danger" data-a="activate" data-i="${i}" data-force="1">Forzar (−${R.forceCost(c) + R.humCost(im)} humanidad)</button>`
     : `<button class="btn tiny primary" data-a="activate" data-i="${i}">Activar</button>`;
   return `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div class="pills">${pills}</div></div><div class="buttonish">${button}</div></div>`;
 }
@@ -236,7 +248,7 @@ function implantPreview(c) {
 function itemPreview(c, sh, id) {
   const x = C.items[ui.pick[id]];
   if (!x || ui.pick[id] === '' || ui.pick[id] == null) return '';
-  const body = x.kind === 'weapon' ? weaponKv({...blankWeapon(), skill: 'Puntería', ...x}, c, sh) : kv(Object.entries(x.attrs || {}));
+  const body = x.kind === 'weapon' ? weaponKv(fromCatalog(x), c, sh) : kv(Object.entries(x.attrs || {}));
   return preview(`<div class="eyebrow kicker dim">${esc(x.cat).toUpperCase()}</div><b>${esc(x.name)}</b>${body}${x.notes ? `<div class="help">${esc(x.notes)}</div>` : ''}`);
 }
 function meritPreview(c, sh) {
@@ -307,12 +319,12 @@ const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['efecto', 'Efecto al golpear'], 
   ['marca', 'Marca'], ['price', 'Precio']];
 const blankWeapon = () => ({kind: 'weapon', cat: 'Arma personalizada', name: 'Arma nueva', qty: 1, quick: false, skill: 'Pelea', base: '', dados: '', elem: [],
   crit: 0, ammo: {normal: 0, termica: 0, electrica: 0, quimica: 0}, ...Object.fromEntries(WEAPON_FIELDS.map(([k]) => [k, ''])), notes: ''});
-function weaponCrit(w, c, sh) {
+function weaponAttack(w, c, sh) {
   const i = c.skills.findIndex(s => s.name === w.skill);
   return i < 0 ? null : {skill: c.skills[i].name, total: sh.skills[i].total, crit: sh.skills[i].crit + (Math.floor(+w.crit) || 0) + modCrit(w)};
 }
 const kv = pairs => `<div class="kv">${pairs.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
-const weaponKv = (w, c, sh) => { const r = weaponCrit(w, c, sh);
+const weaponKv = (w, c, sh) => { const r = weaponAttack(w, c, sh);
   return kv([['Daño', damage(w)], ...(r ? [[r.skill, r.total], ['Crítico', `${r.crit}${+w.crit ? ` (${sg(+w.crit)} arma)` : ''}${modCrit(w) ? ` (${sg(modCrit(w))} mejoras)` : ''}`]] : []), ...WEAPON_FIELDS.map(([k, l]) => [l, w[k]])]); };
 const qtyBtns = (i, it) => `<button class="btn tiny" data-a="qty" data-i="${i}" data-v="-1" aria-label="Restar uno">−</button><span class="pill">×${it.qty}</span><button class="btn tiny" data-a="qty" data-i="${i}" data-v="1" aria-label="Sumar uno">+</button>`;
 
@@ -361,12 +373,12 @@ function itemCard(it, i, c, sh) {
 function renderEquipo(c, sh) {
   const itemsIn = g => c.items.map((it, i) => [it, i]).filter(([it]) => groupOf(it) === g);
   const adder = g => { const id = 'add-' + g, cat = C.items.filter(x => groupOf(x) === g), cats = [...new Set(cat.map(x => x.cat))];
-    return `<div class="card"><div class="select-roll"><select id="${id}" aria-label="Agregar del catálogo"><option value="">Agregar del catálogo…</option>${cats.map(k => `<optgroup label="${esc(k.replace(/^(Mejoras|Quickhacks) · /, ''))}">${cat.filter(x => x.cat === k).map(x => opt(id, C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select>
-      <button class="btn primary" data-a="addItem" data-g="${g}">Agregar</button></div>${itemPreview(c, sh, id)}
-      <div class="actions mt-10"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
+    return `<div class="card">${cat.length ? `<div class="select-roll"><select id="${id}" aria-label="Agregar del catálogo"><option value="">Agregar del catálogo…</option>${cats.map(k => `<optgroup label="${esc(k.replace(/^(Mejoras|Quickhacks) · /, ''))}">${cat.filter(x => x.cat === k).map(x => opt(id, C.items.indexOf(x), x.name)).join('')}</optgroup>`).join('')}</select>
+      <button class="btn primary" data-a="addItem" data-g="${g}">Agregar</button></div>${itemPreview(c, sh, id)}` : ''}
+      <div class="actions ${cat.length ? 'mt-10' : ''}"><button class="btn" data-a="addCustom" data-g="${g}">+ ${g === 'weapons' ? 'Arma' : 'Objeto'} personalizado</button></div></div>`; };
   return heading('01', 'Equipo', 'Marcá “Acceso rápido” en lo que quieras tener a mano en Combate.') +
     `<div class="card eddies"><label for="eddies">Eurodólares (€$)</label>${inp('eddies', c.eddies, 'number', 'id="eddies" min="0"')}</div>` +
-    GROUPS.map(([g, title, none]) => fold(g, title, (itemsIn(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + (g === 'other' && !C.items.some(x => groupOf(x) === g) ? `<div class="actions"><button class="btn" data-a="addCustom" data-g="other">+ Objeto personalizado</button></div>` : adder(g)), String(itemsIn(g).length))).join('') +
+    GROUPS.map(([g, title, none]) => fold(g, title, (itemsIn(g).map(([it, i]) => itemCard(it, i, c, sh)).join('') || `<p class="empty">${none}</p>`) + adder(g), String(itemsIn(g).length))).join('') +
     fold('implants', 'Implantes', implantsBody(c, sh), `${sh.load.implants}/${sh.humanity.current}`) +
     fold('gear', 'Equipo y notas', `<div class="card"><div class="field-grid">${R.RD.map(([k, l]) => field('RD equipo · ' + l, `armor.${k}`, c.armor[k], 'number')).join('')}${area(`Otros objetos y notas · carga máx. ${sh.sec.carga.total} kg`, 'inventory', c.inventory)}</div></div>`);
 }
@@ -377,8 +389,9 @@ function combatPreviews(c, sh) {
   const quick = c.items.map((it, i) => [it, i]).filter(([it]) => it.quick).sort(([a], [b]) => order(a) - order(b));
   const inv = quick.map(([it, i]) => it.kind === 'weapon' ? `<div class="mini-item"><b>${esc(it.name)}</b>${weaponKv(it, c, sh)}${ammoBlock(it, i)}</div>`
     : `<div class="mini-item row"><span><b>${esc(it.name)}</b> <span class="muted small">${esc(it.attrs?.Efecto || it.notes || '')}</span></span><span class="actions">${qtyBtns(i, it)}</span></div>`).join('');
+  const estilo = c.skills.findIndex(s => R.norm(s.name) === 'estilo');
   const stats = kv(R.ATTRS.map(([k, l]) => [l, sh.attrs[k].total])) + '<hr>' +
-    kv(c.skills.map((s, i) => [s.name + (s.spec ? ' ★' : ''), `${sh.skills[i].total} · crít. ${sh.skills[i].crit}`])) + '<hr>' +
+    kv(c.skills.map((s, i) => [s.name + (s.spec ? ' ★' : ''), `${sh.skills[i].total} · crít. ${sh.skills[i].crit}${sh.styleBonus && i !== estilo ? ` · con Estilo ${Math.min(sh.skills[estilo]?.total ?? 0, sh.skills[i].total) + sh.styleBonus}` : ''}`])) + '<hr>' +
     kv([...R.DEFENSES.map(([k, l]) => [l, sh.def[k].total]), ['Potencia', sh.sec.potencia.total], ['Rango', sh.sec.rango.total]]) +
     (c.traits.length ? '<hr>' + c.traits.map(t => `<div class="help">+20 ${esc(t.skill)}: ${esc(t.text)}</div>`).join('') : '');
   return fold('quick', 'Acceso rápido', inv || '<p class="empty">Nada marcado. En Equipo, tildá “Acceso rápido” en armas u objetos.</p>', String(quick.length)) + fold('cstats', 'Atributos y habilidades', stats);
@@ -403,11 +416,10 @@ function setPath(path, el) {
   let o = ch();
   for (const p of parts) { o = o?.[p]; if (o == null || typeof o !== 'object') return; }
   if (!(key in o)) return;
-  if (parts[0] === 'implants') ch().implants[+parts[1]].custom = true;
-  o[key] = parts.at(-1) === 'ammo' ? Math.max(0, Math.floor(+el.value) || 0) : el.type === 'checkbox' ? el.checked : el.type === 'number' || typeof o[key] === 'number' ? Math.floor(Number(el.value)) || 0 : el.value;
-  const c = ch();
-  c.level = Math.max(1, c.level);
-  for (const [k] of R.ATTRS) { c.attrs[k].ini = Math.max(0, c.attrs[k].ini); c.attrs[k].lvl = Math.max(0, c.attrs[k].lvl); }
+  // Editar a mano un implante u objeto lo deja fuera de la actualización desde el catálogo (no así cantidad, munición, etc.).
+  if (parts[0] === 'implants' || (parts[0] === 'items' && !ITEM_STATE.includes(parts[2] ?? key))) ch()[parts[0]][+parts[1]].custom = true;
+  const n = Math.floor(Number(el.value)) || 0;
+  o[key] = el.type === 'checkbox' ? el.checked : el.type === 'number' || typeof o[key] === 'number' ? (el.min ? Math.max(+el.min, n) : n) : el.value;
   clampResources();
 }
 function clampResources(c = ch()) {
@@ -415,7 +427,7 @@ function clampResources(c = ch()) {
   c.vitality = lim(c.vitality, sh.sec.vitalidad.total);
   c.strain = lim(c.strain, sh.humanity.max); // humanidad perdida: entre 0 y la máxima
   c.luck = lim(c.luck, sh.sec.suerte.total, hasMerit('Trébol de 4 hojas', c) ? Math.min(5, sh.sec.suerte.total) : 0);
-  c.resolution = lim(c.resolution, sh.sec.resolucion.total, hasMerit('Rendirse, jamás', c) ? Math.min(5, sh.sec.resolucion.total) : 0);
+  c.resolution = lim(c.resolution, sh.sec.resolucion.total, hasMerit('Rendirse, jamás', c) ? Math.min(2, sh.sec.resolucion.total) : 0);
 }
 
 function download(name, obj) {
@@ -444,8 +456,8 @@ const ACTIONS = {
   addItem(el) {
     const id = 'add-' + el.dataset.g, v = $(id).value;
     if (!v) return false;
-    const x = clone(C.items[+v]);
-    ch().items.push(x.kind === 'weapon' ? {...blankWeapon(), skill: 'Puntería', ...x} : {...x, qty: 1, quick: false, notes: ''});
+    const x = C.items[+v];
+    ch().items.push(fromCatalog(x));
     ui.pick[id] = '';
     toast(x.name + ' agregado');
   },
@@ -457,7 +469,6 @@ const ACTIONS = {
   stat(el) { const c = ch(); c.stats[el.dataset.k] = Math.max(0, (+c.stats[el.dataset.k] || 0) + +el.dataset.v); },
   ammo(el) {
     const w = ch().items[+el.dataset.i], t = el.dataset.t, v = +el.dataset.v;
-    w.ammo ||= {};
     w.ammo[t] = Math.max(0, (+w.ammo[t] || 0) + v);
   },
   // Montar: la mejora sale del inventario (una unidad) y queda en el arma; desmontar la devuelve.
@@ -476,7 +487,7 @@ const ACTIONS = {
   },
   delItem(el) { const it = ch().items[+el.dataset.i]; if (!confirm(`¿Quitar ${it.name}?`)) return false; ch().items.splice(+el.dataset.i, 1); ui.editItem = -1; },
   editItem(el) { ui.editItem = ui.editItem === +el.dataset.i ? -1 : +el.dataset.i; },
-  // Calidad de un arma del catálogo: cambia rango, PA y precio.
+  // Calidad de un arma del catálogo: cambia lo que el Excel varía por calidad (daño, rango, puntería, PA, precio…).
   quality(el) { const it = ch().items[+el.dataset.i], v = +el.dataset.v; Object.assign(it, it.variants[v - 1], {quality: v}); },
   qty(el) { const it = ch().items[+el.dataset.i]; it.qty = Math.max(0, (+it.qty || 0) + +el.dataset.v); },
   addElem(el) { ch().items[+el.dataset.i].elem.push({dados: '', tipo: ELEMENTS[0]}); },

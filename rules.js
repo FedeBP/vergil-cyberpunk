@@ -4,6 +4,7 @@
 const F = Math.floor;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const sum = list => (list || []).reduce((t, x) => t + x.v, 0);
+const hasMerit = (ch, name) => ch.merits.some(m => norm(m.name) === norm(name));
 
 const ATTRS = [['fue', 'Fuerza', 'FUE'], ['des', 'Destreza', 'DES'], ['per', 'Percepción', 'PER'],
   ['int', 'Inteligencia', 'INT'], ['det', 'Determinación', 'DET'], ['con', 'Constitución', 'CON']];
@@ -39,6 +40,7 @@ const SLOT_LIMITS = {'Sistema operativo': 1, 'Ojos': 1, 'Corteza frontal': 2, 'S
   'Sistema integumentario': 2, 'Esqueleto': 2, 'Brazos': 2, 'Manos': 2, 'Piernas': 1, 'Otros': Infinity};
 const SLOTS = Object.keys(SLOT_LIMITS);
 const PAIRED = ['Brazos', 'Manos', 'Piernas'];
+const COMBAT_SKILLS = ['pelea', 'punteria'];
 const SINGLE = ['s.a. rostovik rakater']; // dispara cohetes: solo en un brazo
 const TARGETS = {fuerza: 'fue', destreza: 'des', percepcion: 'per', inteligencia: 'int', determinacion: 'det', constitucion: 'con',
   fue: 'fue', des: 'des', per: 'per', int: 'int', det: 'det', con: 'con', 'vitalidad maxima': 'vitalidad',
@@ -48,7 +50,7 @@ const TARGETS = {fuerza: 'fue', destreza: 'des', percepcion: 'per', inteligencia
   'limite de implantes': 'humanidad', humanidad: 'humanidad', ram: 'ram', 'ram regen': 'ramregen', icewall: 'icewall', ice: 'icewall',
   'rd general': 'rd.all', 'rd vs quickhacks': 'rd.hack', 'critico general': 'crit',
   rd: 'rd.normal', 'rd normal': 'rd.normal', 'rd termal': 'rd.termal', 'rd electrica': 'rd.electrica', 'rd quimica': 'rd.quimica', // "+N RD" sin tipo es RD normal
-  'resultado de critico': 'crit', caracteristica: 'pts', 'turno de duracion': 'dur'};
+  'resultado de critico': 'crit', 'margen de estilo': 'estilo', caracteristica: 'pts', 'turno de duracion': 'dur'};
 
 // Lee un texto de efecto ("+4 PA, D 3T, CD 6T, +10 Reflejos") y devuelve modificadores numéricos.
 // Solo cuenta frases exactas "+N Objetivo"; lo condicional ("+10 Puntería con armas SMART") queda como texto.
@@ -71,7 +73,11 @@ function parseEffect(text) {
       if ((m = ph.match(/^cd (\d+)t$/))) { out.cd = +m[1]; continue; }
       if ((m = ph.match(/^ram (\d+)\s*\+\s*int\/10$/))) { out.mods.push({v: +m[1], set: true, target: 'ram', int10: true, when: null}); continue; }
       m = ph.match(/^([+-])?\s*(\d+)\s+(?:a (?:los |las |la )?)?(.+?)(?: al usar (.+))?$/);
-      if (m) { prev = {v: (m[1] === '-' ? -1 : 1) * m[2], set: !m[1], target: m[3], when: m[4] || null}; out.mods.push(prev); }
+      if (!m) continue;
+      prev = {v: (m[1] === '-' ? -1 : 1) * m[2], set: !m[1], target: m[3], when: m[4] || null};
+      // "crítico en combate" (Afilado) es el crítico de las habilidades de combate.
+      if (prev.target === 'critico en combate') out.mods.push(...COMBAT_SKILLS.map(sk => ({...prev, target: 'critico ' + sk})));
+      else out.mods.push(prev);
     }
   }
   return out;
@@ -142,8 +148,12 @@ function compute(ch) {
   };
   const def = Object.fromEntries(DEFENSES.map(([k, , , fn]) => [k, part(fn, k)]));
   const sec = Object.fromEntries(SECONDARY.map(([k, , , fn]) => [k, part(fn, k)]));
+  if (hasMerit(ch, 'fuerza de voluntad')) { // duplica la Resolución máxima
+    const r = sec.resolucion, v = r.total;
+    r.mod += v; r.total += v; r.src.push({v, src: 'Fuerza de voluntad (×2)'});
+  }
   const rd = Object.fromEntries(RD.map(([k]) => [k, part(() => +ch.armor[k] || 0, 'rd.' + k, mods['rd.all'])]));
-  const professional = ch.merits.some(m => norm(m.name) === 'el profesional'); // duplica el crítico
+  const professional = hasMerit(ch, 'el profesional'); // duplica el crítico
   const skills = ch.skills.map(s => {
     const p = part(a => (a[s.a] + a[s.b]) / 5 + 10, 'skill:' + norm(s.name));
     const own = (F(+s.mod) || 0) * (s.spec ? 2 : 1);
@@ -161,6 +171,8 @@ function compute(ch) {
   const lost = +ch.strain || 0, current = Math.max(0, sec.humanidad.total - lost), over = load.implants - current;
   return {
     raw, attrs, def, sec, rd, skills, imps, cdr,
+    // Usar Estilo en lugar de otra habilidad: se tira con la menor de las dos más este bono (Viviendo al límite).
+    styleBonus: sum(mods.estilo),
     points: {
       ini: {avail: INITIAL_POINTS, spent: ATTRS.reduce((t, [k]) => t + (+ch.attrs[k].ini || 0), 0)},
       attr: {avail: LEVEL_POINTS * (ch.level - 1) + sum(mods.pts), spent: ATTRS.reduce((t, [k]) => t + (+ch.attrs[k].lvl || 0), 0)},
@@ -188,14 +200,14 @@ function unmetReqs(req, ch, sh) {
   }).map(s => s.trim());
 }
 
-// Activar en enfriamiento ("forzar") se puede, a cambio de perder 5 de humanidad.
-const FORCE_COST = 5;
+// Activar en enfriamiento ("forzar") se puede, a cambio de perder 5 de humanidad (3 con CHOOH2).
+const forceCost = ch => hasMerit(ch, 'chooh2') ? 3 : 5;
 // Implantes experimentales (ej. Chimera, "-3 Humanidad") cuestan humanidad en cada activación.
 const humCost = im => +(String(im.desc || '').match(/-(\d+)\s*humanidad/i)?.[1] || 0);
 function activate(ch, i, force = false) {
   const im = ch.implants[i], x = compute(ch).imps[i];
   if (!x.dur || im.on > 0 || (im.cdLeft > 0 && !force)) return false;
-  const cost = humCost(im) + (im.cdLeft > 0 ? FORCE_COST : 0);
+  const cost = humCost(im) + (im.cdLeft > 0 ? forceCost(ch) : 0);
   im.undo = {round: ch.round, cdLeft: im.cdLeft, cost}; // para deshacer una activación accidental en el mismo turno
   ch.strain = (+ch.strain || 0) + cost; im.cdLeft = 0;
   im.on = x.dur;
@@ -208,7 +220,7 @@ const canUndo = (ch, im) => im.on > 0 && im.undo?.round === ch.round;
 function undoActivate(ch, i) {
   const im = ch.implants[i];
   if (!canUndo(ch, im)) return false;
-  ch.strain = Math.max(0, (+ch.strain || 0) - (im.undo.cost ?? (im.undo.cdLeft > 0 ? FORCE_COST : 0)));
+  ch.strain = Math.max(0, (+ch.strain || 0) - (im.undo.cost || 0));
   im.on = 0; im.cdLeft = im.undo.cdLeft; im.undo = null;
   return true;
 }
@@ -286,5 +298,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, canUndo, undoActivate, FORCE_COST, humCost, nextTurn, groupOf, modCrit, damage, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, forceCost, hasMerit, humCost, nextTurn, groupOf, modCrit, damage, blankCharacter, normalize};
 })();

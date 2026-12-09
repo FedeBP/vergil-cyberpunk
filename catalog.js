@@ -2188,14 +2188,14 @@ null
 "name": "Ambidiestro",
 "req": "DES 50",
 "max": 1,
-"desc": "-10 Penalizador con la mano torpe"
+"desc": "Reduce el penalizador con la mano torpe a -10"
 },
 {
 "lvl": 1,
 "name": "Regenerador",
 "req": "CON 50",
 "max": 1,
-"desc": "+2 Velocidad de curación"
+"desc": "+3 Velocidad de curación"
 },
 {
 "lvl": 1,
@@ -2306,7 +2306,7 @@ null
 "lvl": 2,
 "name": "Hecho diferente",
 "req": "-",
-"max": 2,
+"max": 1,
 "desc": "+20 Humanidad"
 },
 {
@@ -2363,7 +2363,7 @@ null
 "name": "Médico de combate",
 "req": "Pericia: Medicina 60",
 "max": 1,
-"desc": "Mitad de PA para curar en combate."
+"desc": "Mitad de PA para sanar en combate. Duplica los puntos de vida curados y el sangrado usando primeros auxilios"
 },
 {
 "lvl": 4,
@@ -2457,6 +2457,13 @@ null
 "desc": "Agrega un nuevo efecto a los medicamentos y drogas (ver tabla de medicamentos y drogas)"
 },
 {
+"lvl": 5,
+"name": "CHOOH2",
+"req": "DET 60",
+"max": 1,
+"desc": "Reduce en 2 el gasto de humanidad para reducir el enfriamiento de implantes"
+},
+{
 "lvl": 6,
 "name": "Cuidadoso",
 "req": "-",
@@ -2524,7 +2531,7 @@ null
 "name": "Cirujano de combate",
 "req": "Pericia: Medicina 70",
 "max": 1,
-"desc": "Permite realizar cirugías complejas en combate"
+"desc": "Permite sanar heridas críticas en combate"
 },
 {
 "lvl": 7,
@@ -2629,7 +2636,7 @@ null
 "name": "Rendirse, jamás",
 "req": "DET 80",
 "max": 1,
-"desc": "La resolución no puede bajar de 5"
+"desc": "La resolución no puede bajar de 2"
 },
 {
 "lvl": 9,
@@ -4618,251 +4625,659 @@ null
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas pequeñas",
 "name": "Navaja",
 "skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
+"tipo": "Armas pequeñas",
+"notes": "DES 2.",
+"base": "POT+1",
 "dados": "D4",
-"elem": [],
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "54",
+"quality": 1,
+"variants": [
+{
+"base": "POT+1",
+"dados": "D4",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "54"
+},
+{
+"base": "POT+1",
+"dados": "D6",
 "crit": 5,
-"efecto": "+5 crítico, -5 RD",
+"efecto": "+5 crítico, -15 RD",
 "pa": "4",
-"notes": "DES 1."
+"price": "270"
+},
+{
+"base": "POT+1",
+"dados": "D8",
+"crit": 5,
+"efecto": "+5 crítico, -25 RD",
+"pa": "3",
+"price": "1350"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas pequeñas",
 "name": "Cuchillo",
 "skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
+"tipo": "Armas pequeñas",
+"notes": "DES 2.",
+"base": "POT+1",
+"dados": "D6",
+"crit": 0,
+"efecto": "-5 RD",
+"pa": "5",
+"price": "68",
+"quality": 1,
+"variants": [
+{
+"base": "POT+1",
+"dados": "D6",
+"crit": 0,
+"efecto": "-5 RD",
+"pa": "5",
+"price": "68"
+},
+{
+"base": "POT+1",
 "dados": "D8",
-"elem": [],
 "crit": 5,
-"efecto": "+5 crítico, -5 RD",
+"efecto": "+5 crítico, -10 RD",
 "pa": "4",
-"notes": "DES 1."
+"price": "340"
+},
+{
+"base": "POT+1",
+"dados": "D10",
+"crit": 5,
+"efecto": "+5 crítico, -20 RD",
+"pa": "3",
+"price": "1700"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Cuchillo De Combate",
+"cat": "Cuerpo a cuerpo · Armas pequeñas",
+"name": "Tanto",
 "skill": "Pelea",
-"tipo": "COR/PER",
+"tipo": "Armas pequeñas",
+"notes": "DES 2.",
+"base": "POT+2",
+"dados": "D6",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "98",
+"quality": 1,
+"variants": [
+{
+"base": "POT+2",
+"dados": "D6",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "98"
+},
+{
+"base": "POT+2",
+"dados": "D8",
+"crit": 5,
+"efecto": "+5 crítico, -15 RD",
+"pa": "4",
+"price": "490"
+},
+{
 "base": "POT+2",
 "dados": "D10",
-"elem": [],
 "crit": 5,
-"efecto": "+5 crítico, -10 RD",
-"pa": "4",
-"notes": "DES 1. Cuchillo con guarda protectora, contrafilo acerrado, filo y durabilidad excepcional."
+"efecto": "+5 crítico, -25 RD",
+"pa": "3",
+"price": "2450"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas pequeñas",
+"name": "Cuchillo De Combate",
+"skill": "Pelea",
+"tipo": "Armas pequeñas",
+"notes": "DES 2.",
+"base": "POT+2",
+"dados": "D8",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "115",
+"quality": 1,
+"variants": [
+{
+"base": "POT+2",
+"dados": "D8",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "115"
+},
+{
+"base": "POT+2",
+"dados": "D10",
+"crit": 5,
+"efecto": "+5 crítico, -15 RD",
+"pa": "4",
+"price": "575"
+},
+{
+"base": "POT+2",
+"dados": "D12",
+"crit": 5,
+"efecto": "+5 crítico, -25 RD",
+"pa": "3",
+"price": "2875"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Armas medianas",
 "name": "Machete",
 "skill": "Pelea",
-"tipo": "COR",
+"tipo": "Armas medianas",
+"notes": "DES 3.",
 "base": "POT+5",
-"dados": "D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -10 RD",
-"pa": "5",
-"notes": "DES 2."
+"dados": "D10",
+"crit": 0,
+"efecto": "-15 RD",
+"pa": "6",
+"price": "87",
+"quality": 1,
+"variants": [
+{
+"base": "POT+5",
+"dados": "D10",
+"crit": 0,
+"efecto": "-15 RD",
+"pa": "6",
+"price": "87"
 },
 {
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Replica De Katana",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
+"base": "POT+5",
 "dados": "2D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -10 RD",
+"crit": 0,
+"efecto": "-20 RD",
 "pa": "5",
-"notes": "DES 3."
+"price": "435"
 },
 {
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Katana",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
-"dados": "3D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -15 RD",
-"pa": "5",
-"notes": "DES 3."
-},
-{
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Ikazuchi",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
-"dados": "D6",
-"elem": [
-{
-"dados": "2D6",
-"tipo": "Eléctrico"
+"base": "POT+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-30 RD",
+"pa": "4",
+"price": "2175"
 }
-],
-"crit": 5,
-"efecto": "+5 crítico, -10 RD",
-"pa": "5",
-"notes": "DES 3. Katana que posee un pequeño generador en el mango que electrifica el filo de la misma."
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Inazuma",
+"cat": "Cuerpo a cuerpo · Armas medianas",
+"name": "Wakisashi",
 "skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT(x2)",
-"dados": "3D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5(10) crítico, -15(30) RD",
-"pa": "5",
-"notes": "DES 2. Katana que guarda en su funda un dispositivo que permite realizar desenfundados extremadamente rápidos, agregando esa velocidad a la potencia del corte"
+"tipo": "Armas medianas",
+"notes": "DES 3.",
+"base": "POT+5",
+"dados": "D10",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "6",
+"price": "347",
+"quality": 1,
+"variants": [
+{
+"base": "POT+5",
+"dados": "D10",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "6",
+"price": "347"
 },
 {
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Zangetsu",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
-"dados": "3D6",
-"elem": [],
-"crit": 10,
-"efecto": "+10 crítico, -30 RD",
-"pa": "5",
-"notes": "DES 3. Katana con hoja compuesta de múltiples fragmentos de hoja extremadamente afilada pero frágil, en caso de romperse una se puede reponer con un control ubicado en el mango."
-},
-{
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Kazeshini",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT(15)",
-"dados": "3D6",
-"elem": [],
-"crit": 5,
-"efecto": "+5 crítico, -10 RD, -10 REF",
-"pa": "5",
-"notes": "DES 3. Katana con hoja compuesta de múltiples fragmentos de hoja unidos por filamentos resistentes que se separan con un control ubicado en el mango aumentando su rango, funciona como el implante Monowire, solo que con menos rango y control."
-},
-{
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Bushikatagi",
-"skill": "Pelea",
-"tipo": "COR/PER",
-"base": "POT",
-"dados": "3D6",
-"elem": [],
+"base": "POT+5",
+"dados": "2D6",
 "crit": 5,
 "efecto": "+5 crítico, -15 RD",
 "pa": "5",
-"notes": "DES 3. Katana que despliega la mitad de su filo hacia abajo convirtiendosé en una espada doble"
+"price": "1735"
+},
+{
+"base": "POT+5",
+"dados": "2D8",
+"crit": 5,
+"efecto": "+5 crítico, -25 RD",
+"pa": "4",
+"price": "8675"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas medianas",
 "name": "Bastón Plegable",
 "skill": "Pelea",
-"tipo": "CON",
-"base": "POT(15)",
-"dados": "D6",
-"elem": [],
+"tipo": "Armas medianas",
+"notes": "DES 2.",
+"base": "POT+2",
+"dados": "D8",
 "crit": 0,
-"efecto": "-10 FOR",
+"efecto": "Impacto 2",
+"pa": "6",
+"price": "124",
+"quality": 1,
+"variants": [
+{
+"base": "POT+2",
+"dados": "D8",
+"crit": 0,
+"efecto": "Impacto 2",
+"pa": "6",
+"price": "124"
+},
+{
+"base": "POT+2",
+"dados": "D10",
+"crit": 0,
+"efecto": "-10 FOR, Impacto 2",
+"pa": "5",
+"price": "620"
+},
+{
+"base": "POT+2",
+"dados": "D12",
+"crit": 0,
+"efecto": "-20 FOR, Impacto 2",
 "pa": "4",
-"notes": "DES 2."
+"price": "3100"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas medianas",
 "name": "Tonfa",
 "skill": "Pelea",
-"tipo": "CON",
-"base": "POT(12)",
-"dados": "2D6",
-"elem": [],
+"tipo": "Armas medianas",
+"notes": "DES 3.",
+"base": "POT+2",
+"dados": "D10",
 "crit": 0,
-"efecto": "-15 FOR",
+"efecto": "Impacto 2",
+"pa": "6",
+"price": "157",
+"quality": 1,
+"variants": [
+{
+"base": "POT+2",
+"dados": "D10",
+"crit": 0,
+"efecto": "Impacto 2",
+"pa": "6",
+"price": "157"
+},
+{
+"base": "POT+2",
+"dados": "2D6",
+"crit": 0,
+"efecto": "-15 FOR, Impacto 2",
+"pa": "5",
+"price": "785"
+},
+{
+"base": "POT+2",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-25 FOR, Impacto 2",
 "pa": "4",
-"notes": "DES 2."
+"price": "3925"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas medianas",
+"name": "Katana",
+"skill": "Pelea",
+"tipo": "Armas medianas",
+"notes": "DES 4.",
+"base": "POT+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-15 RD",
+"pa": "7",
+"price": "878",
+"quality": 1,
+"variants": [
+{
+"base": "POT+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-15 RD",
+"pa": "7",
+"price": "878"
+},
+{
+"base": "POT+5",
+"dados": "3D6",
+"crit": 5,
+"efecto": "+5 crítico, -20 RD",
+"pa": "6",
+"price": "4390"
+},
+{
+"base": "POT+5",
+"dados": "3D8",
+"crit": 5,
+"efecto": "+5 crítico, -30 RD",
+"pa": "5",
+"price": "21950"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Armas grandes",
+"name": "Katana (2 Manos)",
+"skill": "Pelea",
+"tipo": "Armas grandes",
+"notes": "DES 4.",
+"base": "POTx1.5+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-25 RD",
+"pa": "8",
+"price": "878",
+"quality": 1,
+"variants": [
+{
+"base": "POTx1.5+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-25 RD",
+"pa": "8",
+"price": "878"
+},
+{
+"base": "POTx1.5+5",
+"dados": "3D6",
+"crit": 5,
+"efecto": "+5 crítico, -30 RD",
+"pa": "7",
+"price": "4390"
+},
+{
+"base": "POTx1.5+5",
+"dados": "3D8",
+"crit": 5,
+"efecto": "+5 crítico, -40 RD",
+"pa": "6",
+"price": "21950"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Armas grandes",
 "name": "Bat",
 "skill": "Pelea",
-"tipo": "CON",
-"base": "POT+5",
+"tipo": "Armas grandes",
+"notes": "DES 4.",
+"base": "POTx1.5+5",
 "dados": "2D6",
-"elem": [],
 "crit": 0,
-"efecto": "-20 FOR",
-"pa": "5",
-"notes": "DES 2."
+"efecto": "-10 FOR, Impacto 2",
+"pa": "8",
+"price": "278",
+"quality": 1,
+"variants": [
+{
+"base": "POTx1.5+5",
+"dados": "2D6",
+"crit": 0,
+"efecto": "-10 FOR, Impacto 2",
+"pa": "8",
+"price": "278"
 },
 {
-"kind": "weapon",
-"cat": "Cuerpo a cuerpo",
-"name": "Bastón Eléctrico",
-"skill": "Pelea",
-"tipo": "CON/ELE",
-"base": "POT(10)",
-"dados": "D6",
-"elem": [
+"base": "POTx1.5+5",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-20 FOR, Impacto 2",
+"pa": "7",
+"price": "1390"
+},
 {
-"dados": "2D6",
-"tipo": "Eléctrico"
+"base": "POTx1.5+5",
+"dados": "3D6",
+"crit": 0,
+"efecto": "-30 FOR, Impacto 2",
+"pa": "6",
+"price": "6950"
 }
-],
-"crit": 0,
-"efecto": "-10 FOR",
-"pa": "4",
-"notes": "DES 2."
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Armas grandes",
+"name": "Mandoble",
+"skill": "Pelea",
+"tipo": "Armas grandes",
+"notes": "DES 5.",
+"base": "POTx2+7",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-25 RD, Impacto 3",
+"pa": "8",
+"price": "1241",
+"quality": 1,
+"variants": [
+{
+"base": "POTx2+7",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-25 RD, Impacto 3",
+"pa": "8",
+"price": "1241"
+},
+{
+"base": "POTx2+7",
+"dados": "2D10",
+"crit": 5,
+"efecto": "+5 crítico, -30 RD, Impacto 3",
+"pa": "7",
+"price": "6205"
+},
+{
+"base": "POTx2+7",
+"dados": "2D12",
+"crit": 5,
+"efecto": "+5 crítico, -40 RD, Impacto 3",
+"pa": "6",
+"price": "31025"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Armas grandes",
+"name": "Hacha Grande",
+"skill": "Pelea",
+"tipo": "Armas grandes",
+"notes": "DES 5.",
+"base": "POTx2+7",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-30 FOR y RD, Impacto 4",
+"pa": "8",
+"price": "823",
+"quality": 1,
+"variants": [
+{
+"base": "POTx2+7",
+"dados": "2D8",
+"crit": 0,
+"efecto": "-30 FOR y RD, Impacto 4",
+"pa": "8",
+"price": "823"
+},
+{
+"base": "POTx2+7",
+"dados": "2D10",
+"crit": 0,
+"efecto": "-40 FOR y RD, Impacto 4",
+"pa": "7",
+"price": "4115"
+},
+{
+"base": "POTx2+7",
+"dados": "2D12",
+"crit": 0,
+"efecto": "-50 FOR y RD, Impacto 4",
+"pa": "6",
+"price": "20575"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Armas grandes",
+"name": "Almadena",
+"skill": "Pelea",
+"tipo": "Armas grandes",
+"notes": "DES 5.",
+"base": "POTx2+7",
+"dados": "2D10",
+"crit": 0,
+"efecto": "-40 FOR, Impacto 5",
+"pa": "9",
+"price": "912",
+"quality": 1,
+"variants": [
+{
+"base": "POTx2+7",
+"dados": "2D10",
+"crit": 0,
+"efecto": "-40 FOR, Impacto 5",
+"pa": "9",
+"price": "912"
+},
+{
+"base": "POTx2+7",
+"dados": "2D12",
+"crit": 0,
+"efecto": "-50 FOR, Impacto 5",
+"pa": "8",
+"price": "4560"
+},
+{
+"base": "POTx2+7",
+"dados": "3D10",
+"crit": 0,
+"efecto": "-60 FOR, Impacto 5",
+"pa": "7",
+"price": "22800"
+}
+]
+},
+{
+"kind": "weapon",
+"cat": "Cuerpo a cuerpo · Desarmado",
 "name": "Nudillera",
 "skill": "Pelea",
-"tipo": "CON",
-"base": "+2",
-"dados": "",
-"elem": [],
+"tipo": "Desarmado",
+"notes": "DES 3.",
+"base": "+1",
+"dados": "D4",
 "crit": 0,
-"efecto": "-10 FOR",
+"efecto": "Impacto 1",
+"pa": "5",
+"price": "52",
+"quality": 1,
+"variants": [
+{
+"base": "+1",
+"dados": "D4",
+"crit": 0,
+"efecto": "Impacto 1",
+"pa": "5",
+"price": "52"
+},
+{
+"base": "+1",
+"dados": "D6",
+"crit": 0,
+"efecto": "-10 FOR, Impacto 1",
 "pa": "4",
-"notes": "DES 1."
+"price": "260"
+},
+{
+"base": "+1",
+"dados": "D8",
+"crit": 0,
+"efecto": "-20 FOR, Impacto 1",
+"pa": "4",
+"price": "1300"
+}
+]
 },
 {
 "kind": "weapon",
-"cat": "Cuerpo a cuerpo",
+"cat": "Cuerpo a cuerpo · Desarmado",
 "name": "Puño Daga",
 "skill": "Pelea",
-"tipo": "CON/PER",
-"base": "+2",
-"dados": "",
-"elem": [],
+"tipo": "Desarmado",
+"notes": "DES 3.",
+"base": "+1",
+"dados": "D4",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "69",
+"quality": 1,
+"variants": [
+{
+"base": "+1",
+"dados": "D4",
+"crit": 0,
+"efecto": "-10 RD",
+"pa": "5",
+"price": "69"
+},
+{
+"base": "+1",
+"dados": "D6",
 "crit": 5,
-"efecto": "+5 crítico, -5 RD",
+"efecto": "+5 crítico, -15 RD",
 "pa": "4",
-"notes": "DES 1."
+"price": "345"
+},
+{
+"base": "+1",
+"dados": "D8",
+"crit": 5,
+"efecto": "+5 crítico, -25 RD",
+"pa": "4",
+"price": "1725"
+}
+]
 },
 {
 "kind": "item",

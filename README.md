@@ -19,7 +19,8 @@ Reglas automáticas:
 - Humanidad: CON/2 + DET + NV×2 + méritos. Se pierde al forzar implantes, con implantes experimentales o situaciones extremas, y se recupera (−5/−1/+1/+5 en Combate).
 - Carga de implantes: el costo de los implantes al tier instalado (no depende de la humanidad). Implantes iguales en ambos brazos/manos/piernas cuentan una vez.
 - Cyberpsicosis cuando la carga supera la humanidad actual: por 1–10 nivel 1, 11–20 nivel 2, 21 o más nivel 3.
-- Los méritos e implantes del catálogo se actualizan solos cuando cambia el Excel, salvo los editados a mano.
+- Los méritos, implantes, armas y objetos del catálogo se actualizan solos cuando cambia el Excel (se conserva cantidad, calidad, munición, mejoras y acceso rápido), salvo los editados a mano. Un mérito que ya no está en el Excel se avisa.
+- Méritos con reglas propias: El profesional (crítico ×2), Fuerza de voluntad (Resolución ×2), Afilado (+5 crítico en Pelea y Puntería), Viviendo al límite (+20 al usar Estilo en lugar de otra habilidad: se toma la menor de las dos), CHOOH2 (forzar cuesta 3), Tocado por la fortuna, Trébol de 4 hojas y Rendirse, jamás.
 - Redondeo hacia abajo en todo, salvo cooldowns (hacia arriba). Todo se guarda en el dispositivo; exportá el JSON como respaldo.
 
 ## Fórmulas

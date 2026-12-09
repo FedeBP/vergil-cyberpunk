@@ -69,7 +69,7 @@ def implants(wb):
             typ = str(b['type'] or '').strip().capitalize()
             out.append({'v': 2, **({'unique': True} if b['unique'] else {}), 'name': title(b['name']), 'slot': 'Otros' if typ == 'Otros' else slot, 'minTier': k + 1,
                         'costs': [c or 0 for c in b['costs']], 'prices': b['prices'], 'tiers': b['tiers'],
-                        'desc': ' '.join(filter(None, [typ if so and typ != 'Otros' else ''] + b['desc'])).replace('Overclock: ', 'Overclock: ')})
+                        'desc': ' '.join(filter(None, [typ if so and typ != 'Otros' else ''] + b['desc']))})
     return out
 
 
@@ -93,17 +93,12 @@ def clean(v):
     return '' if v is None or str(v).strip() in ('-', '?') else str(v).strip()
 
 
-def melee(row):
-    """Fila de cuerpo a cuerpo: nombre, tipo, DES, daño ('POT+D6(+2D6 ELE)'), -, efecto, PA, descripción."""
-    name, typ, des, dmg, _, eff, pa, desc = (clean(v) for v in row[:8])
-    elem = [{'dados': m.upper(), 'tipo': 'Eléctrico'} for m in re.findall(r'\(\+(\w+) ELE\)', dmg)]
-    dmg = re.sub(r'\(\+\w+ ELE\)', '', dmg).strip()
-    m = re.match(r'(.+)\+(\d*d\d+)$', dmg, re.I)  # 'POT(8)+D6' -> base 'POT(8)', dados 'D6'
-    c = re.search(r'\+(\d+)(?:\(\d+\))? cr[ií]tico', eff)
-    return {'kind': 'weapon', 'cat': 'Cuerpo a cuerpo', 'name': title(name), 'skill': 'Pelea', 'tipo': typ,
-            'base': m.group(1) if m else dmg, 'dados': m.group(2).upper() if m else '', 'elem': elem,
-            'crit': int(c.group(1)) if c else 0, 'efecto': eff, 'pa': pa,
-            'notes': ' '.join(filter(None, [f'DES {des}.' if des else '', desc]))}
+def melee_quality(dmg, eff, pa, price):
+    """Una calidad de arma cuerpo a cuerpo: 'POTx1.5+5+2D8' -> base 'POTx1.5+5' y dados '2D8'; '+5 crítico' del efecto."""
+    m = re.match(r'(.*?)\+(\d*d\d+)$', dmg, re.I)
+    c = re.search(r'\+(\d+) cr[ií]tico', eff, re.I)
+    return {'base': m.group(1) if m else dmg, 'dados': m.group(2).upper() if m else '', 'crit': int(c.group(1)) if c else 0,
+            'efecto': eff, 'pa': pa, 'price': price}
 
 
 def items(wb):
@@ -126,11 +121,20 @@ def items(wb):
         w['base'], w['dados'] = split_damage(w.pop('dano'))
         out.append({'kind': 'weapon', 'cat': cat, 'name': str(row[1]).strip(), 'tipo': typ, **w, **variant,
                     'quality': 1, 'variants': [variant]})
-    ws = wb['Armas Cuerpo a Cuerpo']
+    # Cuerpo a cuerpo: categoría (solo en la primera fila del grupo), nombre, DES, daño, efecto, PA y precio;
+    # 3 filas seguidas por arma (calidades) que cambian daño, efecto, PA y precio.
+    ws, cat = wb['Armas Cuerpo a Cuerpo'], None
     for r in range(2, ws.max_row + 1):
-        row = [ws.cell(r, c).value for c in range(1, 9)]
-        if row[0] and row[3]:
-            out.append(melee(row))
+        group, name, des, dmg, eff, pa, price = (clean(ws.cell(r, c).value) for c in range(1, 8))
+        cat = 'Cuerpo a cuerpo · ' + group.capitalize() if group else cat
+        if not (name and dmg):
+            continue
+        variant = melee_quality(dmg, eff, pa, price)
+        if out and out[-1]['name'] == title(name) and out[-1]['cat'] == cat:
+            out[-1]['variants'].append(variant)
+            continue
+        out.append({'kind': 'weapon', 'cat': cat, 'name': title(name), 'skill': 'Pelea', 'tipo': cat.split(' · ')[1],
+                    'notes': f'DES {des}.' if des else '', **variant, 'quality': 1, 'variants': [variant]})
     ws = wb['Consumibles']
     for r in range(2, ws.max_row + 1):
         price, name, app, dur, desc, side = (ws.cell(r, c).value for c in range(1, 7))

@@ -87,8 +87,19 @@ assert.strictEqual(CATALOG.merits.length, new Set(CATALOG.merits.map(m => m.name
 const chimera = CATALOG.implants.find(i => i.name === 'Arasaka Chimera');
 assert.deepStrictEqual([chimera.unique, chimera.costs[0], R.implantInfo({...chimera, tier: 1}).dur], [true, 34, 2], 'implante único (tier U), activable');
 assert.deepStrictEqual(R.parseEffect('+20 Pelea, Puntería, Tecnología').mods.map(m => [m.v, m.target]), [[20, 'pelea'], [20, 'punteria'], [20, 'tecnologia']], 'un número para varios objetivos');
-const ika = CATALOG.items.find(i => i.name === 'Ikazuchi');
-assert.deepStrictEqual([ika.base, ika.dados, ika.elem, ika.crit], ['POT', 'D6', [{dados: '2D6', tipo: 'Eléctrico'}], 5], 'cuerpo a cuerpo con daño eléctrico');
+const katana = CATALOG.items.find(i => i.name === 'Katana (2 Manos)');
+assert.deepStrictEqual([katana.cat, katana.skill, katana.variants.length, katana.variants[2].base, katana.variants[2].dados, katana.variants[2].crit, katana.variants[2].pa],
+  ['Cuerpo a cuerpo · Armas grandes', 'Pelea', 3, 'POTx1.5+5', '3D8', 5, '6'], 'cuerpo a cuerpo: 3 calidades con daño, crítico y PA propios');
+
+// Méritos con reglas propias del Excel.
+const withMerit = (name, c = R.blankCharacter()) => { c.merits.push({...CATALOG.merits.find(m => m.name === name), ranks: 1}); return c; };
+const det60 = () => { const c = R.blankCharacter(); c.attrs.det.ini = 60; return c; };
+assert.deepStrictEqual([R.compute(det60()).sec.resolucion.total, R.compute(withMerit('Fuerza de voluntad', det60())).sec.resolucion.total], [6, 12], 'Fuerza de voluntad duplica la Resolución');
+const af = R.compute(withMerit('Afilado')), base0 = R.compute(R.blankCharacter());
+const critOf = (sh, n) => sh.skills[R.blankCharacter().skills.findIndex(s => s.name === n)].crit;
+assert.deepStrictEqual(['Pelea', 'Puntería', 'Tecnología'].map(n => critOf(af, n) - critOf(base0, n)), [5, 5, 0], 'Afilado: +5 crítico solo en habilidades de combate');
+assert.deepStrictEqual([base0.styleBonus, R.compute(withMerit('Viviendo al límite')).styleBonus], [0, 20], 'Viviendo al límite: +20 al usar Estilo');
+assert.deepStrictEqual([R.forceCost(R.blankCharacter()), R.forceCost(withMerit('CHOOH2'))], [5, 3], 'CHOOH2: forzar cuesta 2 menos de humanidad');
 assert.ok(!CATALOG.items.some(i => i.name === 'Sistema Operativo'), 'la tabla de Overclock no es un quickhack');
 assert.deepStrictEqual(R.normalize({...R.blankCharacter(), items: undefined}).items, [], 'fichas viejas reciben inventario vacío');
 const cc = R.blankCharacter(); cc.implants.push({...JSON.parse(JSON.stringify(chimera)), tier: 1, on: 0, cdLeft: 0});
