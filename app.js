@@ -26,7 +26,7 @@ function refreshMerits(c) { c.merits = c.merits.map(m => (!m.custom && catMerit(
 function refreshImplants(c) {
   c.implants = c.implants.map(im => {
     const cat = !im.custom && C.implants.find(x => x.name === im.name && x.slot === im.slot);
-    return cat ? {...clone(cat), tier: Math.min(im.tier, cat.unique ? 1 : 3), on: im.on, cdLeft: im.cdLeft, undo: im.undo} : im;
+    return cat ? {...clone(cat), tier: Math.min(im.tier, cat.unique ? 1 : 3), on: im.on, cdLeft: im.cdLeft, undo: im.undo, oc: im.oc} : im;
   });
   return c;
 }
@@ -197,6 +197,7 @@ const initiativeTile = (c, sh) => `<div class="tile emph"><div class="topline">I
 
 // Un implante activable: estado, duración/enfriamiento y el botón que corresponde (activar, forzar, deshacer).
 function combatImplantRow(c, im, x, i) {
+  if (R.isOverclock(im)) return overclockRow(c, im, i);
   const status = im.on ? `<span class="pill on">ACTIVO · ${im.on}T</span>` : im.cdLeft ? `<span class="pill cool">CD · ${im.cdLeft}T</span>` : '<span class="pill ready">LISTO</span>';
   const pills = [status, `<span class="pill">D ${x.dur}T / CD ${x.cdEff}T</span>`, x.trigger && `<span class="pill">auto tras ${esc(x.trigger)}</span>`,
     R.humCost(im) && `<span class="pill cool">−${R.humCost(im)} humanidad por uso</span>`].filter(Boolean).join(' ');
@@ -206,8 +207,17 @@ function combatImplantRow(c, im, x, i) {
   return `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div class="pills">${pills}</div></div><div class="buttonish">${button}</div></div>`;
 }
 
+// Cyberdeck: el Overclock se prende y apaga a mano; mientras está activo cuesta humanidad cada turno.
+function overclockRow(c, im, i) {
+  const status = im.oc ? '<span class="pill on">OVERCLOCK ACTIVO</span>' : '<span class="pill ready">LISTO</span>';
+  const button = !im.oc ? `<button class="btn tiny primary" data-a="overclock" data-i="${i}">Activar Overclock</button>`
+    : `<button class="btn tiny ${im.oc === c.round ? 'ghost' : ''}" data-a="overclock" data-i="${i}">${im.oc === c.round ? 'Deshacer' : 'Desactivar'}</button>`;
+  return `<div class="combat-implant"><div><div class="title">${esc(im.name)}</div><div class="pills">${status} <span class="pill">−1 PA Tecnología</span> <span class="pill cool">−${R.OVERCLOCK_COST} humanidad por turno</span></div>
+    <div class="help">${esc(im.desc.replace(/^Cyberdeck Overclock:\s*/i, ''))}</div></div><div class="buttonish">${button}</div></div>`;
+}
+
 function renderCombat(c, sh) {
-  const active = sortedImplants(c).map(([im, i]) => [im, sh.imps[i], i]).filter(([, x]) => x.dur);
+  const active = sortedImplants(c).map(([im, i]) => [im, sh.imps[i], i]).filter(([im, x]) => x.dur || R.isOverclock(im));
   const luckCost = v => hasMerit('Tocado por la fortuna') ? Math.ceil(v / 2) : v; // el mérito reduce a la mitad lo que cuesta la suerte
   const fail = luckCost(5), fumble = luckCost(10), hum = sh.humanity;
   return warnings(c, sh) +
@@ -216,7 +226,7 @@ function renderCombat(c, sh) {
     `<div class="grid four">${paTile(c, sh)}${tile('Reflejos', sh.def.reflejos)}${tile('Evasión', sh.def.evasion)}${initiativeTile(c, sh)}</div>` +
     combatPreviews(c, sh) +
     heading('01', 'Implantes activables', sh.cdr ? `Reducción de cooldown: ${sh.cdr}%` : '') +
-    `<div class="card">${active.map(([im, x, i]) => combatImplantRow(c, im, x, i)).join('') || '<p class="empty">Ningún implante tiene duración (D) y enfriamiento (CD).</p>'}</div>` +
+    `<div class="card">${active.map(([im, x, i]) => combatImplantRow(c, im, x, i)).join('') || '<p class="empty">Ningún implante tiene duración (D) y enfriamiento (CD) ni Overclock.</p>'}</div>` +
     heading('02', 'Recursos') + `<div class="grid two">
       ${counterCard(c, 'vitality', 'Vitalidad', sh.sec.vitalidad.total, [[-10], [-1], [1], [10]], `Curación ${sh.sec.curacion.total} por turno`)}
       ${counterCard(c, 'luck', 'Suerte', sh.sec.suerte.total, [[-fail, `Retirar fallo −${fail}`], [-fumble, `Retirar pifia −${fumble}`], [1], [5]], 'Se regenera aceptando pifias')}
@@ -457,7 +467,8 @@ const ACTIONS = {
   addTrait() { ch().traits.push({text: '', skill: ch().skills[0]?.name || ''}); },
   delTrait(el) { ch().traits.splice(+el.dataset.i, 1); },
   nextTurn() { R.nextTurn(ch()); },
-  resetCombat() { if (!confirm('¿Reiniciar turno, efectos activos y cooldowns?')) return false; ch().round = 1; ch().paUsed = 0; ch().initRoll = 0; ch().implants.forEach(i => { i.on = 0; i.cdLeft = 0; }); },
+  resetCombat() { if (!confirm('¿Reiniciar turno, efectos activos y cooldowns?')) return false; ch().round = 1; ch().paUsed = 0; ch().initRoll = 0; ch().implants.forEach(i => { i.on = 0; i.cdLeft = 0; i.oc = 0; }); },
+  overclock(el) { const c = ch(), on = !c.implants[+el.dataset.i].oc; R.toggleOverclock(c, +el.dataset.i); toast(on ? `Overclock activo: −${R.OVERCLOCK_COST} de humanidad` : 'Overclock desactivado'); },
   undoActivate(el) { if (R.undoActivate(ch(), +el.dataset.i)) toast('Activación deshecha'); },
   activate(el) { const c = ch(), was = +c.strain || 0; if (R.activate(c, +el.dataset.i, !!el.dataset.force) && c.strain > was) toast(`−${c.strain - was} de humanidad`); },
   pa(el) { const c = ch(); c.paUsed = +el.dataset.v ? Math.max(0, Math.min(R.compute(c).sec.pa.total, c.paUsed + +el.dataset.v)) : 0; },

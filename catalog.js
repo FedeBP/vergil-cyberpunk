@@ -418,7 +418,7 @@ null
 "+2 ICE",
 "-1 PA Tecnología"
 ],
-"desc": "Cyberdeck Overclock: Mientras OVERLOCK esté activado, los Quickhacks de subterfugio afectan a todos los enemigos en un radio de 10m."
+"desc": "Cyberdeck Overclock: Mientras Overclock esté activado, los Quickhacks de subterfugio afectan a todos los enemigos en un radio de 10m."
 },
 {
 "v": 2,
@@ -462,7 +462,7 @@ null
 "+30% Daño de quickhacks",
 "+7 Crítico Tecnología"
 ],
-"desc": "Cyberdeck Overclock: Mientras OVERLOCK esté activado, los Quickhacks de daño por tiempo hacen el daño de forma instantanea."
+"desc": "Cyberdeck Overclock: Mientras Overclock esté activado, los Quickhacks de daño por tiempo hacen el daño de forma instantanea."
 },
 {
 "v": 2,

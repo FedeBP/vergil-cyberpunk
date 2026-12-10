@@ -69,7 +69,7 @@ def implants(wb):
             typ = str(b['type'] or '').strip().capitalize()
             out.append({'v': 2, **({'unique': True} if b['unique'] else {}), 'name': title(b['name']), 'slot': 'Otros' if typ == 'Otros' else slot, 'minTier': k + 1,
                         'costs': [c or 0 for c in b['costs']], 'prices': b['prices'], 'tiers': b['tiers'],
-                        'desc': ' '.join(filter(None, [typ if so and typ != 'Otros' else ''] + b['desc']))})
+                        'desc': ' '.join(filter(None, [typ if so and typ != 'Otros' else ''] + b['desc'])).replace('OVERLOCK', 'Overclock')})
     return out
 
 

@@ -117,6 +117,7 @@ function compute(ch) {
     const x = implantInfo(im);
     if (best[pairOf(im, k)] !== k) return x;
     cdr += x.cdr; loadPct += x.loadPct;
+    if (im.oc) add('cost.tecnologia', -1, im.name + ' (Overclock)');
     for (const m of x.mods) {
       const t = resolveTarget(m.target, ch.skills);
       if (!t) continue;
@@ -237,8 +238,22 @@ function undoActivate(ch, i) {
 }
 
 // Avanza un turno: baja cooldowns, termina efectos (que pasan a cooldown) y dispara "Se activa al terminar X".
+// Overclock de un cyberdeck: se prende y apaga a mano. Activo da −1 PA Tecnología y cuesta 3 de humanidad por turno
+// (al activarlo y en cada turno nuevo). Apagarlo en el mismo turno en que se prendió devuelve esos 3.
+const OVERCLOCK_COST = 3;
+const isOverclock = im => /cyberdeck overclock/i.test(im.desc || '');
+function toggleOverclock(ch, i) {
+  const im = ch.implants[i];
+  if (!isOverclock(im)) return false;
+  if (!im.oc) { im.oc = ch.round; ch.strain = (+ch.strain || 0) + OVERCLOCK_COST; return true; }
+  if (im.oc === ch.round) ch.strain = Math.max(0, (+ch.strain || 0) - OVERCLOCK_COST);
+  im.oc = 0;
+  return true;
+}
+
 function nextTurn(ch) {
   const sh = compute(ch), ended = [];
+  for (const im of ch.implants) if (im.oc) ch.strain = (+ch.strain || 0) + OVERCLOCK_COST;
   ch.implants.forEach((im, i) => {
     if (im.on > 0) {
       if (--im.on === 0) { im.cdLeft = sh.imps[i].cdEff || 0; ended.push(norm(im.name)); }
@@ -325,11 +340,11 @@ function normalize(ch) {
   }
   // Implantes del sistema anterior (6 tiers) se quitan: cada jugador reinstala desde el catálogo nuevo.
   out.implants = out.implants.filter(im => im.v === 2);
-  out.implants.forEach(im => { im.on = num(im.on); im.cdLeft = num(im.cdLeft); im.tiers = Array.from({length: 3}, (_, i) => im.tiers?.[i] ?? null);
+  out.implants.forEach(im => { im.on = num(im.on); im.cdLeft = num(im.cdLeft); im.oc = num(im.oc); im.tiers = Array.from({length: 3}, (_, i) => im.tiers?.[i] ?? null);
     im.costs = Array.from({length: 3}, (_, i) => num(im.costs?.[i])); im.tier = Math.min(3, Math.max(im.minTier || 1, +im.tier || 1)); });
   return out;
 }
 
 globalThis.Rules = {norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, canUndo, undoActivate, forceCost, hasMerit, humCost, nextTurn, weaponCosts, hackCosts, groupOf, modCrit, damage, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, isOverclock, toggleOverclock, OVERCLOCK_COST, forceCost, hasMerit, humCost, nextTurn, weaponCosts, hackCosts, groupOf, modCrit, damage, blankCharacter, normalize};
 })();

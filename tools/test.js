@@ -140,4 +140,14 @@ assert.strictEqual(R.weaponCosts({skill: 'Pelea', pa: '1'}, R.compute(imp(fresh(
 const ph1 = blank50(); const ph0 = R.compute(ph1).sec.ph.total; imp(ph1, 'Ram Upgrade', 1);
 ph1.implants[0].tiers = ['+20 Inteligencia', null, null];
 assert.deepStrictEqual([R.compute(ph1).attrs.int.total, R.compute(ph1).sec.ph.total], [70, ph0], 'PH × NV ignora la INT modificada');
+// Overclock de cyberdeck: −1 PA Tecnología activo; 3 de humanidad al activarlo y en cada turno; deshacer en el mismo turno.
+const oc = imp(blank50(), 'Arasaka Shadow', 1); oc.round = 1;
+assert.ok(R.toggleOverclock(oc, 0) && oc.strain === 3 && R.compute(oc).costs.tecnologia.v === -1, 'Overclock: activa, −3 humanidad, −1 PA Tecnología');
+R.nextTurn(oc); R.nextTurn(oc);
+assert.strictEqual(oc.strain, 9, 'Overclock: −3 por cada turno activo');
+R.toggleOverclock(oc, 0); R.nextTurn(oc);
+assert.deepStrictEqual([oc.strain, R.compute(oc).costs.tecnologia.v], [9, 0], 'apagado no cuesta ni descuenta');
+R.toggleOverclock(oc, 0); R.toggleOverclock(oc, 0);
+assert.strictEqual(oc.strain, 9, 'apagar en el mismo turno devuelve los 3');
+assert.ok(!R.isOverclock(CATALOG.implants.find(i => i.name === 'Arasaka Chimera')) && !CATALOG.implants.some(i => /OVERLOCK/.test(i.desc)), 'Chimera no es cyberdeck; typo OVERLOCK corregido');
 console.log('OK');
