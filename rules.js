@@ -25,7 +25,8 @@ const SECONDARY = [
   ['curacion', 'Vel. de curación', 'CON/10−3', a => a.con / 10 - 3],
   ['resolucion', 'Resolución', 'DET/10', a => a.det / 10],
   ['suerte', 'Suerte', '50', () => 50],
-  ['ph', 'PH × NV', 'INT/5+5', a => a.int / 5 + 5],
+  // Solo la INT base (inicial + por nivel): implantes y méritos que suben INT no cambian los PH.
+  ['ph', 'PH × NV', 'INT base/5+5', (a, ch) => ((+ch.attrs.int.ini || 0) + (+ch.attrs.int.lvl || 0)) / 5 + 5],
   ['carga', 'Carga máx. (kg)', '(FUE+CON)/2+20', a => (a.fue + a.con) / 2 + 20],
   ['humanidad', 'Humanidad', 'CON/2+DET+NV×2', (a, ch) => a.con / 2 + a.det + 2 * ch.level],
   ['ram', 'RAM', 'Sistema operativo', () => 0],
@@ -294,7 +295,7 @@ function hackCosts(attrs, sh) {
 function blankCharacter() {
   return {v: 3, name: 'Nuevo personaje', player: '', role: '', roleDesc: '', level: 1, exp: 0,
     age: '', height: '', weight: '', profession: '', appearance: '', look: '',
-    attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 50, lvl: 0}])),
+    attrs: Object.fromEntries(ATTRS.map(([k]) => [k, {ini: 0, lvl: 0}])), // el jugador reparte los 320 puntos
     skills: DEFAULT_SKILLS.map(([name, a, b]) => ({name, a, b, mod: 0, spec: false, custom: false})),
     traits: [], merits: [], implants: [], strain: 0, armor: {normal: 0, termal: 0, electrica: 0, quimica: 0, hack: 0},
     items: [], eddies: 0, stats: {vehiculo: 0, equipamiento: 0, economia: 0, cyberware: 0, contactos: 0}, paUsed: 0, initRoll: 0, vitality: 0, luck: 50, resolution: 0, round: 1, inventory: '', roleDetails: '', notes: ''};
