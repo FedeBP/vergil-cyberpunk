@@ -9,7 +9,7 @@ let sh = R.compute(ch);
 assert.strictEqual(ch.implants.length, 0, 'los implantes del sistema viejo (6 tiers) se quitan');
 assert.strictEqual(sh.attrs.per.total, 40);
 const exp = {Investigación: [28, 28, 2], Pericia: [32, 32, 3], Conocimiento: [30, 40, 4], Social: [35, 45, 4],
-  Atletismo: [32, 50, 5], Sigilo: [30, 38, 3], Pelea: [32, 100, 10], Puntería: [30, 80, 8], Tecnología: [32, 32, 3], Estilo: [40, 90, 9]};
+  Atletismo: [32, 50, 5], Sigilo: [30, 38, 3], Pelea: [32, 100, 10], Puntería: [30, 80, 8], Tecnología: [28, 28, 2], Estilo: [40, 90, 9]};
 for (const [n, [base, total, crit]] of Object.entries(exp)) assert.deepStrictEqual([skill(n).base, skill(n).total, skill(n).crit], [base, total, crit], n);
 assert.ok(!ch.skills.some(x => x.name === 'Informática'), 'Tecnología reemplaza a Informática');
 assert.deepStrictEqual([sh.def.evasion.total, sh.def.reflejos.total, sh.def.fortaleza.total, sh.def.voluntad.total], [20, 30, 30, 35]);
@@ -150,4 +150,8 @@ assert.deepStrictEqual([oc.strain, R.compute(oc).costs.tecnologia.v], [9, 0], 'a
 R.toggleOverclock(oc, 0); R.toggleOverclock(oc, 0);
 assert.strictEqual(oc.strain, 9, 'apagar en el mismo turno devuelve los 3');
 assert.ok(!R.isOverclock(CATALOG.implants.find(i => i.name === 'Arasaka Chimera')) && !CATALOG.implants.some(i => /OVERLOCK/.test(i.desc)), 'Chimera no es cyberdeck; typo OVERLOCK corregido');
+// Tecnología = (INT+PER)/5+10; una ficha guardada con otra fórmula se corrige al cargar.
+const tec = blank50(); tec.skills.find(s => s.name === 'Tecnología').b = 'des'; Object.assign(tec.attrs, {per: {ini: 80, lvl: 0}, des: {ini: 10, lvl: 0}});
+const tn = R.normalize(tec), ti = tn.skills.findIndex(s => s.name === 'Tecnología');
+assert.deepStrictEqual([tn.skills[ti].a, tn.skills[ti].b, R.compute(tn).skills[ti].base], ['int', 'per', 36], 'Tecnología (INT+PER)/5+10');
 console.log('OK');

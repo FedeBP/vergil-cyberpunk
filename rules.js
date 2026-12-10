@@ -10,7 +10,7 @@ const ATTRS = [['fue', 'Fuerza', 'FUE'], ['des', 'Destreza', 'DES'], ['per', 'Pe
   ['int', 'Inteligencia', 'INT'], ['det', 'Determinación', 'DET'], ['con', 'Constitución', 'CON']];
 const DEFAULT_SKILLS = [['Investigación', 'per', 'int'], ['Pericia', 'des', 'int'], ['Conocimiento', 'int', 'int'],
   ['Social', 'det', 'int'], ['Atletismo', 'con', 'des'], ['Sigilo', 'des', 'per'], ['Pelea', 'fue', 'des'],
-  ['Puntería', 'des', 'per'], ['Tecnología', 'int', 'des'], ['Estilo', 'det', 'det']];
+  ['Puntería', 'des', 'per'], ['Tecnología', 'int', 'per'], ['Estilo', 'det', 'det']];
 const DEFENSES = [
   ['evasion', 'Evasión', '(DES+PER)/10', a => (a.des + a.per) / 10],
   ['reflejos', 'Reflejos', '(DES+PER)/5+10', a => (a.des + a.per) / 5 + 10],
