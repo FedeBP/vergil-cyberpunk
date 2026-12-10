@@ -31,7 +31,7 @@ assert.deepStrictEqual([sh.load.implants, sh.humanity.current, sh.humanity.psych
 const psy = lost => { const c2 = {...ch, strain: lost}; return R.compute(c2).humanity; };
 assert.deepStrictEqual([87, 88, 97, 98, 108, 200].map(l => psy(l).psychosis), [0, 1, 1, 2, 3, 3], 'niveles de cyberpsicosis');
 assert.deepStrictEqual([psy(88).over, psy(200).current], [1, 0], 'la humanidad no baja de 0');
-assert.deepStrictEqual([s('ram'), s('ramregen')], [10, 1], 'RAM 5+INT/10');
+assert.deepStrictEqual([s('ram'), s('ramregen')], [10, 2], 'RAM 5+INT/10; RAM Regen base 1 + implante');
 const ker = ch.implants.findIndex(i => i.name === 'Kerenzikov');
 assert.deepStrictEqual([sh.imps[ker].dur, sh.imps[ker].cdEff, sh.cdr], [1, 3, 50], 'Newton T3 −10−15−25 = −50%: CD 6 → 3');
 assert.deepStrictEqual([s('pa'), skill('Puntería').crit], [11, 8], 'Kerenzikov inactivo no suma');
@@ -115,4 +115,22 @@ assert.deepStrictEqual(['Kanetsugu', 'RC-7 Babaroga', 'RC-7 Strigoi', 'TSX Tocor
 assert.strictEqual(R.modCrit({mods: [item('Kanetsugu'), item('XC-10 Cetus')]}), 10, 'las mejoras se suman');
 assert.strictEqual(R.damage({base: '18/30', dados: '3d6/d6', elem: [{dados: '2d6', tipo: 'Eléctrico'}]}), '18+3d6 / 30+d6 + 2d6 eléctrico', 'daño por modo + elemental');
 assert.strictEqual(R.damage({base: '', dados: ''}), '—');
+// Costos de acciones: implantes y méritos cambian el PA de armas y quickhacks.
+const fresh = () => R.blankCharacter();
+const imp = (c, name, tier) => { c.implants.push({...JSON.parse(JSON.stringify(CATALOG.implants.find(i => i.name === name))), tier, on: 0, cdLeft: 0}); return c; };
+const f1 = fresh(); Object.assign(f1.attrs, {det: {ini: 60, lvl: 0}, int: {ini: 40, lvl: 0}, fue: {ini: 90, lvl: 0}, con: {ini: 70, lvl: 0}});
+const sf = R.compute(f1);
+assert.deepStrictEqual([sf.def.voluntad.base, sf.sec.curacion.base, sf.sec.ramregen.total], [30, 4, 1], 'Voluntad (DET+INT)/5+10, Curación CON/10−3, RAM Regen 1');
+const chim = R.compute(imp(fresh(), 'Arasaka Chimera', 1));
+assert.deepStrictEqual(['pelea', 'punteria', 'tecnologia'].map(k => chim.costs[k].v), [0, 0, 0], 'el −1 PA del Chimera vale solo activo');
+const tac = imp(fresh(), 'Tacticool Hands', 3), shT = R.compute(tac);
+assert.deepStrictEqual([shT.costs.recarga.v, shT.costs.punteria.v], [-1, -1], 'Tacticool Hands: −1 PA recarga y −1 PA Puntería');
+assert.deepStrictEqual(R.weaponCosts({skill: 'Puntería', pa: 'R7x3/R7x3 (L4x2T)', rec: '4'}, shT), {pa: 'R6x3/R6x3 (L4x2T)', rec: '3', desenfundar: ''}, 'PA de ráfaga y recarga ajustados; la ráfaga x3 no cambia');
+const lock = R.compute(imp(fresh(), 'Enlace Inteligente', 3));
+assert.strictEqual(R.weaponCosts({skill: 'Puntería', pa: 'A4/A4(L4x2T)'}, lock).pa, 'A4/A4(L2x3T)', 'Enlace Inteligente: Lock −2 PA y +1 turno');
+const shadow = R.compute(imp(fresh(), 'Arasaka Shadow', 3));
+assert.deepStrictEqual(R.hackCosts({PA: '4', RAM: '3', 'Duración': '3T'}, shadow), {PA: '3', RAM: '3', 'Duración': '5T'}, 'quickhack: −1 PA Tecnología y +2 turnos');
+const rt = withMerit('Siempre listo', withMerit('Recarga táctica'));
+assert.deepStrictEqual(R.weaponCosts({skill: 'Pelea', pa: '7', rec: '5', desenfundar: '4'}, R.compute(rt)), {pa: '7', rec: '2', desenfundar: '2'}, 'Recarga táctica (mitad) y Siempre listo (−2 desenvainar)');
+assert.strictEqual(R.weaponCosts({skill: 'Pelea', pa: '1'}, R.compute(imp(fresh(), 'Microrotores', 3))).pa, '1', 'ningún costo baja de 1 PA');
 console.log('OK');

@@ -58,7 +58,9 @@ function toast(msg, ms = 2600) { const el = $('toast'); el.textContent = msg; el
 
 // ---------- Helpers de vista ----------
 const LABELS = Object.fromEntries([...R.ATTRS.map(a => [a[0], a[1]]), ...R.DEFENSES.map(d => [d[0], d[1]]),
-  ...R.SECONDARY.map(s => [s[0], s[1]]), ...R.RD.map(r => ['rd.' + r[0], 'RD ' + r[1]]), ['rd.all', 'RD general'], ['crit', 'Crítico'], ['pts', 'Puntos de característica'], ['estilo', 'al usar Estilo']]);
+  ...R.SECONDARY.map(s => [s[0], s[1]]), ...R.RD.map(r => ['rd.' + r[0], 'RD ' + r[1]]), ['rd.all', 'RD general'], ['crit', 'Crítico'], ['pts', 'Puntos de característica'], ['estilo', 'al usar Estilo'],
+  ['cost.pelea', 'PA Pelea'], ['cost.punteria', 'PA Puntería'], ['cost.tecnologia', 'PA Tecnología'], ['cost.recarga', 'PA Recarga'], ['cost.lock', 'PA Lock'],
+  ['cost.cargatech', 'PA Carga Tech'], ['cost.lockturns', 'turnos de Lock'], ['cost.hackdur', 'turnos de quickhacks'], ['cost.hackram', 'RAM de quickhacks']]);
 const heading = (num, title, sub = '') => `<div class="heading"><div><div class="section-number">${num} // NIGHT CITY</div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 const why = p => esc(p.src.map(s => `${s.src} ${sg(s.v)}`).join('\n'));
 const tile = (label, p, extra = '') => `<div class="tile ${p.mod ? 'emph' : ''}" data-a="why" data-why="${why(p)}" title="${why(p)}"><div class="topline">${label}</div><strong class="big mono">${p.total}</strong><div class="below">base ${p.base} · ${sg(p.mod)}${extra}</div></div>`;
@@ -72,7 +74,7 @@ const autoChips = (texts, c) => {
   const mods = texts.flatMap(t => R.parseEffect(t).mods);
   return mods.filter((m, i) => !m.set || !mods.slice(i + 1).some(o => o.set && o.target === m.target)).map(m => {
     const label = labelFor(m.target, c);
-    return label && m.v > 0 && `${m.set ? m.v + (m.int10 ? '+INT/10' : '') : sg(m.v)} ${label}${m.when ? ' (con ' + m.when + ')' : ''}`;
+    return label && (m.v > 0 || R.TARGETS[m.target]?.startsWith('cost.')) && `${m.set ? m.v + (m.int10 ? '+INT/10' : '') : sg(m.v)} ${label}${m.when ? ' (con ' + m.when + ')' : ''}`;
   }).filter(Boolean);
 };
 function labelFor(raw, c) {
@@ -248,7 +250,7 @@ function implantPreview(c) {
 function itemPreview(c, sh, id) {
   const x = C.items[ui.pick[id]];
   if (!x || ui.pick[id] === '' || ui.pick[id] == null) return '';
-  const body = x.kind === 'weapon' ? weaponKv(fromCatalog(x), c, sh) : kv(Object.entries(x.attrs || {}));
+  const body = x.kind === 'weapon' ? weaponKv(fromCatalog(x), c, sh) : itemKv(x, sh);
   return preview(`<div class="eyebrow kicker dim">${esc(x.cat).toUpperCase()}</div><b>${esc(x.name)}</b>${body}${x.notes ? `<div class="help">${esc(x.notes)}</div>` : ''}`);
 }
 function meritPreview(c, sh) {
@@ -314,7 +316,7 @@ function renderPerfil(c, sh) {
 
 // ---------- Inventario ----------
 const ELEMENTS = ['Eléctrico', 'Térmico', 'Químico'];
-const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['desenfundar', 'PA desenfundar'], ['efecto', 'Efecto al golpear'], ['precision', 'Mod. puntería'], ['rango', 'Rango'],
+const WEAPON_FIELDS = [['pa', 'PA por golpe'], ['desenfundar', 'PA desenvainar'], // la clave guardada sigue siendo "desenfundar" ['efecto', 'Efecto al golpear'], ['precision', 'Mod. puntería'], ['rango', 'Rango'],
   ['cap', 'Capacidad'], ['modo', 'Modo'], ['tipo', 'Tipo'], ['calibre', 'Calibre'], ['rec', 'Rec.'], ['req', 'Req. FUE'], ['especial', 'Especial'],
   ['marca', 'Marca'], ['price', 'Precio']];
 const blankWeapon = () => ({kind: 'weapon', cat: 'Arma personalizada', name: 'Arma nueva', qty: 1, quick: false, skill: 'Pelea', base: '', dados: '', elem: [],
@@ -325,7 +327,11 @@ function weaponAttack(w, c, sh) {
 }
 const kv = pairs => `<div class="kv">${pairs.filter(([, v]) => v !== '' && v != null).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
 const weaponKv = (w, c, sh) => { const r = weaponAttack(w, c, sh);
-  return kv([['Daño', damage(w)], ...(r ? [[r.skill, r.total], ['Crítico', `${r.crit}${+w.crit ? ` (${sg(+w.crit)} arma)` : ''}${modCrit(w) ? ` (${sg(modCrit(w))} mejoras)` : ''}`]] : []), ...WEAPON_FIELDS.map(([k, l]) => [l, w[k]])]); };
+  const cost = R.weaponCosts(w, sh), shown = k => k in cost && cost[k] !== String(w[k] ?? '') ? `${cost[k]} (base ${w[k]})` : w[k];
+  return kv([['Daño', damage(w)], ...(r ? [[r.skill, r.total], ['Crítico', `${r.crit}${+w.crit ? ` (${sg(+w.crit)} arma)` : ''}${modCrit(w) ? ` (${sg(modCrit(w))} mejoras)` : ''}`]] : []), ...WEAPON_FIELDS.map(([k, l]) => [l, shown(k)])]); };
+// Quickhack: PA, RAM y duración con los costos de implantes y méritos; el valor del Excel queda entre paréntesis.
+const itemKv = (it, sh) => { const a = it.attrs || {}, x = groupOf(it) === 'hacks' ? R.hackCosts(a, sh) : a;
+  return kv(Object.entries(x).map(([k, v]) => [k, v !== a[k] ? `${v} (base ${a[k]})` : v])); };
 const qtyBtns = (i, it) => `<button class="btn tiny" data-a="qty" data-i="${i}" data-v="-1" aria-label="Restar uno">−</button><span class="pill">×${it.qty}</span><button class="btn tiny" data-a="qty" data-i="${i}" data-v="1" aria-label="Sumar uno">+</button>`;
 
 // Grupos del inventario; cada uno con su propia lista del catálogo.
@@ -357,7 +363,7 @@ function itemCard(it, i, c, sh) {
     <div class="actions">${qtyBtns(i, it)}<button class="btn tiny" data-a="editItem" data-i="${i}">${edit ? 'Listo' : 'Editar'}</button><button class="btn tiny danger" data-a="delItem" data-i="${i}">Quitar</button></div></div>
     <div class="row-tools"><label class="check-inline"><input type="checkbox" data-f="items.${i}.quick" ${it.quick ? 'checked' : ''}> Acceso rápido</label>
     ${it.variants?.length > 1 ? `<span class="muted small">Calidad</span><span class="tier-wrap flush">${it.variants.map((_, k) => `<button class="tier-dot ${k + 1 === it.quality ? 'selected' : ''}" data-a="quality" data-i="${i}" data-v="${k + 1}" aria-label="Calidad ${k + 1}">${k + 1}</button>`).join('')}</span>` : ''}</div>`;
-  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) + ammoBlock(it, i) + modsBlock(it, i, c) : kv(Object.entries(it.attrs || {}))}${it.notes ? `<div class="help mt-8">${esc(it.notes)}</div>` : ''}</div>`;
+  if (!edit) return `<div class="implant">${head}${w ? weaponKv(it, c, sh) + ammoBlock(it, i) + modsBlock(it, i, c) : itemKv(it, sh)}${it.notes ? `<div class="help mt-8">${esc(it.notes)}</div>` : ''}</div>`;
   const f = (label, k, type = 'text', more = '') => field(label, `items.${i}.${k}`, it[k], type, more);
   const body = w ? `${f('Nombre', 'name')}<div class="field"><label>Habilidad</label><select data-f="items.${i}.skill">${c.skills.map(s => `<option ${s.name === it.skill ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
       ${f('Daño base', 'base', 'text', 'placeholder="Ej: 12 (o 18/30 si tiene dos modos)"')}${f('Dados de daño', 'dados', 'text', 'placeholder="Ej: 3d6"')}
@@ -386,9 +392,12 @@ function renderEquipo(c, sh) {
 // Combate: solo lo marcado como acceso rápido, más un resumen de atributos y habilidades.
 function combatPreviews(c, sh) {
   const order = it => GROUPS.findIndex(([g]) => g === groupOf(it)); // armas, consumibles, accesorios, quickhacks, otros
+  // Quickhacks: PA, RAM y duración ya con los costos aplicados, antes del efecto.
+  const quickInfo = it => { const h = groupOf(it) === 'hacks' && R.hackCosts(it.attrs || {}, sh);
+    return [h && `PA ${h.PA} · RAM ${h.RAM}${h['Duración'] ? ' · ' + h['Duración'] : ''}`, it.attrs?.Efecto || it.notes].filter(Boolean).join(' — '); };
   const quick = c.items.map((it, i) => [it, i]).filter(([it]) => it.quick).sort(([a], [b]) => order(a) - order(b));
   const inv = quick.map(([it, i]) => it.kind === 'weapon' ? `<div class="mini-item"><b>${esc(it.name)}</b>${weaponKv(it, c, sh)}${ammoBlock(it, i)}</div>`
-    : `<div class="mini-item row"><span><b>${esc(it.name)}</b> <span class="muted small">${esc(it.attrs?.Efecto || it.notes || '')}</span></span><span class="actions">${qtyBtns(i, it)}</span></div>`).join('');
+    : `<div class="mini-item row"><span><b>${esc(it.name)}</b> <span class="muted small">${esc(quickInfo(it))}</span></span><span class="actions">${qtyBtns(i, it)}</span></div>`).join('');
   const estilo = c.skills.findIndex(s => R.norm(s.name) === 'estilo');
   const stats = kv(R.ATTRS.map(([k, l]) => [l, sh.attrs[k].total])) + '<hr>' +
     kv(c.skills.map((s, i) => [s.name + (s.spec ? ' ★' : ''), `${sh.skills[i].total} · crít. ${sh.skills[i].crit}${sh.styleBonus && i !== estilo ? ` · con Estilo ${Math.min(sh.skills[estilo]?.total ?? 0, sh.skills[i].total) + sh.styleBonus}` : ''}`])) + '<hr>' +

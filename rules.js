@@ -15,21 +15,21 @@ const DEFENSES = [
   ['evasion', 'Evasión', '(DES+PER)/10', a => (a.des + a.per) / 10],
   ['reflejos', 'Reflejos', '(DES+PER)/5+10', a => (a.des + a.per) / 5 + 10],
   ['fortaleza', 'Fortaleza', '(CON+FUE)/5+10', a => (a.con + a.fue) / 5 + 10],
-  ['voluntad', 'Voluntad', '(DET+FUE)/5+10', a => (a.det + a.fue) / 5 + 10]];
+  ['voluntad', 'Voluntad', '(DET+INT)/5+10', a => (a.det + a.int) / 5 + 10]];
 const SECONDARY = [
   ['pa', 'Puntos de acción', 'DES/10+5', a => a.des / 10 + 5],
   ['vitalidad', 'Vitalidad', 'CON/2+DET/5+30', a => a.con / 2 + a.det / 5 + 30],
   ['potencia', 'Potencia', 'FUE/5−5', a => a.fue / 5 - 5],
   ['rango', 'Rango', 'PER/2', a => a.per / 2],
   ['iniciativa', 'Iniciativa', '(DES+PER)/10', a => (a.des + a.per) / 10],
-  ['curacion', 'Vel. de curación', 'CON/20', a => a.con / 20],
+  ['curacion', 'Vel. de curación', 'CON/10−3', a => a.con / 10 - 3],
   ['resolucion', 'Resolución', 'DET/10', a => a.det / 10],
   ['suerte', 'Suerte', '50', () => 50],
   ['ph', 'PH × NV', 'INT/5+5', a => a.int / 5 + 5],
   ['carga', 'Carga máx. (kg)', '(FUE+CON)/2+20', a => (a.fue + a.con) / 2 + 20],
   ['humanidad', 'Humanidad', 'CON/2+DET+NV×2', (a, ch) => a.con / 2 + a.det + 2 * ch.level],
   ['ram', 'RAM', 'Sistema operativo', () => 0],
-  ['ramregen', 'RAM Regen', 'Implantes', () => 0],
+  ['ramregen', 'RAM Regen', '1 + implantes', () => 1],
   ['icewall', 'ICE', 'Implantes', () => 0]];
 const INITIAL_POINTS = 320, LEVEL_POINTS = 5; // características: al crear el personaje y por cada nivel subido
 // Las claves guardadas en las fichas no se renombran (termal, vitality, luck, strain…) para no romper fichas existentes.
@@ -50,7 +50,11 @@ const TARGETS = {fuerza: 'fue', destreza: 'des', percepcion: 'per', inteligencia
   'limite de implantes': 'humanidad', humanidad: 'humanidad', ram: 'ram', 'ram regen': 'ramregen', icewall: 'icewall', ice: 'icewall',
   'rd general': 'rd.all', 'rd vs quickhacks': 'rd.hack', 'critico general': 'crit',
   rd: 'rd.normal', 'rd normal': 'rd.normal', 'rd termal': 'rd.termal', 'rd electrica': 'rd.electrica', 'rd quimica': 'rd.quimica', // "+N RD" sin tipo es RD normal
-  'resultado de critico': 'crit', 'margen de estilo': 'estilo', caracteristica: 'pts', 'turno de duracion': 'dur'};
+  'resultado de critico': 'crit', 'margen de estilo': 'estilo', caracteristica: 'pts', 'turno de duracion': 'dur',
+  // Costos de acciones ("-1 PA Pelea", "+1 Turno Lock"): se aplican a armas y quickhacks; aquí el signo negativo es propio.
+  'pa pelea': 'cost.pelea', 'pa punteria': 'cost.punteria', 'pa tecnologia': 'cost.tecnologia', 'pa recarga': 'cost.recarga',
+  'pa lock': 'cost.lock', 'pa carga tech': 'cost.cargatech', 'turno lock': 'cost.lockturns', 'turnos lock': 'cost.lockturns',
+  'duracion de quickhacks': 'cost.hackdur', 'ram quickhacks': 'cost.hackram'};
 
 // Lee un texto de efecto ("+4 PA, D 3T, CD 6T, +10 Reflejos") y devuelve modificadores numéricos.
 // Solo cuenta frases exactas "+N Objetivo"; lo condicional ("+10 Puntería con armas SMART") queda como texto.
@@ -67,7 +71,8 @@ function parseEffect(text) {
     let prev = null; // "+20 Pelea, Puntería, Tecnología": el número vale para cada objetivo de la lista
     for (let ph of s.split(/,| y /)) {
       ph = ph.trim();
-      if (prev && /^[a-z ]+$/.test(ph)) { out.mods.push({...prev, target: ph}); continue; }
+      // "-1 PA Pelea, Puntería": el resto de la lista hereda el "PA" del primero.
+      if (prev && /^[a-z ]+$/.test(ph)) { out.mods.push({...prev, target: prev.target.startsWith('pa ') ? 'pa ' + ph : ph}); continue; }
       prev = null;
       if ((m = ph.match(/^d (\d+)t$/))) { out.dur = +m[1]; continue; }
       if ((m = ph.match(/^cd (\d+)t$/))) { out.cd = +m[1]; continue; }
@@ -117,7 +122,8 @@ function compute(ch) {
       if (t === 'dur') { if (m.when) durBonus[norm(m.when)] = (durBonus[norm(m.when)] || 0) + m.v; continue; }
       // Un número sin signo solo fija RAM/Icewall del sistema operativo ("5 PA" en armas es el coste del ataque).
       if (m.set) { if (['ram', 'icewall'].includes(t) && (!sets[t] || m.v > sets[t].v)) sets[t] = {v: m.v, int10: m.int10, src: im.name}; continue; }
-      if (m.v < 0) continue; // en implantes los negativos son para el enemigo ("-15 RD" perforación, "-20 Reflejos" del objetivo)
+      // En implantes los negativos son para el enemigo ("-15 RD" perforación), salvo los costos propios ("-1 PA Pelea").
+      if (m.v < 0 && !t.startsWith('cost.')) continue;
       const when = m.when || x.when;
       if (when ? active(when) : (!x.dur || im.on > 0)) add(t, m.v, im.name);
     }
@@ -173,6 +179,10 @@ function compute(ch) {
     raw, attrs, def, sec, rd, skills, imps, cdr,
     // Usar Estilo en lugar de otra habilidad: se tira con la menor de las dos más este bono (Viviendo al límite).
     styleBonus: sum(mods.estilo),
+    // Cambios en el costo de acciones: PA por habilidad, recarga, Lock, Carga Tech; turnos de Lock y duración/RAM de quickhacks.
+    costs: Object.fromEntries(['pelea', 'punteria', 'tecnologia', 'recarga', 'lock', 'cargatech', 'lockturns', 'hackdur', 'hackram']
+      .map(k => [k, {v: sum(mods['cost.' + k]), src: mods['cost.' + k] || []}])),
+    halfReload: hasMerit(ch, 'recarga tactica'), drawCut: hasMerit(ch, 'siempre listo') ? 2 : 0,
     points: {
       ini: {avail: INITIAL_POINTS, spent: ATTRS.reduce((t, [k]) => t + (+ch.attrs[k].ini || 0), 0)},
       attr: {avail: LEVEL_POINTS * (ch.level - 1) + sum(mods.pts), spent: ATTRS.reduce((t, [k]) => t + (+ch.attrs[k].lvl || 0), 0)},
@@ -259,6 +269,28 @@ function damage(w) {
   return [modes.join(' / ') || '—', ...(w.elem || []).filter(e => e.dados).map(e => `${e.dados} ${e.tipo.toLowerCase()}`)].join(' + ');
 }
 
+// PA de un arma con los costos aplicados. Formato del Excel: S6 (disparo), A4 (auto), R7x3 (ráfaga), C2 (Carga Tech),
+// L4x2T (Lock: 4 PA, dura 2 turnos); en cuerpo a cuerpo un número solo. Ningún costo baja de 1 PA.
+const atLeast1 = n => Math.max(1, n);
+function weaponCosts(w, sh) {
+  const c = sh.costs, skill = c[norm(w.skill)]?.v || 0;
+  const pa = String(w.pa ?? '').replace(/([SARCL]?)(\d+)(?:x(\d+)(T?))?/g, (all, kind, n, times, turns) => {
+    const cut = kind === 'L' ? c.lock.v : kind === 'C' ? c.cargatech.v : skill;
+    return kind + atLeast1(+n + cut) + (times ? 'x' + (turns ? +times + c.lockturns.v : times) + turns : '');
+  });
+  const rec = String(w.rec ?? '').replace(/^\d+/, n => { const r = atLeast1(+n + c.recarga.v); return atLeast1(sh.halfReload ? F(r / 2) : r); });
+  const draw = String(w.desenfundar ?? '').replace(/^\d+$/, n => atLeast1(n - sh.drawCut));
+  return {pa, rec, desenfundar: draw};
+}
+// PA, RAM y duración de un quickhack con los costos aplicados ("3T" + turnos extra).
+function hackCosts(attrs, sh) {
+  const c = sh.costs, out = {...attrs};
+  if (/^\d+$/.test(attrs.PA)) out.PA = String(atLeast1(+attrs.PA + c.tecnologia.v));
+  if (/^\d+$/.test(attrs.RAM)) out.RAM = String(atLeast1(+attrs.RAM + c.hackram.v));
+  if (/^\d+T$/.test(attrs['Duración'])) out['Duración'] = parseInt(attrs['Duración']) + c.hackdur.v + 'T';
+  return out;
+}
+
 function blankCharacter() {
   return {v: 3, name: 'Nuevo personaje', player: '', role: '', roleDesc: '', level: 1, exp: 0,
     age: '', height: '', weight: '', profession: '', appearance: '', look: '',
@@ -298,5 +330,5 @@ function normalize(ch) {
 }
 
 globalThis.Rules = {norm, LEVEL_POINTS, TARGETS, SLOT_LIMITS, slotUse, slotFull, cantInstall, ATTRS, DEFENSES, SECONDARY, RD, SLOTS, parseEffect, implantInfo,
-  compute, unmetReqs, activate, canUndo, undoActivate, forceCost, hasMerit, humCost, nextTurn, groupOf, modCrit, damage, blankCharacter, normalize};
+  compute, unmetReqs, activate, canUndo, undoActivate, forceCost, hasMerit, humCost, nextTurn, weaponCosts, hackCosts, groupOf, modCrit, damage, blankCharacter, normalize};
 })();

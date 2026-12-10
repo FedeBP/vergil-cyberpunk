@@ -30,17 +30,20 @@ Reglas automáticas:
 | Evasión | (DES+PER)/10 |
 | Reflejos | (DES+PER)/5+10 |
 | Fortaleza | (CON+FUE)/5+10 |
-| Voluntad | (DET+FUE)/5+10 |
+| Voluntad | (DET+INT)/5+10 |
 | PA | DES/10+5 |
 | Vitalidad | CON/2+DET/5+30 |
 | Potencia | FUE/5−5 |
 | Rango | PER/2 |
 | Iniciativa | (DES+PER)/10 |
-| Vel. de curación | CON/20 |
+| Vel. de curación | CON/10−3 |
 | Resolución | DET/10 |
 | Suerte | 50 |
 | Carga máx. | (FUE+CON)/2+20 |
 | Humanidad | CON/2+DET+NV×2 |
+| RAM Regen | 1 + implantes |
+
+Costos de acciones: implantes y méritos como "-1 PA Pelea", "-2 PA Lock", "+1 Turno Lock", "-1 PA Tecnología", "+2 Duración de quickhacks", Recarga táctica o Siempre listo se aplican al PA, recarga y desenvainado de las armas y al PA, RAM y duración de los quickhacks (se muestra el valor del Excel como base). Ningún costo baja de 1 PA.
 
 Todas están en `rules.js`.
 
